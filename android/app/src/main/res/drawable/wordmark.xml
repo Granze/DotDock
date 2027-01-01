@@ -1,0 +1,33 @@
+<!-- Outlined lettering from brand/wordmark-ivory.svg. See brand/NOTICE.txt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="116dp" android:height="20dp"
+    android:viewportWidth="417.6" android:viewportHeight="72">
+    <group android:translateX="0">
+        <path android:fillColor="#FAF7F1" android:fillType="evenOdd"
+            android:pathData="M0 8.5C0 4.5 2.5 2 6.5 2H30C51.5 2 66.5 16 66.5 36C66.5 56 51.5 70 30 70H6.5C2.5 70 0 67.5 0 63.5Z M15.7 18.4V53.6Q15.7 56 18.1 56H29.6C42.5 56 50.3 48 50.3 36C50.3 24 42.5 16 29.6 16H18.1Q15.7 16 15.7 18.4Z"/>
+    </group>
+    <group android:translateX="71">
+        <path android:fillColor="#FAF7F1" android:fillType="evenOdd"
+            android:pathData="M0.0 44.5a27.5 27 0 1 1 55.0 0a27.5 27 0 1 1 -55.0 0ZM14.65 44.5a12.85 13.7 0 1 1 25.7 0a12.85 13.7 0 1 1 -25.7 0Z"/>
+    </group>
+    <group android:translateX="128.8">
+        <path android:fillColor="#FAF7F1"
+            android:pathData="M8 10Q8 5.5 12.5 5.5H18.3Q22.8 5.5 22.8 10V18.8H32.9Q37 18.8 37 22.9V27.5Q37 31.6 32.9 31.6H22.8V50.4C22.8 55.5 24.7 57.8 29.5 57.8Q31.5 57.8 33.65 57.15C36.1 56.4 37.6 57.7 38.1 59.9L39 64.5C39.5 66.9 38.7 68.5 36.2 69.5Q32 71.2 26.4 71.2C14.3 71.2 8 64.7 8 52.3V31.6H4Q0 31.6 0 27.5V22.9Q0 18.8 4 18.8H8Z"/>
+    </group>
+    <group android:translateX="175.5">
+        <path android:fillColor="#FAF7F1" android:fillType="evenOdd"
+            android:pathData="M0 8.5C0 4.5 2.5 2 6.5 2H30C51.5 2 66.5 16 66.5 36C66.5 56 51.5 70 30 70H6.5C2.5 70 0 67.5 0 63.5Z M15.7 18.4V53.6Q15.7 56 18.1 56H29.6C42.5 56 50.3 48 50.3 36C50.3 24 42.5 16 29.6 16H18.1Q15.7 16 15.7 18.4Z"/>
+    </group>
+    <group android:translateX="246.5">
+        <path android:fillColor="#FAF7F1" android:fillType="evenOdd"
+            android:pathData="M0.0 44.5a27.5 27 0 1 1 55.0 0a27.5 27 0 1 1 -55.0 0ZM14.65 44.5a12.85 13.7 0 1 1 25.7 0a12.85 13.7 0 1 1 -25.7 0Z"/>
+    </group>
+    <group android:translateX="306.2">
+        <path android:fillColor="#FAF7F1"
+            android:pathData="M27.3 17.5C35.6 17.5 42.6 20.25 47.15 25.8C49.15 28.1 48.95 30 46.7 31.9L42.8 35.1C40.9 36.65 38.9 36.5 36.9 34.65C34.35 32.1 31.4 30.75 27.4 30.75C19.9 30.75 14.75 36.6 14.75 44.5C14.75 52.55 20 58.2 27.5 58.2C31.3 58.2 34.35 56.95 37.3 54.2C39.2 52.4 41 52.35 43 53.95L47.1 57.35C49.35 59.25 49.2 61.25 47.45 63.3C42.8 68.75 35.65 71.5 27.3 71.5C11.3 71.5 0 59.8 0 44.5C0 29.25 11.3 17.5 27.3 17.5Z"/>
+    </group>
+    <group android:translateX="362.4">
+        <path android:fillColor="#FAF7F1"
+            android:pathData="M0 4.5Q0 0 4.5 0H10.25Q14.75 0 14.75 4.5V38.1L31.15 21.3Q33.4 18.8 37.3 18.8H45C49.05 18.8 50 22.65 47.15 25.55L31 41.45L48.9 64.1C51.1 67 49.6 70 46 70H37.6Q34.15 70 32.15 67.3L20.65 51.1L14.75 56.9V65.5Q14.75 70 10.25 70H4.5Q0 70 0 65.5Z"/>
+    </group>
+</vector>

@@ -1,4 +1,4 @@
-# DotDock 0.6.4 sul Pixel 3a
+# DotDock 0.6.5 sul Pixel 3a
 
 ## 1 · Orologio e menu
 

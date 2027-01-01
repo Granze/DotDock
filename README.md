@@ -11,8 +11,8 @@
 
 <p align="center">
   <a href="https://granze.net/DotDock/">Try the clocks</a> ·
-  <a href="https://github.com/Granze/DotDock/releases/download/v0.6.4/DotDock-0.6.4.apk"><strong>Download the APK</strong></a> ·
-  <a href="https://github.com/Granze/DotDock/releases/tag/v0.6.4">Release notes</a> ·
+  <a href="https://github.com/Granze/DotDock/releases/download/v0.6.5/DotDock-0.6.5.apk"><strong>Download the APK</strong></a> ·
+  <a href="https://github.com/Granze/DotDock/releases/tag/v0.6.5">Release notes</a> ·
   <a href="hardware/pixel-3a/README.md">Print the case</a> ·
   <a href="docs/prova.md">Guida in italiano</a>
 </p>
@@ -27,7 +27,7 @@ When you say the name, the clock stays on screen until the call connects. Then y
 
 The clock runs on **Android 10 or later**. Voice calls require **Android 12 or later**, the [ChatGPT Android app](https://play.google.com/store/apps/details?id=com.openai.chatgpt) and an account that can already call a Dot.
 
-1. Install the [signed APK](https://github.com/Granze/DotDock/releases/tag/v0.6.4) or [build it from source](android/README.md). Tap anywhere on the clock to open preferences.
+1. Install the [signed APK](https://github.com/Granze/DotDock/releases/tag/v0.6.5) or [build it from source](android/README.md). Tap anywhere on the clock to open preferences.
 2. Enable **Call screen** to let DotDock recognize an ongoing ChatGPT call. On your Dot card, select **Set up calls → Open ChatGPT**.
 3. Check the name in ChatGPT, tap the phone icon and allow ChatGPT to use the microphone when prompted. Say goodbye and return to DotDock. You can revisit these steps under **Help → First call**.
 4. Enable **Automatic dialing** and review the Android accessibility prompt. Tap the card to try a call. To open ChatGPT without calling, use **Shortcuts → Open ChatGPT**.
@@ -57,11 +57,11 @@ The [enclosure](hardware/pixel-3a/README.md) holds a bare Pixel 3a in landscape 
 
 For a Bambu Lab A1 mini with a 0.4 mm nozzle, open the [PLA front](hardware/pixel-3a/Bambu/DotDock-01-Frontale-A1-mini-PLA.3mf) and [PETG rear](hardware/pixel-3a/Bambu/DotDock-02-Retro-A1-mini-PETG.3mf) as separate Bambu Studio projects. The rear project includes the recessed DotDock symbol. The generic models are unmarked.
 
-Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.4/DotDock-Pixel-3a-0.6.4.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
+Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.5/DotDock-Pixel-3a-0.6.5.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
 
 ## Website
 
-[Open the live demo](https://granze.net/DotDock/) to switch between the four clock styles and toggle the date and battery. The clock uses local time and a sample battery level. The video shows a simulated call with Nora. The preferences screenshot comes from DotDock 0.6.4 running in an Android emulator with two fictional Dots, Milo and Nora. The website does not access the microphone or make calls.
+[Open the live demo](https://granze.net/DotDock/) to switch between the four clock styles and toggle the date and battery. The clock uses local time and a sample battery level. The video shows a simulated call with Huginn. The [preferences screenshot](site/assets/two-dots.png) shows DotDock 0.6.5 running in an Android emulator. Huginn and Muninn are [fictional examples](docs/images/avatars/) for the personal and work profiles. The Android app uses your own Dot’s name and avatar. The website does not access the microphone or make calls.
 
 Scroll through the [Pixel 3a enclosure](https://granze.net/DotDock/#case) or move the slider to separate the front frame, phone and rear shell. The illustrations use the print models, including the rear shell with the recessed DotDock symbol. With reduced motion enabled, the view starts fully open.
 

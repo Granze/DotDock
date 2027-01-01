@@ -319,8 +319,12 @@ public final class MainActivity extends Activity {
         LinearLayout top=box(LinearLayout.HORIZONTAL);
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.logo);
         top.addView(logo,dp(35),dp(35));
-        TextView brand=text("DotDock",23,PAPER,true);brand.setLetterSpacing(-.04f);
-        brand.setPadding(dp(10),0,0,0);top.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
+        ImageView brand=new ImageView(this);
+        brand.setImageResource(R.drawable.wordmark);
+        brand.setContentDescription(getTitle());
+        brand.setScaleType(ImageView.ScaleType.FIT_START);
+        brand.setPadding(dp(9),0,0,0);
+        top.addView(brand,new LinearLayout.LayoutParams(0,dp(20),1));
         if(wide){
             TextView label=text(getString(R.string.battery_temperature),14,MUTED,false);
             label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

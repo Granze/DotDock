@@ -11,6 +11,12 @@
     <string name="your_dot_name">your Dot’s name</string>
     <string name="repeat_sample">"%1$d of 3  ·  Repeat the name"</string>
     <string name="battery_description">, battery %1$s</string>
+    <string name="battery_temperature">Battery temperature</string>
+    <string name="temperature_unavailable">Unavailable</string>
+    <string name="hot_battery">Battery too hot.</string>
+    <string name="hot_phone">Phone too hot.</string>
+    <string name="cool_unplug">Unplug the charger and let the phone cool down.</string>
+    <string name="cool_phone">Let the phone cool down.</string>
     <string name="language_code">en</string>
     <string name="close">Close</string>
     <string name="profile_action_unavailable">This action is unavailable in this profile.</string>

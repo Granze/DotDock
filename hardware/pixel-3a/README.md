@@ -11,6 +11,17 @@ Start with [the 46 mm fit sample](3MF/00-Provino-USB.3mf). Both pieces are cut s
 - [FreeCAD document](CAD/DotDock.FCStd) includes reference bodies for the phone and connectors. [STEP](CAD/DotDock.step) contains just the enclosure. The [FreeCAD macro](CAD/DotDock.FCMacro) regenerates the CAD and meshes. To rebuild the plates, put the new meshes in STL and run `python3 plates.py` from this folder.
 - [Istruzioni illustrate di montaggio](montaggio.html) are in Italian. Open the downloaded file locally.
 
+## Bambu Studio projects
+
+Open each file as a project and review the settings before slicing. Both plates target a **Bambu Lab A1 mini** with a 0.4 mm nozzle, textured PEI plate and 0.20 mm layers. Brim and supports are off.
+
+| Project | Filament | Nozzle | Bed | Wall loops |
+| --- | --- | --- | --- | --- |
+| [Front](Bambu/DotDock-01-Frontale-A1-mini-PLA.3mf) | SUNLU PLA Matte | 215 °C | 60 °C | 3 |
+| [Rear](Bambu/DotDock-02-Retro-A1-mini-PETG.3mf) | ELEGOO Rapid PETG Grey | 245 °C | 75 °C | 4 |
+
+The rear project includes the DotDock symbol on the right side. The 14 mm D is recessed by 0.45 mm. Its 6 mm dot stays flush with the side wall. The logo uses the same filament as the shell. The geometry-only files and CAD exports remain unmarked.
+
 ![Cable exit](../../docs/images/rear.jpg)
 
 ## Licensing
@@ -21,4 +32,4 @@ When sharing a model, credit the author, link to the source and license, and ind
 
 > [DotDock Pixel 3a enclosure](https://github.com/Granze/DotDock) © 2027 Maurizio Mangione AKA Granze, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unmodified.
 
-The FreeCAD macro, Python script and documentation use the [MIT License](../../LICENSE). The [DotDock logo](../../brand/NOTICE.txt) is reserved.
+The FreeCAD macro, Python script and documentation use the [MIT License](../../LICENSE). The [DotDock logo](../../brand/NOTICE.txt) is reserved, including the relief on the Bambu Studio plate.

@@ -14,7 +14,6 @@ import android.os.Looper;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
-import android.os.BatteryManager;
 import android.graphics.Color;
 import android.content.pm.PackageManager;
 import android.content.pm.ShortcutInfo;
@@ -43,12 +42,29 @@ public final class MainActivity extends Activity {
 
     private boolean previewClock;
     private DisplayLight light;
+    private BatteryMonitor battery;
+    private TextView temperature;
     private FrameLayout display;
     private ClockFace clock;
     private GradientDrawable callDot;
 
     boolean warmDisplay(){return light.night();}
     float displayBrightness(){return light.brightness();}
+    HeatState batteryState(){return battery.state;}
+
+    // Keep the current menu, voice listener and clock animation intact on sensor updates.
+    private void updateBattery(){
+        HeatState state=battery.state;
+        applyScreen();
+        if(clock!=null)clock.setBattery(state);
+        if(temperature!=null){
+            String value=state.reading(UiLanguage.locale(this),getString(R.string.temperature_unavailable));
+            if(!value.contentEquals(temperature.getText())){
+                temperature.setText(value);
+                temperature.setContentDescription(getString(R.string.battery_temperature)+", "+value);
+            }
+        }
+    }
 
     // Updating light must not restart listening, the flip animation, or a call timer.
     private void updateLight(){
@@ -74,8 +90,7 @@ public final class MainActivity extends Activity {
     @Override protected void onStart(){
         super.onStart();
         IntentFilter f=new IntentFilter();
-        f.addAction(Intent.ACTION_POWER_CONNECTED);
-        f.addAction(Intent.ACTION_POWER_DISCONNECTED);
+        if(!profiles.isWork())battery.start();
         f.addAction(Intent.ACTION_MANAGED_PROFILE_AVAILABLE);
         f.addAction(Intent.ACTION_MANAGED_PROFILE_ADDED);
         f.addAction(Intent.ACTION_MANAGED_PROFILE_REMOVED);
@@ -85,6 +100,7 @@ public final class MainActivity extends Activity {
         else registerReceiver(changes,f);
     }
     @Override protected void onStop(){
+        battery.stop();
         unregisterReceiver(changes); ui.removeCallbacks(sync); super.onStop();
     }
     @Override protected void onActivityResult(int request,int result, Intent data) {
@@ -137,6 +153,7 @@ public final class MainActivity extends Activity {
         profiles=new Profiles(this);
         if(profiles.isWork())WorkDots.enable(this);
         light=new DisplayLight(profiles,this::updateLight);
+        battery=new BatteryMonitor(this,this::updateBattery);
         if (!profiles.isWork() && profiles.prefs.getBoolean("dock",false))
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
         if(b!=null){menu=b.getBoolean("menu");restoreY=b.getInt("scroll");}
@@ -171,7 +188,7 @@ public final class MainActivity extends Activity {
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN
             |View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_STABLE
             |View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-        display=null;clock=null;callDot=null;
+        display=null;clock=null;callDot=null;temperature=null;
         updateLight();
         boolean night=light.night();
         applyScreen();updateShortcuts();
@@ -181,6 +198,7 @@ public final class MainActivity extends Activity {
         CallMonitor.Call call=CallMonitor.active(profiles);
         if(call==null) {
             ClockFace face=clock=new ClockFace(this,night,currentStyle(),previewClock,profiles.prefs.getBoolean("onlyTime",false));
+            face.setBattery(battery.state);
             face.setFocusable(true);
             face.setOnClickListener(v->openMenu(true));
             face.setAccessibilityDelegate(new View.AccessibilityDelegate(){
@@ -303,6 +321,17 @@ public final class MainActivity extends Activity {
         top.addView(logo,dp(35),dp(35));
         TextView brand=text("DotDock",23,PAPER,true);brand.setLetterSpacing(-.04f);
         brand.setPadding(dp(10),0,0,0);top.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
+        if(wide){
+            TextView label=text(getString(R.string.battery_temperature),14,MUTED,false);
+            label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            top.addView(label);
+        }
+        temperature=text("",16,SAGE,true);
+        temperature.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.thermometer,0,0,0);
+        temperature.setCompoundDrawablePadding(dp(4));
+        temperature.setPadding(dp(9),0,dp(16),0);
+        top.addView(temperature);
+        updateBattery();
         TextView close=button("×",LAYER,PAPER,()->openMenu(false));
         close.setTextSize(26);close.setPadding(0,0,0,0);close.setContentDescription(getString(R.string.close_menu));
         top.addView(close,dp(48),dp(48));put(page,top,0);
@@ -593,10 +622,12 @@ public final class MainActivity extends Activity {
         }catch(java.io.IOException e){note(getString(R.string.notices_missing));}
     }
     private void applyScreen() {
-        Intent b=registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        boolean plugged=b!=null && b.getIntExtra(BatteryManager.EXTRA_PLUGGED,0)!=0;
-        if(plugged && profiles.prefs.getBoolean("onPower",true)) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        int flag=WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
+        boolean keep=battery.state.plugged && profiles.prefs.getBoolean("onPower",true);
+        if(keep!=((getWindow().getAttributes().flags&flag)!=0)){
+            if(keep)getWindow().addFlags(flag);
+            else getWindow().clearFlags(flag);
+        }
     }
     private ShortcutInfo shortcut(int n) {
         Intent i=new Intent(this,n==0?OpenPersonal.class:OpenWork.class).setAction(Intent.ACTION_VIEW);

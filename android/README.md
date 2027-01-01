@@ -24,6 +24,14 @@ Automatic brightness uses [the Android ambient light sensor](https://developer.a
 
 Switch automatic brightness off for a fixed level between 3% and 100%. This is also the fallback on devices without the sensor. On upgrade, users who enabled the previous night mode start at a fixed 4% so their clock stays dim. Other users start in automatic mode when available.
 
+## Battery temperature
+
+The personal activity listens for [battery changes](https://developer.android.com/reference/android/content/Intent#ACTION_BATTERY_CHANGED) and thermal status changes while visible. Preferences show the latest battery temperature in °C, or “Unavailable” when the battery or reading is missing. Readings stay in memory. There is no polling, new permission or charging control.
+
+The clock shows a banner when Android reports [battery overheating](https://developer.android.com/reference/android/os/BatteryManager#BATTERY_HEALTH_OVERHEAT) or [severe thermal throttling or worse](https://developer.android.com/reference/android/os/PowerManager#THERMAL_STATUS_SEVERE). It stays visible in **Time only** and clears when both conditions clear. The short transition clock takes a snapshot at call setup. The system-wide warning can originate from a different sensor. The availability of both signals depends on the device. Follow [Google’s cooling guidance](https://support.google.com/pixelphone/answer/9224138) if the phone gets hot.
+
+The build runs `HeatTest` with synthetic changes, including missing readings and independent recovery of the two signals. To check a real device, compare the preference with the temperature in tenths of a degree from `adb shell dumpsys battery`. Do not heat the phone to test the banner.
+
 ## First call
 
 On Android 12 and later, an unconfigured card shows **Set up calls**. The first call opens the Dot page without the accessibility overlay or an automatic tap, so Android can show the ChatGPT microphone prompt. Linking an installed work copy brings up the instructions first. The same guidance is available in **Help → First call**. The app does not grant permissions to ChatGPT.

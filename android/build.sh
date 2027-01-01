@@ -20,10 +20,11 @@ if [[ "${FIXTURE:-no}" == yes ]]; then
 else
   DEST=DotDock
 fi
-javac -encoding UTF-8 -d "$B/tests" "$B/src/java/it/granze/duetto/"{Choice,WakeWord,ClockLayout,LightCurve}.java test/ChoiceTest.java test/ClockVoiceTest.java test/TranslationTest.java
+javac -encoding UTF-8 -cp "$PLATFORM" -d "$B/tests" "$B/src/java/it/granze/duetto/"{Choice,WakeWord,ClockLayout,LightCurve,HeatState}.java test/ChoiceTest.java test/ClockVoiceTest.java test/TranslationTest.java test/HeatTest.java
 java -cp "$B/tests" it.granze.duetto.ChoiceTest
 java -cp "$B/tests" it.granze.duetto.ClockVoiceTest
 java -cp "$B/tests" it.granze.duetto.TranslationTest
+java -cp "$B/tests" it.granze.duetto.HeatTest
 aapt2 compile --dir "$B/src/res" -o "$B/res.zip"
 aapt2 link -A "$B/src/assets" -I "$PLATFORM" --manifest "$B/src/AndroidManifest.xml" --java "$B/java" -o "$B/base.apk" "$B/res.zip"
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$PLATFORM" -classpath "$BT/core-lambda-stubs.jar" -d "$B/classes" $(find "$B/src/java" "$B/java" -name '*.java')

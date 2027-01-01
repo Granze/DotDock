@@ -1,6 +1,8 @@
 <h1 align="center">
-  <img src="brand/icon.svg" width="72" alt=""><br>
-  DotDock
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/wordmark-ivory.svg">
+    <img src="brand/wordmark.svg" width="350" alt="DotDock">
+  </picture>
 </h1>
 
 <p align="center">
@@ -8,8 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Granze/DotDock/releases/download/v0.6.2/DotDock-0.6.2.apk"><strong>Download the APK</strong></a> ·
-  <a href="https://github.com/Granze/DotDock/releases/tag/v0.6.2">Release notes</a> ·
+  <a href="https://granze.net/DotDock/">Try the clocks</a> ·
+  <a href="https://github.com/Granze/DotDock/releases/download/v0.6.4/DotDock-0.6.4.apk"><strong>Download the APK</strong></a> ·
+  <a href="https://github.com/Granze/DotDock/releases/tag/v0.6.4">Release notes</a> ·
   <a href="hardware/pixel-3a/README.md">Print the case</a> ·
   <a href="docs/prova.md">Guida in italiano</a>
 </p>
@@ -24,7 +27,7 @@ When you say the name, the clock stays on screen until the call connects. Then y
 
 The clock runs on **Android 10 or later**. Voice calls require **Android 12 or later**, the [ChatGPT Android app](https://play.google.com/store/apps/details?id=com.openai.chatgpt) and an account that can already call a Dot.
 
-1. Install the [signed APK](https://github.com/Granze/DotDock/releases/tag/v0.6.2) or [build it from source](android/README.md). Tap anywhere on the clock to open preferences.
+1. Install the [signed APK](https://github.com/Granze/DotDock/releases/tag/v0.6.4) or [build it from source](android/README.md). Tap anywhere on the clock to open preferences.
 2. Enable **Call screen** to let DotDock recognize an ongoing ChatGPT call. On your Dot card, select **Set up calls → Open ChatGPT**.
 3. Check the name in ChatGPT, tap the phone icon and allow ChatGPT to use the microphone when prompted. Say goodbye and return to DotDock. You can revisit these steps under **Help → First call**.
 4. Enable **Automatic dialing** and review the Android accessibility prompt. Tap the card to try a call. To open ChatGPT without calling, use **Shortcuts → Open ChatGPT**.
@@ -45,13 +48,22 @@ Each name selects an Android profile. ChatGPT decides which Dot opens in that pr
 - **Clock faces** include simple digits, bold digits, animated split flaps and a Fuzzy Clock that tells the time in English.
 - **Time only** hides the date and battery and enlarges the clock.
 - **Automatic brightness** follows the room’s light and uses warmer clock colors in the dark. Switch it off for a fixed brightness slider.
+- **Battery temperature** appears in preferences. The clock shows a warning only when Android reports battery overheating or a severe or higher thermal status, even with **Time only** enabled.
 - **Language** follows the phone’s preferences. DotDock supports Italian and English, with English as the fallback.
 
 ## Print the Pixel 3a case
 
-The [enclosure](hardware/pixel-3a/README.md) holds a bare Pixel 3a in landscape at a 12° tilt. An angled USB-C cable exits at the back. The two shells print separately, so you can use white for the front and sage for the back.
+The [enclosure](hardware/pixel-3a/README.md) holds a bare Pixel 3a in landscape at a 12° tilt. An angled USB-C cable exits at the back. The two shells print separately, so you can choose different colors for the front and back.
 
-Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.2/DotDock-Pixel-3a-0.6.2.zip) includes FreeCAD, STEP, STL and 3MF files, plus illustrated assembly instructions in Italian.
+For a Bambu Lab A1 mini with a 0.4 mm nozzle, open the [PLA front](hardware/pixel-3a/Bambu/DotDock-01-Frontale-A1-mini-PLA.3mf) and [PETG rear](hardware/pixel-3a/Bambu/DotDock-02-Retro-A1-mini-PETG.3mf) as separate Bambu Studio projects. The rear project includes the recessed DotDock symbol. The generic models are unmarked.
+
+Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.4/DotDock-Pixel-3a-0.6.4.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
+
+## Website
+
+[Open the live demo](https://granze.net/DotDock/) to switch between the four clock styles and toggle the date and battery. The clock uses local time and a sample battery level. The video shows a simulated call with Nora, the sample assistant. The website does not access the microphone or make calls.
+
+The static files in [site](site/) run without a build step. From the project root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` and open `http://127.0.0.1:8000/`. GitHub Pages serves the root of the `gh-pages` branch. The site includes local [Noto Sans subsets](site/assets/OFL.txt) and the [reserved marks](site/assets/NOTICE.txt).
 
 ## Privacy and limitations
 

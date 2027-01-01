@@ -1,29 +1,31 @@
 package it.granze.duetto;
 
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.Typeface;
-import android.os.BatteryManager;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-final class ClockFace extends View {
+final class ClockFace extends LinearLayout {
     private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
     private boolean night;
     private final boolean only;
-    private String time,date,battery,previous;
+    private String time,date,previous,battery="";
+    private final TextView warning;
+    private final View dial;
     private String[] phrase;
     private final int style;
     private FlipBoard board;
     private long started;
     private boolean preview;
-    private int levelPct;
+    private int levelPct=-1;
     private final Runnable tick=new Runnable() {
         public void run() {
             long now=System.currentTimeMillis();
@@ -39,33 +41,68 @@ final class ClockFace extends View {
             Locale locale=UiLanguage.locale(getContext());
             String pattern=android.text.format.DateFormat.getBestDateTimePattern(locale,"EEEEdMMMM");
             date=new SimpleDateFormat(pattern,locale).format(d).toUpperCase(locale);
-            Intent bat=only?null:getContext().registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-            battery="";levelPct=-1;
-            if(bat!=null) {
-                int level=bat.getIntExtra(BatteryManager.EXTRA_LEVEL,-1);
-                int max=bat.getIntExtra(BatteryManager.EXTRA_SCALE,100);
-                if(level>=0 && max>0) {levelPct=Math.round(100f*level/max);battery=levelPct+"%";}
-            }
-            setContentDescription(only?time:date+", "+time+(levelPct<0?"":getContext().getString(R.string.battery_description,battery)));
-            invalidate();
+            describe();
+            dial.invalidate();
             postDelayed(this,60100L-now%60000L);
         }
     };
     ClockFace(Context c,boolean night,int style,boolean preview,boolean only) {
         super(c);this.night=night;this.only=only;this.style=style;this.preview=preview;
         board=style==ClockLayout.FLIP?new FlipBoard(night):null;
+        setOrientation(VERTICAL);
+        warning=new TextView(c);
+        warning.setVisibility(GONE);
+        warning.setGravity(Gravity.CENTER);
+        warning.setBackgroundColor(0xff49211d);
+        warning.setTextColor(0xffffd6bd);
+        warning.setTextSize(16);
+        warning.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
+        int pad=Math.round(8*getResources().getDisplayMetrics().density);
+        warning.setPadding(2*pad,pad,2*pad,pad);
+        warning.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        addView(warning,new LayoutParams(-1,-2));
+        dial=new View(c){
+            @Override protected void onDraw(Canvas canvas){drawClock(canvas,getWidth(),getHeight());}
+        };
+        addView(dial,new LayoutParams(-1,0,1));
+    }
+    void setBattery(HeatState state){
+        boolean levelChanged=!only && levelPct!=state.percent;
+        if(levelChanged){
+            levelPct=state.percent;
+            battery=levelPct<0?"":levelPct+"%";
+            dial.invalidate();
+        }
+        String message="";
+        if(state.warning()!=HeatState.Warning.NONE){
+            int title=state.warning()==HeatState.Warning.BATTERY?R.string.hot_battery:R.string.hot_phone;
+            int action=state.plugged?R.string.cool_unplug:R.string.cool_phone;
+            message=getContext().getString(title)+" "+getContext().getString(action);
+        }
+        boolean changed=!message.contentEquals(warning.getText());
+        if(changed){
+            warning.setText(message);
+            warning.setVisibility(message.isEmpty()?GONE:VISIBLE);
+            if(!message.isEmpty() && isShown())announceForAccessibility(message);
+        }
+        if(changed || levelChanged)describe();
+    }
+    private void describe(){
+        if(time==null)return;
+        String label=only?time:date+", "+time+(levelPct<0?"":getContext().getString(R.string.battery_description,battery));
+        setContentDescription(warning.getVisibility()==VISIBLE?warning.getText()+" "+label:label);
     }
     void setNight(boolean value){
         if(night==value)return;
         night=value;
         if(board!=null)board=new FlipBoard(night);
-        invalidate();
+        dial.invalidate();
     }
     @Override protected void onAttachedToWindow(){super.onAttachedToWindow();tick.run();}
     @Override protected void onDetachedFromWindow(){removeCallbacks(tick);super.onDetachedFromWindow();}
-    @Override protected void onDraw(Canvas c) {
-        if (time==null) return;
-        float w=getWidth(), h=getHeight(), u=Math.min(w,h);
+    private void drawClock(Canvas c,float w,float h) {
+        if(time==null || w<=0 || h<=0)return;
+        float u=Math.min(w,h);
         boolean wide=w>h;
         float dp=getResources().getDisplayMetrics().density;
         float left=wide?w*.068f:w*.07f;
@@ -73,7 +110,7 @@ final class ClockFace extends View {
         if(board!=null){
             float f=started==0?1:Math.min(1,(android.os.SystemClock.uptimeMillis()-started)/(float)FlipBoard.DURATION);
             board.draw(c,previous,time,f,w,h,only);
-            if(f<1)postInvalidateOnAnimation();
+            if(f<1)dial.postInvalidateOnAnimation();
         } else if(style==ClockLayout.FUZZY) drawPhrase(c,w,h,wide);
         else drawDigits(c,w,h,wide);
         if(only)return;

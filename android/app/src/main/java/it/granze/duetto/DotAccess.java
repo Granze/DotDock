@@ -73,6 +73,7 @@ public final class DotAccess extends AccessibilityService {
         boolean night=activity.warmDisplay();
         int style=profiles.prefs.getInt("clockStyle",ClockLayout.LIGHT);
         clock=new ClockFace(this,night,style,false,profiles.prefs.getBoolean("onlyTime",false));
+        clock.setBattery(activity.batteryState());
         clock.setBackgroundColor(night?0xff000000:0xff090b11);
         // Consume touches locally. Do not let them fall through to ChatGPT.
         clock.setOnClickListener(v->{

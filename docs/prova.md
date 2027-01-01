@@ -1,4 +1,4 @@
-# DotDock 0.6.2 sul Pixel 3a
+# DotDock 0.6.4 sul Pixel 3a
 
 ## 1 · Orologio e menu
 
@@ -11,9 +11,12 @@ In orizzontale trovi la scheda del Dot a sinistra e gli interruttori a destra. D
 - **Stile orologio** offre Semplice, Grassetto, Flip Clock e Fuzzy Clock. Le cifre digitali hanno posizioni fisse. Il Flip Clock gira solo le palette delle cifre che cambiano. Alla selezione mostra un’anteprima del movimento se Android consente le animazioni.
 - **Fuzzy Clock** scrive l’ora in inglese, arrotondata ai cinque minuti più vicini. Alle 12:32 leggi “It’s half past twelve”. Alle 12:33 leggi “It’s twenty-five to one”.
 - **Solo orario** nasconde data e batteria, ingrandisce e centra l’orologio. Tutta la superficie rimane sensibile al tocco.
+- **Temperatura batteria** si trova in alto nelle preferenze, accanto al termometro. Il valore in °C si aggiorna quando Android invia una nuova lettura. Se manca la lettura, compare «Non disponibile».
 - **Luminosità automatica** adatta il display alla luce della stanza. Al buio le cifre assumono un colore più caldo. Per provarla, copri per cinque secondi la zona della fotocamera frontale e poi lasciala libera. La risposta è graduale.
 - **Luminosità fissa** compare se disattivi la regolazione automatica o se manca il sensore. Sposta il cursore dal 3% al 100%. La scelta vale solo per DotDock. Se avevi attivato la vecchia modalità notte, dopo l’aggiornamento trovi il livello fisso al 4%.
 - **Blocca in orizzontale** fissa l’orientamento di DotDock. ChatGPT decide il proprio orientamento. Disattiva **Schermo acceso in carica** per rispettare il normale timeout di Android.
+
+Se Android segnala che la batteria è surriscaldata o che il telefono ha raggiunto un livello termico grave, sull’orologio compare un avviso anche con **Solo orario**. Se il caricatore è collegato, scollegalo. Lascia raffreddare il telefono in un luogo ventilato. L’avviso scompare quando entrambe le segnalazioni rientrano. DotDock non controlla la ricarica e non registra le temperature. L’assenza di un avviso non garantisce che il guscio sia ventilato a sufficienza.
 
 ## 2 · Preparare la chiamata
 

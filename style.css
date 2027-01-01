@@ -27,8 +27,15 @@ h1 span{color:#427461}
 .copy p{font-size:clamp(17px,1.58vw,21px);line-height:1.58;max-width:22em;letter-spacing:-.02em;color:#484c56;margin:1.15em 0 0}
 .actions{display:flex;align-items:center;gap:6px clamp(15px,1.8vw,25px);flex-wrap:wrap;margin-top:clamp(18px,2vw,28px)}
 .actions .setup-link{margin:0}
-.copy .requirements{font-size:clamp(14px,1.16vw,15px);max-width:29em;letter-spacing:-.008em;line-height:1.52;color:#515761;margin-top:16px;text-wrap:pretty}
+.release,.release a{display:flex;align-items:center}
+.release{gap:9px;margin-top:5px;font-size:14px;letter-spacing:-.01em;color:#515761}
+.release a{gap:4px;min-height:32px;font-weight:600;text-decoration:none;color:#305e4c}
+.release a:hover{text-decoration:underline;text-underline-offset:.2em}
+.copy .requirements{font-size:clamp(14px,1.16vw,15px);max-width:29em;letter-spacing:-.008em;line-height:1.52;color:#515761;margin-top:7px;text-wrap:pretty}
 .demo{margin:0;width:52.5%}
+@media(min-width:981px){
+  .demo{align-self:flex-start;margin-top:.5rem}
+}
 .film{position:relative;overflow:hidden;border-radius:clamp(18px,2.25vw,30px);isolation:isolate;background:#d1c1af}
 figcaption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px 8px;padding:12px 3px 0;color:#515761;font-size:14px;letter-spacing:-.01em}
 figcaption a{display:inline-flex;align-items:center;gap:4px;font-weight:600;text-decoration:none;color:#305e4c}

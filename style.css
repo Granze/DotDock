@@ -101,3 +101,76 @@ legend{font-size:17px;font-weight:600;padding:0;margin-bottom:14px;letter-spacin
   .copy p{font-size:min(1.7vw,clamp(18px,2.25svh,21px))}
   .panel{padding-inline:clamp(25px,3.8svh,48px)}
 }
+
+/* The personal and work profiles share one settings screen. */
+h2{font-size:min(3.35vw,4.35svh + 8px,44px);font-weight:800;line-height:1.1;letter-spacing:-.05em;margin:0}
+h2 span,.personal{color:#386c58}
+.work{color:#614b93}
+.profiles{container-type:inline-size;display:grid;grid-template-columns:55% 1fr;align-items:center;gap:5%;margin-block:clamp(54px,6.1vw,80px)}
+.profiles h2{font-size:min(3.88cqw,44px)}
+.profiles p,.case-copy p{font-size:clamp(16px,1.42vw,18px);line-height:1.58;color:#484c56;letter-spacing:-.013em;margin:.82em 0 0;text-wrap:pretty}
+.profiles strong{font-weight:800}
+.preferences{display:block;grid-column:1;grid-row:1;cursor:zoom-in;border-radius:clamp(15px,2vw,26px);overflow:hidden}
+.preferences img{display:block;width:100%;height:auto}
+.setup-link,footer a,footer span,.download{display:inline-flex;align-items:center;gap:8px}
+.setup-link,footer a{color:#305e4c;font-weight:600;letter-spacing:-.018em;text-decoration:none;min-height:44px}
+.setup-link{margin-top:10px}
+.setup-link:hover,footer a:hover{text-decoration:underline;text-underline-offset:.2em}
+
+/* The three orthographic renders share an origin. Translate on the projected
+   normal of the screen and zoom out as the case opens. */
+.enclosure{overflow:clip;background:radial-gradient(ellipse at 42% 42%,#edf3ec,#dcebe1 80%);display:grid;grid-template-columns:1fr auto;grid-template-areas:"copy download" "diagram diagram" "scrub scrub";align-items:center;border-radius:clamp(22px,2.65vw,36px);padding:clamp(26px,3.4vw,48px) 0 clamp(16px,2vw,27px);--edge:clamp(26px,4vw,54px)}
+.case-copy{grid-area:copy;padding-inline:var(--edge) 18px;max-width:40em}
+.case-copy p{margin-top:.62em;color:#3f534c}
+.download{grid-area:download;justify-self:end;margin-right:var(--edge);background:var(--ink);border-radius:36px;color:var(--ivory);font-size:15px;letter-spacing:-.02em;font-weight:600;text-decoration:none;padding:13px 20px;transition:background .2s}
+.download:hover{background:#305b4b}
+.assembly{grid-area:diagram;position:relative;aspect-ratio:2.18;margin-block:1.5% 0;--open:1;pointer-events:none}
+@property --open{syntax:"<number>";inherits:true;initial-value:1}
+@media(prefers-reduced-motion:no-preference){
+  .assembly.follow{transition:--open .28s cubic-bezier(.16,.78,.26,1)}
+}
+.parts{width:42%;aspect-ratio:1;position:absolute;left:29%;top:50%;transform:translateY(-51%) scale(calc(1.29 - .29 * var(--open)))}
+.parts div,.parts img{position:absolute;inset:0;width:100%;height:100%}
+/* The closed rendering preserves the occlusion between the glass and front lip. */
+.closed{opacity:clamp(0,1 - var(--open) * 40,1)}
+.parts div::before{content:"";position:absolute;left:9%;bottom:5.5%;height:12%;width:82%;background:radial-gradient(ellipse closest-side,#213b3645,transparent);transform:rotate(5deg)}
+.shell{transform:translate(calc(66.5% * var(--open)),calc(-12.63% * var(--open)))}
+.pixel{transform:translate(calc(5% * var(--open)),calc(-.95% * var(--open)))}
+.bezel{transform:translate(calc(-66.5% * var(--open)),calc(12.63% * var(--open)))}
+.parts .pixel::before{opacity:calc(.48 * var(--open));bottom:10%}
+.parts .shell::before{bottom:6%;opacity:calc(.4 + .6 * var(--open))}
+.scrub{grid-area:scrub;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 12px;color:#304e44;font-size:14px;font-weight:600;letter-spacing:-.015em}
+.scrub input{margin:0;width:min(27%,250px);min-width:80px;height:44px;background:transparent;appearance:none;cursor:ew-resize;accent-color:#305e4c}
+.scrub input:focus-visible{outline:2px solid #305e4c;outline-offset:3px;border-radius:6px}
+.scrub input::-webkit-slider-runnable-track{background:#749486;border-radius:6px;height:4px}
+.scrub input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-8px;background:#305e4c;border:3px solid var(--ivory);border-radius:50%;box-shadow:0 1px 5px #112c2659}
+.scrub input::-moz-range-track{background:#749486;border-radius:6px;height:4px}
+.scrub input::-moz-range-thumb{width:14px;height:14px;background:#305e4c;border:3px solid var(--ivory);border-radius:50%;box-shadow:0 1px 5px #112c2659}
+footer{display:flex;justify-content:space-between;align-items:center;padding:clamp(23px,3vw,40px) 0 2px;color:#474e54;font-size:15px;letter-spacing:-.012em}
+footer span{gap:12px}
+footer a{gap:4px}
+@media(max-width:980px){
+  .profiles{grid-template-columns:50% 1fr;gap:4%}
+  h2,.profiles h2{font-size:3.72vw}
+}
+@media(max-width:780px){
+  h2,.profiles h2{font-size:clamp(26px,7vw,36px)}
+  .profiles{display:flex;flex-direction:column;align-items:stretch;margin-block:42px;gap:16px}
+  .profiles p{margin-top:12px}.setup-link{margin-top:4px}
+  .enclosure{--edge:6%;grid-template-columns:1fr;grid-template-areas:"copy" "diagram" "scrub" "download";padding:28px 0}
+  .case-copy{padding-inline:var(--edge)}
+  .assembly{margin-block:20px 4px}
+  .download{margin:14px 0 0;justify-self:center}
+  .scrub{font-size:13px;gap:11px}
+  footer{font-size:14px;padding-top:18px}
+  footer span{gap:7px}
+  footer img{width:25px;height:25px}
+}
+@media(max-width:425px){
+  footer{font-size:13px}
+  footer img{display:none}
+}
+@media(max-width:355px){
+  footer{flex-direction:column}
+  .scrub{gap:8px;font-size:12px}
+}

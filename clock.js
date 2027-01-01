@@ -10,25 +10,43 @@ function videoState() {
   play.classList.toggle('running', running);
   play.setAttribute('aria-label', running ? 'Pause demo' : 'Play demo');
 }
-function startVideo() {
-  video.play().catch(videoState);
-}
 if (video.canPlayType('video/mp4')) {
+  // Keep the poster on screen until the demo is visible. Remember manual pauses.
+  let wantsPlay = !reducedMotion.matches && !navigator.connection?.saveData;
+  let visible = !('IntersectionObserver' in window);
+  function syncPlayback() {
+    if (wantsPlay && visible && !document.hidden) video.play().catch(videoState);
+    else video.pause();
+  }
   video.controls = false;
   video.muted = true;
   play.hidden = false;
   video.addEventListener('play', videoState);
   video.addEventListener('pause', videoState);
-  play.addEventListener('click', () => video.paused ? startVideo() : video.pause());
+  play.addEventListener('click', () => {
+    wantsPlay = video.paused;
+    syncPlayback();
+  });
   video.addEventListener('error', () => {
     play.hidden = true;
     video.controls = true;
   });
-  if (!reducedMotion.matches) startVideo();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    }).observe(video);
+  } else syncPlayback();
+  document.addEventListener('visibilitychange', syncPlayback);
+  reducedMotion.addEventListener('change', e => {
+    if (e.matches) {
+      wantsPlay = false;
+      syncPlayback();
+    }
+  });
 }
-reducedMotion.addEventListener('change', e => { if (e.matches) video.pause(); });
 
-const face = $('.face');
+const localTime = $('#local-time');
 const screenBox = $('.screen');
 const digits = $('#numbers');
 const flips = $('.flips');
@@ -123,8 +141,8 @@ function refresh(preview = false) {
   const current = time(now);
   dateField.textContent = now.toLocaleDateString('en-GB', dateOptions);
   dateField.dateTime = [now.getFullYear(),pad(now.getMonth()+1),pad(now.getDate())].join('-');
-  face.dateTime = current;
-  face.setAttribute('aria-label', 'Local time ' + current);
+  localTime.dateTime = current;
+  localTime.textContent = 'Local time ' + current;
   const wordsOrTiles = style === 'flip' || style === 'fuzzy';
   digits.toggleAttribute('hidden', wordsOrTiles);
   flips.hidden = style !== 'flip';
@@ -134,7 +152,7 @@ function refresh(preview = false) {
   } else if (style === 'fuzzy') {
     const lines = phrase(now.getHours(), now.getMinutes());
     lines.forEach((value,i) => { fuzzy.children[i].textContent = value; });
-    face.setAttribute('aria-label', lines.join(' '));
+    localTime.textContent = lines.join(' ');
     fitWords();
   } else {
     simple(current);
@@ -150,7 +168,7 @@ styles.forEach(input => input.addEventListener('change', () => {
 showDate.addEventListener('change', details);
 showBattery.addEventListener('change', details);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-window.addEventListener('pageshow', () => { details(); refresh(); });
+window.addEventListener('pageshow', e => { if (e.persisted) { details(); refresh(); } });
 if ('ResizeObserver' in window) new ResizeObserver(fitWords).observe(screenBox);
 document.fonts.ready.then(fitWords);
 details();

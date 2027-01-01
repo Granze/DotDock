@@ -61,7 +61,9 @@ Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Che
 
 ## Website
 
-[Open the live demo](https://granze.net/DotDock/) to switch between the four clock styles and toggle the date and battery. The clock uses local time and a sample battery level. The video shows a simulated call with Nora, the sample assistant. The website does not access the microphone or make calls.
+[Open the live demo](https://granze.net/DotDock/) to switch between the four clock styles and toggle the date and battery. The clock uses local time and a sample battery level. The video shows a simulated call with Nora. The preferences screenshot comes from DotDock 0.6.4 running in an Android emulator with two fictional Dots, Milo and Nora. The website does not access the microphone or make calls.
+
+Scroll through the [Pixel 3a enclosure](https://granze.net/DotDock/#case) or move the slider to separate the front frame, phone and rear shell. The illustrations use the print models, including the rear shell with the recessed DotDock symbol. With reduced motion enabled, the view starts fully open.
 
 The static files in [site](site/) run without a build step. From the project root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` and open `http://127.0.0.1:8000/`. GitHub Pages serves the root of the `gh-pages` branch. The site includes local [Noto Sans subsets](site/assets/OFL.txt) and the [reserved marks](site/assets/NOTICE.txt).
 

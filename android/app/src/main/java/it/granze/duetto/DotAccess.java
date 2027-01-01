@@ -3,6 +3,7 @@ package it.granze.duetto;
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.content.pm.ActivityInfo;
 import android.view.View;
 import android.view.WindowManager;
@@ -25,6 +26,15 @@ public final class DotAccess extends AccessibilityService {
     private long deadline, serial, lastMatch;
     private boolean pressed,returning,launched,identifying;
     private String candidate;
+    private CallAvatar<Bitmap> prepared;
+
+    static CallAvatar<Bitmap> takeAvatar(long user){
+        DotAccess a=live;
+        if(a==null || !a.pressed || a.serial!=user)return null;
+        CallAvatar<Bitmap> result=a.prepared;
+        a.prepared=null;
+        return result;
+    }
     static boolean identifying(){return live!=null && live.identifying;}
     static boolean running(){return live!=null && live.deadline!=0;}
     private FrameLayout clock;
@@ -109,6 +119,7 @@ public final class DotAccess extends AccessibilityService {
         a.serial=t.serial;
         a.deadline=SystemClock.elapsedRealtime()+(readOnly?5400:9500);
         try {
+            if(!readOnly)a.prepared=DotAvatar.prepare(p,slot,t.serial);
             a.trackWindows(true);
             a.showClock((MainActivity)p.ctx);
             View expected=a.clock;
@@ -246,7 +257,7 @@ public final class DotAccess extends AccessibilityService {
     @Override public void onDestroy(){disconnect();super.onDestroy();}
     private void clear(){
         ui.removeCallbacks(tick);ui.removeCallbacks(guard);ui.removeCallbacks(expire);
-        returnDecor=null;animationDone=false;
+        returnDecor=null;animationDone=false;prepared=null;
         deadline=lastMatch=missingSince=0;pressed=returning=launched=identifying=false;candidate=null;serial=-1;window=-1;
         View old=clock;clock=null;
         try{trackWindows(false);}catch(RuntimeException ignored){trackingWindows=false;}

@@ -11,29 +11,29 @@
 
 <p align="center">
   <a href="https://granze.net/DotDock/">Try the clocks</a> ·
-  <a href="https://github.com/Granze/DotDock/releases/download/v0.6.6/DotDock-0.6.6.apk"><strong>Download the APK</strong></a> ·
-  <a href="https://github.com/Granze/DotDock/releases/tag/v0.6.6">Release notes</a> ·
+  <a href="https://github.com/Granze/DotDock/releases/download/v0.6.7/DotDock-0.6.7.apk"><strong>Download the APK</strong></a> ·
+  <a href="https://github.com/Granze/DotDock/releases/tag/v0.6.7">Release notes</a> ·
   <a href="hardware/pixel-3a/README.md">Print the case</a> ·
   <a href="docs/prova.md">Guida in italiano</a>
 </p>
 
 ![DotDock showing 07:32 on a wooden bedside table, with a white front and a sage green back](docs/images/dotdock-bedside.jpg)
 
-*Concept render of the optional Pixel 3a enclosure in white and sage. The printed fit still needs testing.*
+*Concept render of the optional Pixel 3a enclosure in white and sage. The first print had a loose fit. See the [printing notes](#print-the-pixel-3a-case).*
 
-When you say your wake phrase, the clock stays on screen until the call connects. Then you see your Dot’s avatar, name and a timer. When the call ends, the clock returns and listening resumes. The phone works on its own after setup.
+When DotDock recognizes your wake phrase, you have one second to tap **Cancel**. The clock stays on screen until the call connects. Then you see your Dot’s avatar, name and a timer. DotDock can show the photo saved for that name and profile while ChatGPT updates the call image. When the call ends, the clock returns and listening resumes. The phone works on its own after setup.
 
 ## Get started
 
 The clock runs on **Android 10 or later**. Voice calls require **Android 12 or later**, the [ChatGPT Android app](https://play.google.com/store/apps/details?id=com.openai.chatgpt) and an account that can already call a Dot.
 
-1. Install the [signed APK](https://github.com/Granze/DotDock/releases/tag/v0.6.6) or [build it from source](android/README.md). Tap anywhere on the clock to open preferences.
+1. Install the [signed APK](https://github.com/Granze/DotDock/releases/tag/v0.6.7) or [build it from source](android/README.md). Tap anywhere on the clock to open preferences.
 2. Enable **Call screen** and allow notification access for DotDock. Check [ChatGPT call notifications](#chatgpt-call-notifications) before selecting **Set up calls → Open ChatGPT** on your Dot card.
 3. Check the name in ChatGPT, tap the phone icon and allow ChatGPT to use the microphone when prompted. Say goodbye and return to DotDock. You can revisit these steps under **Help → First call**.
 4. Enable **Automatic dialing** and review the Android accessibility prompt. Tap the card to try a call. To open ChatGPT without calling, use **Shortcuts → Open ChatGPT**.
 5. Turn on **Voice command** and allow DotDock to use the microphone. Say “Hei” followed by your Dot’s name, for example “Hei Huginn”. Repeat the full phrase three times from your usual distance. Pause between repetitions. When the clock returns, wait two seconds and say the phrase once.
 
-DotDock 0.6.6 uses the same “Hei” prefix for every Dot. Earlier name-only commands are disabled on upgrade. If you skip the prompt, tap **Voice command** for that Dot to record the full phrase later. **Calls → Voice setup → Test without calling** lets you check three attempts without placing a call.
+Since version 0.6.6, DotDock uses the same “Hei” prefix for every Dot. Earlier name-only commands are disabled on upgrade. If you skip the prompt, tap **Voice command** for that Dot to record the full phrase later. **Calls → Voice setup → Test without calling** lets you check three attempts without placing a call.
 
 Open the menu to pause listening. To change the command, go to **Calls → Voice setup**. During a call, the sage dot at the top right opens preferences.
 
@@ -72,7 +72,7 @@ The [enclosure](hardware/pixel-3a/README.md) holds a bare Pixel 3a in landscape 
 
 For a Bambu Lab A1 mini with a 0.4 mm nozzle, open the [PLA front](hardware/pixel-3a/Bambu/DotDock-01-Frontale-A1-mini-PLA.3mf) and [PETG rear](hardware/pixel-3a/Bambu/DotDock-02-Retro-A1-mini-PETG.3mf) as separate Bambu Studio projects. The rear project includes the recessed DotDock symbol. The generic models are unmarked.
 
-Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.6/DotDock-Pixel-3a-0.6.6.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
+Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.7/DotDock-Pixel-3a-0.6.7.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
 
 **Prototype fit.** On the first print, the Pixel could move in the frame and the two halves could separate. Hold both halves when lifting. The [V2 latch samples](hardware/latch-v2/) are a separate experiment awaiting a physical fit test.
 

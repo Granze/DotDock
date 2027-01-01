@@ -41,6 +41,21 @@ final class DotAvatar {
         Context app=c.getApplicationContext();
         io.execute(()->file(app,slot).delete());
     }
+    private static Bitmap read(Context app,int slot,long serial,String name){
+        try(DataInputStream data=new DataInputStream(file(app,slot).openRead())){
+            if(!Choice.sameAvatar(serial,name,data.readLong(),data.readUTF()))return null;
+            return BitmapFactory.decodeStream(data);
+        }catch(IOException | RuntimeException ignored){return null;}
+    }
+    static CallAvatar<Bitmap> prepare(Profiles p,int slot,long serial){
+        if(!p.identified(slot))return null;
+        Context app=p.ctx.getApplicationContext();
+        String name=p.alias(slot);
+        CallAvatar<Bitmap> avatar=new CallAvatar<>(serial,name);
+        // Same serial executor as remember(), so the previous file is read first.
+        io.execute(()->avatar.preload(read(app,slot,serial,name)));
+        return avatar;
+    }
     static void remember(Profiles p,CallMonitor.Call call){
         int slot=CallMonitor.slot(p,call);
         String name=Choice.dotName(call.name);
@@ -65,6 +80,14 @@ final class DotAvatar {
                 int x=(SIZE-Math.round(w*k))/2,y=(SIZE-Math.round(h*k))/2;
                 photo.setBounds(x,y,SIZE-x,SIZE-y);
                 photo.draw(new Canvas(small));
+                CallAvatar<Bitmap> avatar=call.avatar;
+                if(avatar!=null && avatar.saved()!=null){
+                    if(!avatar.accept(small,Bitmap::sameAs))return;
+                    ui.post(()->{
+                        CallMonitor.Call current=CallMonitor.active(new Profiles(app));
+                        if(current!=null && current.avatar==avatar)CallMonitor.changed();
+                    });
+                }
                 stream=cache.startWrite();
                 DataOutputStream out=new DataOutputStream(stream);
                 out.writeLong(serial);
@@ -82,20 +105,17 @@ final class DotAvatar {
         Context app=badge.getContext().getApplicationContext();
         String name=p.alias(slot);
         io.execute(()->{
-            try(DataInputStream data=new DataInputStream(file(app,slot).openRead())){
-                if(!Choice.sameAvatar(target.serial,name,data.readLong(),data.readUTF()))return;
-                Bitmap image=BitmapFactory.decodeStream(data);
-                if(image==null)return;
-                ui.post(()->{
-                    if(!p.identified(slot) || !name.equals(p.alias(slot)))return;
-                    ImageView avatar=new ImageView(badge.getContext());
-                    avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                    avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-                    avatar.setImageBitmap(image);
-                    badge.removeAllViews();
-                    badge.addView(avatar,-1,-1);
-                });
-            }catch(IOException | RuntimeException ignored){ /* Keep the initial. */ }
+            Bitmap image=read(app,slot,target.serial,name);
+            if(image==null)return;
+            ui.post(()->{
+                if(!p.identified(slot) || !name.equals(p.alias(slot)))return;
+                ImageView avatar=new ImageView(badge.getContext());
+                avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                avatar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                avatar.setImageBitmap(image);
+                badge.removeAllViews();
+                badge.addView(avatar,-1,-1);
+            });
         });
     }
 }

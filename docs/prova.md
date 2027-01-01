@@ -1,6 +1,6 @@
 # DotDock sul Pixel 3a
 
-Guida per DotDock 0.6.6.
+Guida per DotDock 0.6.7.
 
 ## 1 · Orologio e menu
 
@@ -27,7 +27,7 @@ Accedi a ChatGPT sul telefono. Al primo avvio, se abiliti **DotDock · Comando v
 
 ![Chiamata simulata con avatar di prova](images/call-test.png)
 
-La chiamata illustrata è una simulazione. Sul Pixel la schermata usa il nome e l’avatar inviati da ChatGPT durante la chiamata. Se mancano, compaiono il nome della scheda e l’iniziale. Se cambi nome al Dot, la prossima chiamata compatibile aggiorna le etichette. Per insegnare al telefono a riconoscere il nuovo nome apri **Chiamate → Impostazione vocale** e scegli **Registra di nuovo il comando**.
+La chiamata illustrata è una simulazione. Quando chiami da DotDock, all’avvio della chiamata vedi la foto già salvata per quel nome e quel profilo. Se ChatGPT invia prima l’immagine generica, DotDock mantiene la foto salvata in attesa di un’immagine diversa. Alla prima chiamata usa l’immagine disponibile nella notifica oppure l’iniziale del nome. Se cambi nome al Dot, la prossima chiamata compatibile aggiorna le etichette. Per insegnare al telefono a riconoscere il nuovo nome apri **Chiamate → Impostazione vocale** e scegli **Registra di nuovo il comando**.
 
 1. Controlla [le notifiche di ChatGPT](#quali-notifiche-lasciare-attive). In **Chiamate → Schermata chiamata** leggi l’avviso. Se accetti, abilita l’accesso alle notifiche. Android concede visibilità anche sulle notifiche di altre app. DotDock filtra le chiamate di ChatGPT e salva nella memoria privata del telefono una miniatura dell’avatar per il profilo corrispondente. La scheda mostra l’iniziale fino alla prima chiamata che fornisce un’immagine.
 2. Nella scheda del Dot tocca **Configura chiamate → Apri ChatGPT**. Controlla il nome del Dot, poi tocca la cornetta in ChatGPT. Se Android lo chiede, consenti a **ChatGPT** di usare il microfono mentre usi l’app. Saluta il Dot e torna in DotDock senza valigetta. La scheda mostrerà **Tocca per chiamare**. Ripeti la procedura per ciascun profilo.
@@ -58,8 +58,8 @@ Il comando è **«Hei» seguito dal nome del Dot**. Per esempio, «Hei Huginn» 
 
 1. Dalla versione 0.6.6, i comandi salvati in modalità «Solo nome» sono disattivati. Le frasi già registrate nelle beta.7 e beta.8 rimangono valide. Alla richiesta di aggiornamento scegli **Registra frase**. Se rimandi, tocca **Comando vocale** per il Dot interessato nelle preferenze.
 2. Dalla distanza d’uso abituale ripeti la frase mostrata tre volte. Segui il conteggio e fai una pausa tra le ripetizioni. Se vuoi rifare la registrazione, scegli **Chiamate → Impostazione vocale → Registra di nuovo il comando**. La nuova registrazione sostituisce la precedente solo quando è completa.
-3. Per verificare la frase, apri **Impostazione vocale → Prova senza chiamare**. Ripetila tre volte con un secondo di pausa tra i tentativi. Per verificare che una conversazione in cui nomini il Dot non lo attivi, tocca **Riprova** e pronuncia solo il nome. Il risultato atteso è zero riconoscimenti. La prova non avvia chiamate e non modifica il modello.
-4. Per chiamare, attendi due secondi dopo il ritorno all’orologio. Pronuncia una volta «Hei» seguito dal nome del Dot e fai una pausa. Hai circa un secondo e mezzo per annullare. Se lasci partire la chiamata il microfono passa a ChatGPT. Quando finisce la chiamata DotDock riprende l’ascolto.
+3. Se una chiamata non parte, conserva la registrazione e prova prima la frase alla velocità abituale. Apri **Impostazione vocale → Prova senza chiamare**. Ripetila tre volte con un secondo di pausa tra i tentativi. Per verificare che una conversazione in cui nomini il Dot non lo attivi, tocca **Riprova** e pronuncia solo il nome. Il risultato atteso è zero riconoscimenti. La prova non avvia chiamate e non modifica il modello.
+4. Per chiamare, attendi due secondi dopo il ritorno all’orologio. Pronuncia una volta «Hei» seguito dal nome del Dot e fai una pausa. Hai un secondo per toccare **Annulla**. Se chiami toccando la scheda del Dot, la chiamata parte subito. Se lasci partire la chiamata il microfono passa a ChatGPT. Quando finisce la chiamata DotDock riprende l’ascolto.
 
 **Privacy e controllo**. Durante la configurazione e con l’orologio in primo piano, il telefono confronta il suono con il modello salvato nell’app. Non conserva registrazioni audio. Anche una parola simile, la TV o un’altra voce possono attivare la chiamata. Il richiamo non verifica l’identità di chi parla. Aprire il menu sospende l’ascolto. Usa l’interruttore **Comando vocale** per spegnere e riattivare l’ascolto senza cancellare il richiamo. Dopo la prima prova trovi **Chiamate → Impostazione vocale**. Qui puoi ripetere la prova o scegliere **Dimentica la voce** per cancellare il modello salvato.
 

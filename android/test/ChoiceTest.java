@@ -44,6 +44,28 @@ public class ChoiceTest {
         expect(Choice.sameAvatar(0,"Nora",0,"Emma"),false);
         expect(Choice.sameAvatar(-1,"Nora",-1,"Nora"),false);
         expect(Choice.sameAvatar(0,"ChatGPT",0,"ChatGPT"),false);
+        // The first notification may carry a bitmap even for the placeholder.
+        CallAvatar<String> photo=new CallAvatar<>(12,"Nora");
+        photo.preload("saved");
+        expect(photo.matches(12,"Nora"),true);
+        expect(photo.matches(0,"Nora"),false);
+        expect(photo.matches(12,"Emma"),false);
+        expect(photo.matches(12,null),false);
+        expect(photo.matches(12,Choice.callerName("Nora","ChatGPT")),true);
+        expect(photo.accept("default",String::equals),false);
+        expect(photo.saved(),"saved");
+        expect(photo.accept(new String("default"),String::equals),false);
+        expect(photo.saved(),"saved");
+        expect(photo.accept("updated",String::equals),true);
+        expect(photo.saved()==null,true);
+        expect(photo.accept("newer",String::equals),true);
+        CallAvatar<String> next=new CallAvatar<>(0,"Nora");
+        next.preload("current");
+        expect(next.accept("current",String::equals),true);
+        expect(next.saved()==null,true);
+        CallAvatar<String> miss=new CallAvatar<>(12,"Emma");
+        miss.preload(null);
+        expect(miss.accept("first",String::equals),true);
         System.out.println("OK: "+n+" verifiche");
     }
 }

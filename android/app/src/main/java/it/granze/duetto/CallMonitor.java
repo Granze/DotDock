@@ -2,6 +2,7 @@ package it.granze.duetto;
 
 import android.app.Notification;
 import android.app.Person;
+import android.graphics.Bitmap;
 import android.graphics.drawable.Icon;
 import android.os.Build;
 import android.os.SystemClock;
@@ -24,6 +25,7 @@ public final class CallMonitor extends NotificationListenerService {
         final long serial,started;
         final CharSequence name;
         final Icon picture;
+        CallAvatar<Bitmap> avatar;
         Call(long user,long when,Person caller) {
             serial=user;started=when;
             name=caller==null?null:caller.getName();
@@ -72,7 +74,12 @@ public final class CallMonitor extends NotificationListenerService {
                     calls.put(sbn.getKey(),call);
                     Profiles p=new Profiles(this);
                     if(active(p)==call){
-                        p.confirmSetup(slot(p,call),serial);
+                        int slot=slot(p,call);
+                        p.confirmSetup(slot,serial);
+                        CallAvatar<Bitmap> saved=old==null?DotAccess.takeAvatar(serial):old.avatar;
+                        if(saved!=null && p.identified(slot) && saved.matches(serial,p.alias(slot)) &&
+                                saved.matches(serial,Choice.callerName(p.alias(slot),call.name)))
+                            call.avatar=saved;
                         if(p.remember(serial,call.name))DotAvatar.remember(p,call);
                     }
                 }

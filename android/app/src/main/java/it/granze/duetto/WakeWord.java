@@ -14,6 +14,7 @@ final class WakeWord {
     }
     static final int RATE=16000, BLOCK=320, EXAMPLES=3;
     private static final int FRAME=400, HOP=160, N=512, BANDS=24, DIM=14;
+    private static final int MIN_COMPARISON_FRAMES=15;
     private static final int[] boundaries=new int[BANDS+2];
     private static final double[] window=new double[FRAME];
     private static final double[][] dct=new double[DIM][BANDS];
@@ -33,7 +34,21 @@ final class WakeWord {
         private int loud,quiet,frames,samples;
         private double noise=80;
         private boolean speaking,over;
-        private int cool;
+        private int cool,steady;
+        private double low,high;
+        // An abrupt rise in room noise can hold the gate open indefinitely.
+        // Only re-estimate the floor after discarding an overlong segment,
+        // and only from a full second of steady background. Never match it.
+        private void recoverNoise(double rms){
+            if(steady==0){low=high=rms;}
+            low=Math.min(low,rms);
+            high=Math.max(high,rms);
+            if(high>low*1.6){steady=0;return;}
+            if(++steady==RATE/BLOCK){
+                noise=Math.max(8,Math.min(800,low));
+                steady=0;
+            }
+        }
         boolean ready(){return frames>=20;}
         boolean speaking(){return speaking;}
         boolean tooLong(){return over;}
@@ -52,14 +67,23 @@ final class WakeWord {
                 if(cool>0){cool--;return null;}
                 loud=above?loud+1:0;
                 if(loud>=2){
-                    speaking=true;over=false;quiet=0;samples=pre.length;
+                    speaking=true;over=false;quiet=steady=0;samples=pre.length;
                     System.arraycopy(pre,0,data,0,samples);
                 }
                 return null;
             }
             if(samples+BLOCK<=data.length){System.arraycopy(chunk,0,data,samples,BLOCK);samples+=BLOCK;}
-            else over=true;
+            else {over=true;recoverNoise(rms);}
             quiet=rms<Math.max(75,noise*1.9)?quiet+1:0;
+            // A brief tap and the following silence can otherwise become
+            // the first third of a real phrase. The pre-roll already contains
+            // two loud blocks. Discard at most four, after 140 ms of quiet.
+            if(!over && quiet==7 && samples<=pre.length+(quiet+2)*BLOCK){
+                speaking=false;loud=0;
+                Arrays.fill(pre,(short)0);
+                Arrays.fill(data,(short)0);
+                return null;
+            }
             if(quiet<16)return null;
             int length=samples-(quiet-2)*BLOCK;
             speaking=false;loud=0;cool=7;
@@ -115,7 +139,7 @@ final class WakeWord {
         int start=0,end=frames;
         while(start<end && energy[start]<.003*max)start++;
         while(end>start && energy[end-1]<.003*max)end--;
-        if(end-start<15 || max<=0)return new byte[0][];
+        if(end-start<MIN_COMPARISON_FRAMES || max<=0)return new byte[0][];
         double[] mean=new double[DIM];
         for(int i=start;i<end;i++)for(int j=0;j<DIM;j++)mean[j]+=coeff[i][j]/(end-start);
         byte[][] out=new byte[end-start][DIM];
@@ -132,7 +156,7 @@ final class WakeWord {
         return out;
     }
     private static boolean comparableLengths(int n,int m){
-        return Math.min(n,m)>=15 && Math.min(n,m)>=.60*Math.max(n,m);
+        return Math.min(n,m)>=MIN_COMPARISON_FRAMES && Math.min(n,m)>=.60*Math.max(n,m);
     }
     /** Symmetric dynamic time warping with a limited rate difference. Lower is closer. */
     static double distance(byte[][] a,byte[][] b){
@@ -164,7 +188,9 @@ final class WakeWord {
             limit=Math.min(.26,Math.max(.12,d*1.25+.018)+.03);
             int[] lengths={words[0].length,words[1].length,words[2].length};
             Arrays.sort(lengths);
-            minFrames=Math.max(PHRASE_MIN,(int)Math.ceil(lengths[1]*.72));
+            // Keep enrollment strict, but allow a faster repetition. Each
+            // third must still be long enough for an independent comparison.
+            minFrames=Math.max(3*MIN_COMPARISON_FRAMES,(int)Math.ceil(lengths[1]*.72));
         }
         private static byte[][] edge(byte[][] word,boolean first){
             int n=word.length/3;
@@ -173,13 +199,26 @@ final class WakeWord {
         // A shared prefix alone or an isolated name must not earn the extra
         // tolerance. Check both ends independently on two reference phrases.
         boolean wholePhrase(byte[][] speech){
+            return wholePhrase(speech,false);
+        }
+        // Keep enrollment strict. A clear winner can tolerate a small change
+        // at the end of one example. Both prefixes and one ending must pass
+        // the original check, including when both Dots share the prefix.
+        boolean wholePhrase(byte[][] speech,boolean allowNearEnd){
             if(speech.length<minFrames)return false;
             byte[][] start=edge(speech,true),end=edge(speech,false);
-            int matches=0;
+            int matches=0,near=0;
             for(byte[][] word:words){
-                if(distance(start,edge(word,true))<.38 && distance(end,edge(word,false))<.38)matches++;
+                double prefix=distance(start,edge(word,true));
+                if(prefix>=.38)continue;
+                double ending=distance(end,edge(word,false));
+                if(ending<.38)matches++;
+                else if(allowNearEnd && prefix<.30 && ending<.42)near++;
             }
-            return matches>=2;
+            return matches>=2 || (matches==1 && near>=1);
+        }
+        boolean accepts(byte[][] speech,double score,double margin){
+            return score<limit && margin>.04 && wholePhrase(speech,score<limit*.90 && margin>.08);
         }
         double score(byte[][] speech){
             double[] d=new double[EXAMPLES];
@@ -236,7 +275,7 @@ final class WakeWord {
             summary.append(" #").append(attempts).append('=').append(verdict)
                 .append(" peak=").append(peak).append(" noise=").append(Math.round(gate.noise))
                 .append(" frames=").append(word==null?0:word.length);
-            if(word!=null && word.length>=15){
+            if(word!=null && word.length>=MIN_COMPARISON_FRAMES){
                 summary.append(" score=").append(points(expected.score(word)))
                     .append(" limit=").append(points(expected.limit)).append(" refs=");
                 for(byte[][] sample:expected.words)
@@ -249,7 +288,7 @@ final class WakeWord {
         }
     }
     static Verdict assess(byte[][] word,Model[] models,int target){
-        if(word.length<15)return Verdict.SHORT;
+        if(word.length<MIN_COMPARISON_FRAMES)return Verdict.SHORT;
         int slot=match(word,models);
         if(slot>=0)return slot==target?Verdict.MATCH:Verdict.OTHER;
         Model expected=models[target];
@@ -261,14 +300,13 @@ final class WakeWord {
         return expected.score(word)<expected.limit?Verdict.AMBIGUOUS:Verdict.DIFFERENT;
     }
     static int match(byte[][] word,Model[] models){
-        if(word.length<15)return -1;
+        if(word.length<MIN_COMPARISON_FRAMES)return -1;
         double best=1,next=1;int slot=-1;
         for(int i=0;i<models.length;i++){
             if(models[i]==null)continue;
             double d=models[i].score(word);
             if(d<best){next=best;best=d;slot=i;}else next=Math.min(next,d);
         }
-        return slot>=0 && best<models[slot].limit && next-best>.04 &&
-                models[slot].wholePhrase(word)?slot:-1;
+        return slot>=0 && models[slot].accepts(word,best,next-best)?slot:-1;
     }
 }

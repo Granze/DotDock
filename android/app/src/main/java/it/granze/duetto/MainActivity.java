@@ -752,7 +752,7 @@ public final class MainActivity extends Activity {
                     if(!mayListen() || !WakeListener.enabled(profiles,slot)){stopWake();return;}
                     dial(slot);
                 };
-                ui.postDelayed(pending,1600);
+                ui.postDelayed(pending,1000);
             }
         });
     }

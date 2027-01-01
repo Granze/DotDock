@@ -2,6 +2,7 @@ package it.granze.duetto;
 
 import android.content.Context;
 import android.graphics.*;
+import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
@@ -24,8 +25,9 @@ final class CallScreen {
         FrameLayout badge=new FrameLayout(c);
         GradientDrawable circle=new GradientDrawable();circle.setShape(GradientDrawable.OVAL);circle.setColor(color);
         badge.setBackground(circle);badge.setClipToOutline(true);
-        Drawable remote=null;
-        if(call.picture!=null)try{remote=call.picture.loadDrawable(c);}catch(RuntimeException ignored){}
+        Bitmap saved=call.avatar!=null && call.avatar.matches(call.serial,name)?call.avatar.saved():null;
+        Drawable remote=saved==null?null:new BitmapDrawable(c.getResources(),saved);
+        if(remote==null && call.picture!=null)try{remote=call.picture.loadDrawable(c);}catch(RuntimeException ignored){}
         if(remote==null){
             TextView initial=new TextView(c);initial.setGravity(Gravity.CENTER);initial.setTextColor(MainActivity.INK);
             initial.setTextSize(64);initial.setText(name.substring(0,name.offsetByCodePoints(0,1)));

@@ -65,15 +65,23 @@ Record “Hei” followed by the Dot’s name, for example “Hei Huginn”. The
 
 Starting in 0.6.6, only phrase templates can arm the clock. DotDock disables name-only and unmarked templates, including those from 0.6.5. Previously enabled commands prompt for a replacement. Tap **Voice command** in preferences to record later. Existing phrase templates recorded in beta.7 or beta.8 retain their listening setting. A new successful recording replaces the previous template for that profile. A cancelled attempt leaves the previous template untouched.
 
-The matcher compares the first and last thirds against at least two examples and rejects phrases shorter than 72% of the median example or 50 feature frames. The score limit is capped at 0.26 and the minimum score gap between two Dots is 0.04. These values are experimental.
+Each enrollment example still requires 50 feature frames. During listening and testing, the phrase must reach 72% of the median training length and at least 45 frames (15 per third). This lets a short phrase be spoken a little faster. The matcher checks the first and last thirds against at least two examples. When the overall score is below 90% of the limit and the lead over the other Dot exceeds 0.08, one ending can score up to 0.42 if its prefix scores below 0.30. Both prefixes and at least one ending still have to pass the usual 0.38 cutoff. Enrollment keeps the original checks. The score limit is capped at 0.26 and the minimum score gap between two Dots is 0.04. These values are experimental.
+
+The detector drops a burst of up to 80 ms followed by at least 140 ms of quiet, so a preceding tap can stay separate from the phrase. The clock discards overlong sounds. If the background has become louder and stays steady for a second after that cutoff, the detector can adjust its noise estimate and wait for a fresh command.
 
 **Calls → Voice setup → Test without calling** checks up to three attempts with the same detector as the clock. It compares the selected template with the other enabled templates. The test stops early after a timeout or prolonged sound. It releases the microphone before showing the result. It cannot dial, save a recording or replace a template.
 
 Each slot can store three quantized acoustic feature sequences in the app’s private preferences. The local detector uses an energy gate, mel-frequency cepstral features and dynamic time warping. It requires an isolated utterance, rejects ambiguous matches and has no speaker authentication. Launching the menu suspends listening. **Calls → Voice setup → Forget wake phrase** removes the saved template for that profile. To open a profile without calling, use **Shortcuts → Open ChatGPT**.
 
+A recognized voice command shows **Cancel** for one second before dialing. Tapping the Dot card skips that countdown.
+
 For an explicit button press or a trained voice match, the launcher opens the ChatGPT Dot page via a package-scoped Android link. The optional accessibility service checks for the exact Dot marker and one visible Chiama or Call description. It waits for a consistent window, makes one accessibility click and waits for an ongoing call notification in the selected Android profile.
 
-The service draws the clock in a temporary `TYPE_ACCESSIBILITY_OVERLAY` window. Once it confirms the call for the requested profile, it shows the avatar and timer in that same window while the main activity returns. Both views use the same notification and timer base. A tap dismisses the temporary window without forwarding the touch to ChatGPT. Locking the phone, switching to another app or reaching the timeout also dismisses it.
+The service draws the clock in a temporary `TYPE_ACCESSIBILITY_OVERLAY` window. Once it confirms the call for the requested profile, it shows the avatar and timer in that same window while the main activity returns. Both views use the same notification and timer base.
+
+During dialing, DotDock reads the saved thumbnail for the selected profile and Dot name on a background thread. Both call views can use it once a matching ongoing call is confirmed. ChatGPT sometimes supplies a generic bitmap first. If that first image differs from the saved one, DotDock keeps the saved one until the notification supplies a different image. Repeated copies of the first bitmap cannot overwrite the thumbnail. If there is no matching thumbnail, the call shows the notification image or the initial.
+
+A tap dismisses the temporary window without forwarding the touch to ChatGPT. Locking the phone, switching to another app or reaching the timeout also dismisses it.
 
 On a Pixel 3a running Android 12L, Android briefly faded the clock when it prepared ChatGPT for portrait while DotDock was locked to landscape. For the most consistent transition, position the phone upright in its landscape stand with the USB-C port on the right and allow Android to rotate to that orientation. The landscape switch in DotDock applies to DotDock. It does not change the system rotation setting.
 

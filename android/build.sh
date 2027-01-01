@@ -20,7 +20,7 @@ if [[ "${FIXTURE:-no}" == yes ]]; then
 else
   DEST=DotDock
 fi
-javac -encoding UTF-8 -cp "$PLATFORM" -d "$B/tests" "$B/src/java/it/granze/duetto/"{Choice,WakeWord,ClockLayout,LightCurve,HeatState}.java test/ChoiceTest.java test/ClockVoiceTest.java test/TranslationTest.java test/HeatTest.java
+javac -encoding UTF-8 -cp "$PLATFORM" -d "$B/tests" "$B/src/java/it/granze/duetto/"{Choice,CallAvatar,WakeWord,ClockLayout,LightCurve,HeatState}.java test/ChoiceTest.java test/ClockVoiceTest.java test/TranslationTest.java test/HeatTest.java
 java -cp "$B/tests" it.granze.duetto.ChoiceTest
 java -cp "$B/tests" it.granze.duetto.ClockVoiceTest
 java -cp "$B/tests" it.granze.duetto.TranslationTest

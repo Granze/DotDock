@@ -66,6 +66,109 @@ public final class ClockVoiceTest {
         }
         return data;
     }
+    private static byte[][] shortPhrase(int length,int first,int last){
+        byte[][] data=new byte[length][14];
+        for(int i=0;i<length;i++)data[i][i<length/3?first:last]=112;
+        return data;
+    }
+    private static void shortPhraseChecks()throws Exception{
+        // Observed frame counts with synthetic features. No user audio or templates.
+        WakeWord.Model enrolled=new WakeWord.Model(new byte[][][]{
+                shortPhrase(55,0,1),shortPhrase(52,0,1),shortPhrase(53,0,1)});
+        WakeWord.Model model=WakeWord.Model.decode(enrolled.encode());
+        WakeWord.Model other=new WakeWord.Model(new byte[][][]{
+                shortPhrase(54,0,2),shortPhrase(53,0,2),shortPhrase(52,0,2)});
+        WakeWord.Model[] models={model,other};
+        for(int n:new int[]{45,46,48,49,50,53,56}){
+            byte[][] faster=shortPhrase(n,0,1);
+            check(WakeWord.match(faster,models)==0);
+            check(WakeWord.assess(faster,models,0)==WakeWord.Verdict.MATCH);
+            check(WakeWord.match(shortPhrase(n,0,2),models)==1);
+            check(WakeWord.match(shortPhrase(n,1,1),models)==-1);
+            check(WakeWord.match(shortPhrase(n,0,0),models)==-1);
+            check(WakeWord.match(shortPhrase(n,3,1),models)==-1);
+            check(WakeWord.match(shortPhrase(n,0,3),models)==-1);
+            check(WakeWord.match(faster,new WakeWord.Model[]{model,model})==-1);
+        }
+        check(WakeWord.assess(shortPhrase(44,0,1),models,0)==WakeWord.Verdict.DURATION);
+        check(WakeWord.Model.PHRASE_MIN==50);
+        WakeWord.Model longer=new WakeWord.Model(new byte[][][]{
+                shortPhrase(72,0,1),shortPhrase(73,0,1),shortPhrase(74,0,1)});
+        check(!longer.wholePhrase(shortPhrase(52,0,1)));
+        check(longer.wholePhrase(shortPhrase(53,0,1)));
+        System.out.println("OK: shorter repetitions, duration floor, prefix, name and ambiguity checks");
+    }
+    private static short[] tone(int frame,int frequency,int amplitude){
+        short[] chunk=new short[WakeWord.BLOCK];
+        for(int i=0;i<chunk.length;i++)
+            chunk[i]=(short)(amplitude*Math.sin((frame*chunk.length+i)*2*Math.PI*frequency/WakeWord.RATE));
+        return chunk;
+    }
+    private static byte[][] withEnding(int strength){
+        byte[][] data=shortPhrase(54,0,1);
+        for(int i=36;i<data.length;i++){
+            data[i][1]=(byte)strength;
+            data[i][3]=(byte)Math.round(Math.sqrt(112*112-strength*strength));
+        }
+        return data;
+    }
+    private static void endingChecks(){
+        byte[][] word=withEnding(112);
+        WakeWord.Model model=new WakeWord.Model(new byte[][][]{
+                withEnding(68),withEnding(68),withEnding(88)});
+        check(!model.wholePhrase(word));
+        check(model.accepts(word,.85*model.limit,.35));
+        check(!model.accepts(word,.85*model.limit,.06));
+        check(!model.accepts(word,.97*model.limit,.35));
+        check(!model.accepts(shortPhrase(54,2,1),.85*model.limit,.35));
+        check(WakeWord.match(word,new WakeWord.Model[]{model})==0);
+        WakeWord.Model none=new WakeWord.Model(new byte[][][]{
+                withEnding(68),withEnding(68),withEnding(68)});
+        check(!none.accepts(word,.05,.35));
+        WakeWord.Model far=new WakeWord.Model(new byte[][][]{
+                withEnding(55),withEnding(55),withEnding(88)});
+        check(!far.accepts(word,.05,.35));
+        System.out.println("OK: a near ending requires two prefixes, one strict ending and a clear winner");
+    }
+    private static byte[][] afterBurst(int burst){
+        WakeWord.Gate gate=new WakeWord.Gate();
+        for(int i=0;i<60;i++)gate.feed(tone(i,100,14));
+        for(int i=0;i<burst;i++)check(gate.feed(tone(i,240,600))==null);
+        for(int i=0;i<9;i++)check(gate.feed(tone(i,100,14))==null);
+        byte[][] heard=null;
+        for(int i=0;i<46;i++){
+            byte[][] speech=gate.feed(i<26?tone(i,i<9?530:1590,1350):tone(i,100,14));
+            if(speech!=null){check(heard==null);heard=speech;}
+        }
+        check(heard!=null);
+        return heard;
+    }
+    private static void ambientChecks(){
+        byte[][] clean=afterBurst(0);
+        check(Arrays.deepEquals(clean,afterBurst(3)));
+        check(Arrays.deepEquals(clean,afterBurst(4)));
+        check(afterBurst(5).length>clean.length);
+        check(afterBurst(9).length>clean.length);
+        WakeWord.Gate gate=new WakeWord.Gate();
+        for(int i=0;i<80;i++)check(gate.feed(tone(i,100,15))==null);
+        for(int i=0;i<600;i++){
+            byte[][] result=gate.feed(tone(i,190,180));
+            check(result==null || result.length==0);
+        }
+        check(!gate.speaking());
+        byte[][] heard=null;
+        for(int i=0;i<95;i++){
+            byte[][] result=gate.feed(i<55?tone(i,1420,2200):tone(i,190,180));
+            if(result!=null){check(heard==null);heard=result;}
+        }
+        check(heard!=null && heard.length>=50);
+        // Long, varying input must never be split up into trigger candidates.
+        gate=new WakeWord.Gate();
+        for(int i=0;i<80;i++)gate.feed(tone(i,100,15));
+        for(int i=0;i<600;i++)check(gate.feed(tone(i,200,i%3==0?1600:400))==null);
+        check(gate.speaking() && gate.tooLong());
+        System.out.println("OK: continuous noise recovery and rejection of overlong input");
+    }
     private static void phraseChecks()throws Exception{
         byte[][] first=command(0,1,112),second=command(0,2,112);
         check(WakeWord.Enrollment.of(true,true,true)==WakeWord.Enrollment.PHRASE);
@@ -94,6 +197,9 @@ public final class ClockVoiceTest {
     }
     public static void main(String[] args)throws Exception{
         phraseChecks();
+        shortPhraseChecks();
+        endingChecks();
+        ambientChecks();
         for(int elapsed:new int[]{0,86,460,599}){
             check(!ClockLayout.canReveal(elapsed,true,false));
             check(!ClockLayout.canReveal(elapsed,false,false));

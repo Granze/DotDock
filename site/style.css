@@ -25,13 +25,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible,.toggle input:focus-v
 h1{font-size:clamp(30px,4.73vw,61px);letter-spacing:-.052em;line-height:1.06;font-weight:800;margin:0}
 h1 span{color:#427461}
 .copy p{font-size:clamp(17px,1.58vw,21px);line-height:1.58;max-width:22em;letter-spacing:-.02em;color:#484c56;margin:1.15em 0 0}
-.actions{display:flex;align-items:center;gap:6px clamp(15px,1.8vw,25px);flex-wrap:wrap;margin-top:clamp(18px,2vw,28px)}
-.actions .setup-link{margin:0}
-.release,.release a{display:flex;align-items:center}
-.release{gap:9px;margin-top:5px;font-size:14px;letter-spacing:-.01em;color:#515761}
-.release a{gap:4px;min-height:32px;font-weight:600;text-decoration:none;color:#305e4c}
-.release a:hover{text-decoration:underline;text-underline-offset:.2em}
-.copy .requirements{font-size:clamp(14px,1.16vw,15px);max-width:29em;letter-spacing:-.008em;line-height:1.52;color:#515761;margin-top:7px;text-wrap:pretty}
+.actions{display:flex;align-items:flex-start;gap:6px clamp(15px,1.8vw,25px);flex-wrap:wrap;margin-top:clamp(18px,2vw,28px)}
+.actions .setup-link{margin:0;min-height:54px}
+.apk-group{display:grid;justify-items:center;gap:8px}
+#apk-version{font-size:14px;letter-spacing:-.01em;color:#515761}
+.copy .requirements{font-size:clamp(14px,1.16vw,15px);max-width:29em;letter-spacing:-.008em;line-height:1.52;color:#515761;margin-top:15px;text-wrap:pretty}
 .demo{margin:0;width:52.5%}
 @media(min-width:981px){
   .demo{align-self:flex-start;margin-top:.5rem}
@@ -96,7 +94,7 @@ legend{font-size:17px;font-weight:600;padding:0;margin-bottom:14px;letter-spacin
   body{width:92%}.intro{gap:1%}.copy{width:47%}.copy p{font-size:16px;max-width:95%}
   h1{font-size:4.93vw}.demo{width:51%}.studio{grid-template-columns:1fr 310px}
   figcaption{font-size:13px;padding-inline:0}
-  .actions .apk{font-size:14px;padding:13px 16px}.actions .setup-link{font-size:14px;gap:5px}
+  .actions .apk{font-size:14px;padding:13px 16px}.actions .setup-link{font-size:14px;gap:5px;min-height:47px}
   .panel{padding:2px 21px}.toggle{padding:10px 0}.details{font-size:max(12px,2.25cqw)}
 }
 @media(max-width:780px){

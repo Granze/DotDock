@@ -1,0 +1,19 @@
+# Local packages, signing data and Android workspace
+/dist/
+*.apk
+*.aab
+*.idsig
+*.p12
+*.jks
+*.keystore
+**/signing/
+**/private/
+**/password
+**/build/
+.gradle/
+.idea/
+local.properties
+*.iml
+.DS_Store
+*.FCStd[0-9]*
+*.FCBak

@@ -1,0 +1,124 @@
+# DotDock, Pixel 3a senza cover • millimetri • prototipo 01
+# Eseguire come macro in FreeCAD. Gli export vanno in una nuova directory.
+# X destra, Y alto, Z verso il retro nelle costruzioni. Alla fine si passa
+# alle coordinate del banco, con il piano XY alla base e il frontale verso -Y.
+import FreeCAD as App, Part, MeshPart, math, os, tempfile, json
+from pathlib import Path
+V=App.Vector
+out=Path(DOTDOCK_DIR) if 'DOTDOCK_DIR' in globals() else Path(tempfile.mkdtemp(prefix='DotDock-',dir=str(Path.home())))
+for q in ['CAD','STL','Viste']: (out/q).mkdir(exist_ok=True,parents=True)
+ang=12.0
+width,height,corner=174.,92.,14.
+joint,depth,wall=17.,50.,2.4
+phoneL,phoneH,phoneT=151.3,70.1,8.2
+offset=-4.7
+play=.60                    # spazio per lato del Pixel
+rim=1.80
+keyW,keyH,keyFit=16.,3.7,.20 # gioco per lato delle linguette
+stopGap=.50
+exitX,exitW,exitH=75.,18.6,16.8
+section=41.
+lean=math.tan(math.radians(ang))
+lift=height/2*math.cos(math.radians(ang))
+def rect(x,y,w,h,r,z,z2,sl=0):
+    b=Part.makeBox(w,h,z2-z,V(x-w/2,y-h/2,z))
+    if r:
+        up=[e for e in b.Edges if e.BoundBox.ZLength>z2-z-.0001]
+        b=b.makeFillet(r,up)
+    if sl:
+        f=min(b.Faces,key=lambda f:f.CenterOfMass.z)
+        b=f.extrude(V(0,sl*(z2-z),z2-z))
+    return b
+def shell(z,end,inset=0):
+    return rect(0,z*lean,width-2*inset,height-2*inset,corner-inset,z,end,lean)
+def refine(sh):
+    sh=sh.removeSplitter()
+    assert sh.isValid() and len(sh.Solids)==1,(sh.isValid(),len(sh.Solids))
+    return sh.Solids[0]
+def onBed(shape,rear=False):
+    a=shape.mirror(V(),V(0,1,0))
+    if rear: a.rotate(V(),V(1,0,0),180)
+    a.translate(V(0,0,-a.BoundBox.ZMin))
+    return a
+def world(shape):
+    a=shape.mirror(V(),V(0,1,0))
+    a.rotate(V(),V(1,0,0),-90-ang)
+    a.translate(V(0,0,lift))
+    return a
+def mesh(sh,p):
+    m=MeshPart.meshFromShape(Shape=sh,LinearDeflection=.035,AngularDeflection=.10,Relative=False)
+    m.write(str(out/(p+'.stl')))
+# Cornice e sedi. Il fondo del vano USB ha più gioco del bordo del vetro.
+front=shell(0,joint)
+front=front.cut(rect(offset,0,phoneL+2*play,phoneH+2*play,8.4,rim,19))
+front=front.cut(rect(-8.1,0,140.2,66.6,7.6,-1,2.1))
+front=front.cut(rect(-80,0,9,47,3,rim,19))
+front=front.cut(rect(76,0,17,50,3,rim,19))
+front=front.cut(rect(77.4,0,14.2,16.6,1.8,.8,19))
+front=front.cut(rect(-1.5,47,83,27,3,rim,19))
+# Passaggi per i microfoni e l'altoparlante, senza pareti sul lato interno.
+for sign in [-1,1]:
+    for x,h in zip([72.0,75.6,79.2,82.8],[8,12,12,8]):
+        front=front.cut(rect(x,sign*16.5,1.85,h,.90,-1,2.4))
+for y in [-7,-3.5,0,3.5,7]:
+    front=front.cut(Part.makeCylinder(.92,8,V(-90,y,6),V(1,0,0)))
+# Calotta cava e distanziali interni.
+outer=shell(joint,depth)
+back=outer.cut(shell(joint-.6,depth-2.6,wall))
+for x in [-52.,52.]:
+    for sign in [-1,1]:
+        y=sign*38.8
+        front=front.cut(rect(x,y,keyW+2*keyFit,keyH+2*keyFit,0,4.2,18))
+        pillar=rect(x,sign*31.,17.,23.,0,joint,depth-2.)
+        back=back.fuse(pillar.common(outer))
+        back=back.fuse(rect(x,y,keyW,keyH,0,5.,joint+.35))
+        back=back.fuse(rect(x,sign*25.5,14.,10.,1.5,rim+phoneT+stopGap,joint+.35))
+back=back.cut(rect(exitX,0,exitW,exitH,3.5,depth-4,depth+1))
+# Feritoie verticali di ventilazione sul retro.
+for i in range(-8,9):
+    h=48.-max(0,abs(i)-5)**2*2.7
+    back=back.cut(rect(i*4.8,depth*lean,2.65,h,1.30,depth-4,depth+1))
+front,back=refine(front),refine(back)
+clip=Part.makeBox(100,160,80,V(section,-80,-5))
+slices=[refine(s.common(clip)) for s in [front,back]]
+# Solo ingombri di riferimento, esclusi dagli STL di stampa.
+phone=rect(offset,0,phoneL,phoneH,9,rim,rim+phoneT)
+male=rect(71.725,0,1.55,8.6,0,4.4,7.4)
+usb=refine(rect(76,0,7,12,.8,1.8,22.8).fuse(male))
+cable=refine(rect(76,0,7.4,13.,1.,22.8,46.).fuse(Part.makeCylinder(2.0,20,V(76,0,45))))
+# Sagoma più lunga per verificare il passaggio della testa completa dalla parete.
+passage=rect(76,0,7.4,13.,1.,22.8,60.)
+tests={}
+for label,a,b in [('giunto',front,back),('guscio_Pixel',front,phone),('coperchio_Pixel',back,phone),
+                  ('guscio_USB',front,usb),('coperchio_USB',back,usb),('coperchio_cavo',back,cable),
+                  ('inserimento_spina',back,passage),('provino',slices[0],slices[1])]:
+    clash=a.common(b).Volume
+    assert abs(clash)<.00001,(label,clash)
+    tests[label]=round(clash,7)
+doc=App.newDocument('DotDock')
+doc.CreatedBy='Maurizio Mangione AKA Granze'
+doc.License='Creative Commons Attribution 4.0 International (CC BY 4.0)'
+doc.LicenseURL='https://creativecommons.org/licenses/by/4.0/'
+pieces=[]
+for id,label,shape,col in [('Frontale','01  Cornice',front,(.86,.79,.69)),('Retro','02  Retro',back,(.39,.33,.29)),('Pixel','Riferimento • Pixel 3a',phone,(.09,.09,.11)),('USB','Riferimento • gomito a 90°',usb,(.29,.29,.29)),('Cavo','Riferimento • spina e cavo',cable,(.92,.91,.89))]:
+    ws=world(shape)
+    assert ws.isValid() and len(ws.Solids)==1
+    obj=doc.addObject('Part::Feature',id)
+    obj.Label=label
+    obj.Shape=ws
+    if obj.ViewObject:obj.ViewObject.ShapeColor=col
+    if id in ['Frontale','Retro']:pieces.append(ws)
+    mesh(ws,'Viste/'+id)
+for n,s,rev in [('01_Frontale',front,False),('02_Retro',back,True),('00A_Prova_frontale',slices[0],False),('00B_Prova_retro',slices[1],True)]:
+    bed=onBed(s,rev)
+    mesh(bed,'STL/'+n)
+    tests[n]=[round(v,3) for v in [bed.BoundBox.XLength,bed.BoundBox.YLength,bed.BoundBox.ZLength,bed.Volume]]
+doc.recompute()
+doc.saveAs(str(out/'CAD'/'DotDock.FCStd'))
+Part.makeCompound(pieces).exportStep(str(out/'CAD'/'DotDock.step'))
+(out/'verifiche.json').write_text(json.dumps(tests,indent=2))
+if App.GuiUp:
+    import FreeCADGui as Gui
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+print('DotDock',str(out),tests)

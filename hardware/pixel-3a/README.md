@@ -1,0 +1,24 @@
+# Pixel 3a desk enclosure
+
+![CAD assembly](../../docs/images/assembly.jpg)
+
+This prototype is for a **bare Pixel 3a** in landscape, USB-C to the right, buttons up. Its projected footprint is 174 × 70.3 mm and it stands 90 mm tall. The screen leans back 12°. The rear shell vents and the opening for the angled USB-C cable must remain clear. During the fit test, check that the front frame leaves the ambient light sensor exposed. With automatic brightness on, cover and uncover the sensor for five seconds and compare the clock’s response with the bare phone.
+
+Start with [the 46 mm fit sample](3MF/00-Provino-USB.3mf). Both pieces are cut straight from the complete front and back. Check the phone edge, the connector, the cable pass-through and both guides without forcing anything. The straight guides have a 0.20 mm allowance per side and no latch. Hold both halves when lifting. Secure the joint temporarily while testing. The connector shape and phone details are approximate. Fit, retention, stability and temperature remain untested.
+
+- [Front](3MF/01-Frontale.3mf) and [rear](3MF/02-Retro.3mf) are separate plates in millimetres. They are oriented with the exterior surface down. Use the same material for the sample and final print. On a 180 mm bed, check the 3 mm side margins before slicing.
+- [STL](STL) contains alternatives to the geometry-only 3MF plates.
+- [FreeCAD document](CAD/DotDock.FCStd) includes reference bodies for the phone and connectors. [STEP](CAD/DotDock.step) contains just the enclosure. The [FreeCAD macro](CAD/DotDock.FCMacro) regenerates the CAD and meshes. To rebuild the plates, put the new meshes in STL and run `python3 plates.py` from this folder.
+- [Istruzioni illustrate di montaggio](montaggio.html) are in Italian. Open the downloaded file locally.
+
+![Cable exit](../../docs/images/rear.jpg)
+
+## Licensing
+
+The DotDock enclosure and fit sample by **Maurizio Mangione AKA Granze** (2027) are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The license covers the geometry and the FCStd, STEP, STL and 3MF model files. See the [complete terms](CC-BY-4.0.txt).
+
+When sharing a model, credit the author, link to the source and license, and indicate any changes. For an unchanged copy you can use the following credit.
+
+> [DotDock Pixel 3a enclosure](https://github.com/Granze/DotDock) © 2027 Maurizio Mangione AKA Granze, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unmodified.
+
+The FreeCAD macro, Python script and documentation use the [MIT License](../../LICENSE). The [DotDock logo](../../brand/NOTICE.txt) is reserved.

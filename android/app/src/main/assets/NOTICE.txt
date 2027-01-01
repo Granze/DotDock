@@ -1,0 +1,9 @@
+DotDock logo, wordmark and app icon
+Copyright (c) 2027 Maurizio Mangione AKA Granze. All rights reserved.
+
+The DotDock logo, wordmark, app icon and variations of these marks are
+reserved wherever they appear, including in software and documentation.
+The MIT and CC BY 4.0 licenses do not grant rights to these marks.
+Obtain permission from the rights holder for reuse of the marks or replace
+them with your own artwork when redistributing the software, except as
+otherwise permitted by applicable law.

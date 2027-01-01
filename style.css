@@ -114,11 +114,18 @@ h2 span,.personal{color:#386c58}
 
 /* The three orthographic renders share an origin. Translate on the projected
    normal of the screen and zoom out as the case opens. */
-.enclosure{overflow:clip;background:radial-gradient(ellipse at 42% 42%,#edf3ec,#dcebe1 80%);display:grid;grid-template-columns:1fr auto;grid-template-areas:"copy download" "diagram diagram" "scrub scrub";align-items:center;border-radius:clamp(22px,2.65vw,36px);padding:clamp(26px,3.4vw,48px) 0 clamp(16px,2vw,27px);--edge:clamp(26px,4vw,54px)}
+.enclosure{overflow:clip;background:radial-gradient(ellipse at 42% 42%,#edf3ec,#dcebe1 80%);display:grid;grid-template-columns:1fr auto;grid-template-areas:"copy download" "diagram diagram" "scrub scrub" "custom custom";align-items:center;border-radius:clamp(22px,2.65vw,36px);padding:clamp(26px,3.4vw,48px) 0;--edge:clamp(26px,4vw,54px)}
 .case-copy{grid-area:copy;padding-inline:var(--edge) 18px;max-width:40em}
 .case-copy p{margin-top:.62em;color:#3f534c}
-.download{grid-area:download;justify-self:end;margin-right:var(--edge);background:var(--ink);border-radius:36px;color:var(--ivory);font-size:15px;letter-spacing:-.02em;font-weight:600;text-decoration:none;padding:13px 20px;transition:background .2s}
-.download:hover{background:#305b4b}
+.download,.design-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);border-radius:36px;color:var(--ivory);font-size:15px;letter-spacing:-.02em;font-weight:600;text-decoration:none;padding:13px 20px;transition:background .2s}
+.download{grid-area:download;justify-self:end;margin-right:var(--edge)}
+.download:hover,.design-link{background:#305b4b}
+.design-link{flex-shrink:0}
+.design-link:hover{background:#203f34}
+.custom-case{grid-area:custom;display:flex;align-items:center;justify-content:space-between;gap:28px;margin:clamp(22px,3vw,40px) var(--edge) 0;padding-top:clamp(26px,3vw,40px);border-top:1px solid #accbbd}
+.custom-case h3{margin:0;font-size:clamp(24px,2.35vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.045em}
+.custom-case h3 span{color:#305e4c}
+.custom-case p{margin:9px 0 0;color:#3f534c;line-height:1.55;letter-spacing:-.013em;text-wrap:pretty}
 .assembly{grid-area:diagram;position:relative;aspect-ratio:2.18;margin-block:1.5% 0;--open:1;pointer-events:none}
 @property --open{syntax:"<number>";inherits:true;initial-value:1}
 @media(prefers-reduced-motion:no-preference){
@@ -165,10 +172,11 @@ footer a{gap:5px}
   h2,.profiles h2{font-size:clamp(26px,7vw,36px)}
   .profiles{display:flex;flex-direction:column;align-items:stretch;gap:24px}
   .profiles p{margin-top:12px}.setup-link{margin-top:4px}
-  .enclosure{--edge:6%;grid-template-columns:1fr;grid-template-areas:"copy" "diagram" "scrub" "download";padding:28px 0}
+  .enclosure{--edge:6%;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "download" "diagram" "scrub" "custom";padding:28px 0}
   .case-copy{padding-inline:var(--edge)}
   .assembly{margin-block:20px 4px}
-  .download{margin:14px 0 0;justify-self:center}
+  .download{margin:18px 0 0 var(--edge);justify-self:start}
+  .custom-case{flex-direction:column;align-items:flex-start;gap:18px}
   .scrub{font-size:13px;gap:11px}
   footer{font-size:14px;margin-top:52px;padding-block:26px;gap:12px}
   .credit{gap:9px}

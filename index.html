@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7f1">
   <title>DotDock – Android Bedside Clock for ChatGPT Dots</title>
-  <meta name="description" content="Turn an old Android phone into a bedside clock and call your ChatGPT Dot by name. Try four clock faces and download the 3D print files for the Pixel 3a case.">
+  <meta name="description" content="Turn an old Android phone into a bedside clock and call your ChatGPT Dot by name. Try four clock faces and design a 3D-printable case for your phone.">
   <link rel="canonical" href="https://granze.net/DotDock/">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://granze.net/DotDock/">
   <meta property="og:site_name" content="DotDock">
   <meta property="og:title" content="DotDock – Android Bedside Clock for ChatGPT Dots">
-  <meta property="og:description" content="Give an old Android phone a spot on your nightstand. Try four clock faces, call your Dot by name and 3D print a case for the Pixel 3a.">
+  <meta property="og:description" content="Give an old Android phone a spot on your nightstand. Try four clock faces, call your Dot by name and design a case to 3D print.">
   <meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1672">
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/bedside.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=ravens">
+  <link rel="stylesheet" href="style.css?v=designer">
   <link rel="preload" href="assets/ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="clock.js?v=2"></script>
@@ -158,7 +158,7 @@
       </div>
       <a class="download" href="https://github.com/Granze/DotDock/releases/download/v0.6.5/DotDock-Pixel-3a-0.6.5.zip">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
-        Download print files<span class="sr"> (ZIP)</span>
+        Download Pixel 3a files<span class="sr"> (ZIP)</span>
       </a>
       <div class="assembly" role="img" aria-label="Exploded view of the white front frame, a Pixel 3a with a right-angle USB-C adapter, and the vented grey back with a recessed DotDock logo.">
         <div class="parts">
@@ -172,6 +172,15 @@
         <span>Assembled</span>
         <input type="range" min="0" max="100" step="1" value="100" aria-label="Case separation" aria-valuetext="Exploded">
         <span>Exploded</span>
+      </div>
+      <div class="custom-case" id="custom-case">
+        <div>
+          <h3>Got a <span>different phone?</span></h3>
+          <p>Enter your phone’s dimensions and download custom 3MF or STL files.</p>
+        </div>
+        <a class="design-link" href="case-designer/">Design your case
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </div>
     </section>
   </main>

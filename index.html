@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f1">
+  <title>DotDock — A bedside clock for your ChatGPT Dot</title>
+  <meta name="description" content="Turn an old Android phone into a bedside clock. Just say your ChatGPT Dot’s name to start a call. Try all four clock styles in your browser.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="clock.js"></script>
+</head>
+<body>
+  <header>
+    <img class="brand" src="assets/wordmark.svg" alt="DotDock" width="512" height="104">
+    <a class="source" href="https://github.com/Granze/DotDock">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.55 11.55 0 0 0 8.36 23.2c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.36-1.29-1.72-1.29-1.72-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.71 1.27 3.37.97.1-.75.41-1.27.74-1.56-2.57-.29-5.27-1.29-5.27-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.19 1.2a11 11 0 0 1 5.81 0c2.21-1.51 3.18-1.2 3.18-1.2.64 1.61.24 2.79.12 3.08.74.82 1.19 1.85 1.19 3.12 0 4.46-2.71 5.44-5.29 5.73.42.36.79 1.07.79 2.16v3.21c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></svg>
+      <span>View on GitHub</span>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+    </a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="heading">
+      <div class="copy">
+        <h1 id="heading">Got an old phone<br><span>lying around?</span></h1>
+        <p>Turn it into a bedside clock. Just say your ChatGPT Dot’s name to start a call.</p>
+      </div>
+      <div class="film">
+        <video muted playsinline loop preload="metadata" controls poster="assets/bedside.jpg" width="1536" height="864" aria-label="Simulated DotDock call" aria-describedby="description">
+          <source src="assets/dotdock.mp4" type="video/mp4">
+          <a href="assets/dotdock.mp4">Watch the DotDock demo</a>
+        </video>
+        <p id="description" class="sr">A bedside clock shows 07:32. The screen switches to Nora’s avatar and a running call timer, then returns to the clock. This silent demo uses a sample assistant.</p>
+        <button class="play" aria-label="Play demo" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M7 4.6Q7 3.1 8.4 4L20 11.2Q21.2 12 20 12.8L8.4 20Q7 20.9 7 19.4Z"/><path class="stop" d="M5.5 5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H15a1 1 0 0 1-1-1Z"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="studio" aria-label="Interactive clock preview" id="clocks">
+      <div class="display">
+        <div class="screen">
+          <div class="details">
+            <time class="date"></time>
+            <span class="level" title="Sample battery level">
+              <svg viewBox="0 0 34 18" fill="none" aria-hidden="true"><rect x="1" y="1" width="28" height="16" rx="3.3" stroke="currentColor" stroke-width="1.7"/><path d="M32 6v6" stroke="currentColor" stroke-linecap="round" stroke-width="2"/><rect x="3.5" y="3.5" width="19.8" height="11" rx="1.5" fill="currentColor"/></svg>
+              <span class="sr">Sample battery level </span>86%
+            </span>
+          </div>
+          <time class="face" aria-label="Local time">
+            <svg id="numbers" viewBox="0 0 1000 340" aria-hidden="true"></svg>
+            <div class="flips" hidden aria-hidden="true"></div>
+            <div class="fuzzy" hidden aria-hidden="true"><span></span><strong></strong></div>
+          </time>
+        </div>
+      </div>
+      <div class="panel">
+        <fieldset>
+          <legend>Clock style</legend>
+          <div class="styles">
+            <label><input type="radio" name="style" value="simple" checked><span>Simple</span></label>
+            <label><input type="radio" name="style" value="bold"><span>Bold</span></label>
+            <label><input type="radio" name="style" value="flip"><span>Flip</span></label>
+            <label><input type="radio" name="style" value="fuzzy"><span>Fuzzy</span></label>
+          </div>
+        </fieldset>
+        <label class="toggle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7.5 3v4M16.5 3v4M3 10h18M8 14h.1M12 14h.1M16 14h.1M8 17.5h.1M12 17.5h.1"/></svg>
+          <span>Show date</span><input id="show-date" type="checkbox" role="switch" checked>
+        </label>
+        <label class="toggle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6.5" width="17.5" height="11" rx="3"/><path d="M22 10v4M5.5 10v4M9 10v4M12.5 10v4"/></svg>
+          <span>Show battery</span><input id="show-battery" type="checkbox" role="switch" checked aria-describedby="sample">
+        </label>
+        <span class="sr" id="sample">The preview uses a sample charge of 86%.</span>
+        <noscript>Enable JavaScript to try the clock styles.</noscript>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

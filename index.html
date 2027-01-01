@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/bedside.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=designer">
+  <link rel="stylesheet" href="style.css?v=calls">
   <link rel="preload" href="assets/ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="clock.js?v=2"></script>
@@ -74,21 +74,53 @@
     <section class="intro" aria-labelledby="heading">
       <div class="copy">
         <h1 id="heading">Got an old phone<br><span>lying around?</span></h1>
-        <p>DotDock turns your Android phone into a bedside clock. Say your ChatGPT Dot’s name to start a call.</p>
-        <a class="setup-link" href="https://github.com/Granze/DotDock#get-started">Set up DotDock on Android
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
-        </a>
+        <p>Call your ChatGPT Dot just by saying its name. Between calls, your Android phone doubles as a bedside clock.</p>
+        <div class="actions">
+          <a class="apk" href="https://github.com/Granze/DotDock/releases/download/v0.6.5/DotDock-0.6.5.apk">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
+            Download for Android<span class="sr"> (signed APK, version 0.6.5)</span>
+          </a>
+          <a class="setup-link" href="https://github.com/Granze/DotDock#get-started">Setup guide
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+          </a>
+        </div>
+        <p class="requirements">Calls require Android 12+ and the ChatGPT app with access to Dots. No API key needed.</p>
       </div>
-      <div class="film">
-        <video muted playsinline loop preload="none" controls poster="assets/bedside.webp" width="1152" height="648" aria-label="Simulated DotDock call" aria-describedby="description">
-          <source src="assets/dotdock.mp4?v=2" type="video/mp4">
-          <a href="assets/dotdock.mp4?v=2">Watch the DotDock demo</a>
-        </video>
-        <p id="description" class="sr">A bedside clock shows 07:32. The screen switches to Huginn’s avatar and a running call timer, then returns to the clock. This silent demo uses a sample assistant.</p>
-        <button class="play" aria-label="Play demo" type="button" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M7 4.6Q7 3.1 8.4 4L20 11.2Q21.2 12 20 12.8L8.4 20Q7 20.9 7 19.4Z"/><path class="stop" d="M5.5 5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H15a1 1 0 0 1-1-1Z"/></svg>
-        </button>
-      </div>
+      <figure class="demo">
+        <div class="film">
+          <video muted playsinline loop preload="none" controls poster="assets/bedside.webp" width="1152" height="648" aria-label="Simulated DotDock call" aria-describedby="description">
+            <source src="assets/dotdock.mp4?v=2" type="video/mp4">
+            <a href="assets/dotdock.mp4?v=2">Watch the DotDock demo</a>
+          </video>
+          <p id="description" class="sr">A bedside clock shows 07:32. The screen switches to Huginn’s avatar and a running call timer, then returns to the clock. This silent demo uses a sample assistant.</p>
+          <button class="play" aria-label="Play demo" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M7 4.6Q7 3.1 8.4 4L20 11.2Q21.2 12 20 12.8L8.4 20Q7 20.9 7 19.4Z"/><path class="stop" d="M5.5 5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1ZM14 5a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H15a1 1 0 0 1-1-1Z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span>Simulated call</span>
+          <span>Case optional. <a href="case-designer/">Design one for your phone
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          </a></span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="steps" aria-labelledby="how">
+      <h2 id="how">How it <span>works.</span></h2>
+      <ol role="list">
+        <li>
+          <h3>Install DotDock</h3>
+          <p>Install the signed APK. Tap the clock, turn on <strong>Call screen</strong> and follow the steps for your first call.</p>
+        </li>
+        <li>
+          <h3>Teach it the name</h3>
+          <p>Turn on <strong>Automatic dialing</strong> and <strong>Voice command</strong>. Say your Dot’s name three times, pausing in between.</p>
+        </li>
+        <li>
+          <h3>Say the name to call</h3>
+          <p>Wait for the clock, then say your Dot’s name once. When the call ends, the clock returns.</p>
+        </li>
+      </ol>
     </section>
     <section id="clocks" aria-labelledby="clock-heading">
       <h2 id="clock-heading">Customize your <span>home screen.</span></h2>
@@ -135,8 +167,8 @@
     </section>
     <section class="profiles" aria-labelledby="accounts">
       <div>
-        <h2 id="accounts">One phone. <span>Two Dots.</span></h2>
-        <p>Sign in to ChatGPT with one account in your personal profile and another in your Android work profile.</p>
+        <h2 id="accounts">One phone.<br><span>One Dot or two.</span></h2>
+        <p>Start with one account. For a second Dot, sign in to ChatGPT with another account in your Android work profile.</p>
         <p>Teach DotDock both names. Then say <strong class="personal">“Huginn”</strong> or <strong class="work">“Muninn”</strong> to call either Dot without switching accounts.</p>
         <a class="setup-link" href="https://github.com/Granze/DotDock#a-second-account-is-optional">Set up a second account
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
@@ -183,6 +215,40 @@
         </a>
       </div>
     </section>
+    <div class="help">
+      <section aria-labelledby="privacy">
+        <h2 id="privacy">Privacy <span>&amp; limits.</span></h2>
+        <p>With voice commands on, DotDock listens for the name locally while the clock is open and the phone is unlocked. It discards the recordings. Open preferences to pause listening.</p>
+        <p>DotDock has no network permission and needs no API key. ChatGPT handles sign-in, the internet connection and the call.</p>
+        <p>DotDock uses notification access to detect calls and Android accessibility to tap the call button. A change to ChatGPT’s layout can interrupt dialing until DotDock is updated.</p>
+        <p>DotDock is an independent project with no affiliation to OpenAI.</p>
+        <a class="setup-link" href="https://github.com/Granze/DotDock#privacy-and-limitations">Review app permissions
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+        </a>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Common <span>questions.</span></h2>
+        <details name="faq">
+          <summary>Will it work on my Android phone?</summary>
+          <p>The clock runs on Android 10 or later. To call by name, you need Android 12 or later and an account that can already call a Dot in the ChatGPT app. Try a call there first.</p>
+        </details>
+        <details name="faq">
+          <summary>Do I need a second account?</summary>
+          <p>No. You can call one Dot with your usual account. An Android work profile lets you <a href="#accounts">add a second account</a> if your phone supports it.</p>
+        </details>
+        <details name="faq">
+          <summary>Do I need a 3D printer?</summary>
+          <p>No. Prop up your phone in landscape on any stand. If you have access to a printer, use the <a href="#case">Pixel 3a files</a> or <a href="case-designer/">customize the case</a> for another phone.</p>
+        </details>
+        <details name="faq">
+          <summary>How do I install the APK?</summary>
+          <p>Tap <a href="#heading">Download for Android</a> on your phone and open the APK from Downloads. If Android asks, allow installs from that source, tap <strong>Install</strong>, then turn the permission off again. See <a href="https://support.google.com/android/answer/9457058?hl=en">Android Help</a> for details.</p>
+        </details>
+        <a class="setup-link" href="https://github.com/Granze/DotDock/issues">Report an issue on GitHub
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+        </a>
+      </section>
+    </div>
   </main>
   <footer>
     <div class="credit">

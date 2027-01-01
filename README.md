@@ -6,13 +6,13 @@
 </h1>
 
 <p align="center">
-  Turn a spare Android phone into a bedside clock. Say your ChatGPT Dot’s name to call it.
+  Call your ChatGPT Dot hands-free from a spare Android phone. Between calls, it doubles as a bedside clock.
 </p>
 
 <p align="center">
   <a href="https://granze.net/DotDock/">Try the clocks</a> ·
-  <a href="https://github.com/Granze/DotDock/releases/download/v0.6.5/DotDock-0.6.5.apk"><strong>Download the APK</strong></a> ·
-  <a href="https://github.com/Granze/DotDock/releases/tag/v0.6.5">Release notes</a> ·
+  <a href="https://github.com/Granze/DotDock/releases/download/v0.6.6/DotDock-0.6.6.apk"><strong>Download the APK</strong></a> ·
+  <a href="https://github.com/Granze/DotDock/releases/tag/v0.6.6">Release notes</a> ·
   <a href="hardware/pixel-3a/README.md">Print the case</a> ·
   <a href="docs/prova.md">Guida in italiano</a>
 </p>
@@ -21,25 +21,40 @@
 
 *Concept render of the optional Pixel 3a enclosure in white and sage. The printed fit still needs testing.*
 
-When you say the name, the clock stays on screen until the call connects. Then you see your Dot’s avatar, name and a timer. When the call ends, the clock returns and listening resumes. The phone works on its own after setup.
+When you say your wake phrase, the clock stays on screen until the call connects. Then you see your Dot’s avatar, name and a timer. When the call ends, the clock returns and listening resumes. The phone works on its own after setup.
 
 ## Get started
 
 The clock runs on **Android 10 or later**. Voice calls require **Android 12 or later**, the [ChatGPT Android app](https://play.google.com/store/apps/details?id=com.openai.chatgpt) and an account that can already call a Dot.
 
-1. Install the [signed APK](https://github.com/Granze/DotDock/releases/tag/v0.6.5) or [build it from source](android/README.md). Tap anywhere on the clock to open preferences.
-2. Enable **Call screen** to let DotDock recognize an ongoing ChatGPT call. On your Dot card, select **Set up calls → Open ChatGPT**.
+1. Install the [signed APK](https://github.com/Granze/DotDock/releases/tag/v0.6.6) or [build it from source](android/README.md). Tap anywhere on the clock to open preferences.
+2. Enable **Call screen** and allow notification access for DotDock. Check [ChatGPT call notifications](#chatgpt-call-notifications) before selecting **Set up calls → Open ChatGPT** on your Dot card.
 3. Check the name in ChatGPT, tap the phone icon and allow ChatGPT to use the microphone when prompted. Say goodbye and return to DotDock. You can revisit these steps under **Help → First call**.
 4. Enable **Automatic dialing** and review the Android accessibility prompt. Tap the card to try a call. To open ChatGPT without calling, use **Shortcuts → Open ChatGPT**.
-5. Turn on **Voice command** and allow DotDock to use the microphone. Say the name three times, pausing between repetitions. When the clock returns, wait two seconds and say the name once.
+5. Turn on **Voice command** and allow DotDock to use the microphone. Say “Hei” followed by your Dot’s name, for example “Hei Huginn”. Repeat the full phrase three times from your usual distance. Pause between repetitions. When the clock returns, wait two seconds and say the phrase once.
 
-Open the menu to pause listening. To teach the name again, go to **Calls → Voice setup**. During a call, the sage dot at the top right opens preferences.
+DotDock 0.6.6 uses the same “Hei” prefix for every Dot. Earlier name-only commands are disabled on upgrade. If you skip the prompt, tap **Voice command** for that Dot to record the full phrase later. **Calls → Voice setup → Test without calling** lets you check three attempts without placing a call.
+
+Open the menu to pause listening. To change the command, go to **Calls → Voice setup**. During a call, the sage dot at the top right opens preferences.
+
+To use the clock on battery power, turn on **Keep screen on while unplugged**. At 10% or less while unplugged, the battery percentage appears even in **Time only**.
+
+### ChatGPT call notifications
+
+In Android, open **Settings → Apps → ChatGPT → Notifications**. Leave the main notification switch and both categories below on. If you have a work profile, repeat this for the ChatGPT app with the briefcase icon.
+
+| Category | What it does |
+| --- | --- |
+| **Codex Voice** (Italian **Codex Voce**) | Keeps the ongoing call visible to DotDock so it can show the avatar and timer. This includes calls you start yourself. |
+| **Incoming calls** (Italian **Chiamate in arrivo**) | Alerts you when a call comes in. Enabling only this category can leave DotDock on the clock during an outgoing call. |
+
+You can turn off other categories, including messages and responses, to avoid duplicate alerts. These labels can change between ChatGPT versions. If you hear the Dot while the clock stays on screen, check **Codex Voice** in the correct profile and **Call screen** in DotDock.
 
 ### A second account is optional
 
 Choose **Add a second account** to link an Android work profile. If you create one, Android asks you to make DotDock the administrator of that profile. Cancel if Android offers to replace an existing profile. Removing a work profile deletes its local data.
 
-Sign in to the second copy of ChatGPT, marked with a briefcase. Make a first call there to grant microphone access, then teach the second name in the **personal** copy of DotDock. Leave both voice switches on.
+Sign in to the second copy of ChatGPT, marked with a briefcase. Make a first call there to grant microphone access, then record the second phrase, for example “Hei Muninn”, in the **personal** copy of DotDock. Leave both voice switches on.
 
 Each name selects an Android profile. ChatGPT decides which Dot opens in that profile. Check the selected Dot after switching accounts. Work profile policies can limit app launches or notifications.
 
@@ -57,7 +72,9 @@ The [enclosure](hardware/pixel-3a/README.md) holds a bare Pixel 3a in landscape 
 
 For a Bambu Lab A1 mini with a 0.4 mm nozzle, open the [PLA front](hardware/pixel-3a/Bambu/DotDock-01-Frontale-A1-mini-PLA.3mf) and [PETG rear](hardware/pixel-3a/Bambu/DotDock-02-Retro-A1-mini-PETG.3mf) as separate Bambu Studio projects. The rear project includes the recessed DotDock symbol. The generic models are unmarked.
 
-Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.5/DotDock-Pixel-3a-0.6.5.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
+Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.6/DotDock-Pixel-3a-0.6.6.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
+
+**Prototype fit.** On the first print, the Pixel could move in the frame and the two halves could separate. Hold both halves when lifting. The [V2 latch samples](hardware/latch-v2/) are a separate experiment awaiting a physical fit test.
 
 ### Got a different phone?
 
@@ -77,7 +94,7 @@ DotDock is an independent, experimental project. The Android app has no network 
 
 - **Notification access** gives broad visibility. DotDock filters for ongoing ChatGPT calls and stores the name and a small avatar image locally for each profile. The name also appears in Android launcher shortcuts.
 - **Accessibility** can read and control windows. DotDock looks for the Dot header and a single labeled call button in ChatGPT. It keeps the clock visible while starting a call. A tap dismisses the temporary clock. Changes to ChatGPT’s layout or labels can interrupt dialing.
-- **Microphone access** lets DotDock learn a name and listen while the unlocked clock is in front. It saves acoustic features locally and discards the recordings. A similar sound or another speaker can trigger a call. You have a short window to cancel.
+- **Microphone access** lets DotDock learn a wake phrase and listen while the unlocked clock is in front. It saves acoustic features locally and discards the recordings. A similar sound or another speaker can trigger a call. You have a short window to cancel.
 
 See the [Android implementation and tests](android/README.md) for details.
 

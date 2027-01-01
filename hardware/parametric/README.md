@@ -1,6 +1,8 @@
 # DotDock parametric case · beta
 
-[DotDock.scad](DotDock.scad) is a self-contained OpenSCAD model with Customizer controls. It generates an unbranded frame and ventilated back for a phone in landscape with a right-angle USB-C adapter. The viewing angle is 12°. The original [Pixel 3a files](../pixel-3a/) remain available separately.
+[DotDock.scad](DotDock.scad) is a self-contained OpenSCAD model with Customizer controls. It generates an unbranded frame and ventilated back for a phone in landscape with a right-angle USB-C adapter. The viewing angle is 12°. The original [Pixel 3a files](https://github.com/Granze/DotDock/tree/main/hardware/pixel-3a) remain available separately.
+
+For a bare Pixel 3a on an A1 mini, try the [PLA fit frame](DotDock-Pixel-3a-Fit-025-A1-mini-PLA.3mf) first. It uses 0.25 mm clearance per side on both axes. Verify the fit on your printer before making the complete case. The frame checks the phone outline only. Use the USB sample to check the connector.
 
 ## Choose a workflow
 

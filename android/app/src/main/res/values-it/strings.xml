@@ -6,10 +6,7 @@
     <string name="link_confirmation">Android mostra un altro profilo (n. %1$d). Verifica che sia il tuo profilo di lavoro. Associalo a «%2$s» solo se vuoi aprire la sua copia di ChatGPT. DotDock non può leggere quale account ha effettuato l’accesso.</string>
     <string name="open_name">Apri %1$s</string>
     <string name="call_undo">"Chiamo · %1$s     Annulla"</string>
-    <string name="teach_phrase">Pronuncia %1$s tre volte, con una pausa tra le ripetizioni. Il telefono conserva solo il modello del suono, senza registrazioni.\n\nCon l’orologio visibile, un suono simile può avviare una chiamata al Dot di questo profilo. Hai un momento per annullare. Apri il menu per sospendere l’ascolto.</string>
-    <string name="quoted">«%1$s»</string>
-    <string name="your_dot_name">il nome del Dot</string>
-    <string name="repeat_sample">"%1$d di 3  ·  Ripeti il nome"</string>
+    <string name="teach_phrase">Pronuncia «%1$s» tre volte dalla distanza abituale. Fai una pausa solo tra una ripetizione e l’altra.\n\nSi salva solo il modello del suono. Suoni simili possono avviare una chiamata. Tocca Annulla per fermarla.</string>
     <string name="battery_description">, batteria %1$s</string>
     <string name="battery_temperature">Temperatura batteria</string>
     <string name="temperature_unavailable">Non disponibile</string>
@@ -41,6 +38,8 @@
     <string name="no_light_sensor">Sensore di luce non disponibile.</string>
     <string name="landscape">Blocca in orizzontale</string>
     <string name="stay_awake">Schermo acceso in carica</string>
+    <string name="stay_awake_battery">Schermo acceso a batteria</string>
+    <string name="low_battery_description">, batteria scarica al %1$s</string>
     <string name="account">ACCOUNT</string>
     <string name="single_account">Usa un solo account</string>
     <string name="single_explain">Resta visibile la scheda personale. Il profilo di lavoro e i suoi dati restano sul telefono. Le scorciatoie di lavoro in DotDock smetteranno di aprirlo.</string>
@@ -106,13 +105,13 @@
     <string name="calls_os">Il riconoscimento delle chiamate richiede Android 12 o successivo.</string>
     <string name="notifications_yes">Accesso alle notifiche attivo.</string>
     <string name="notifications_no">Accesso alle notifiche disattivato.</string>
-    <string name="notification_scope">\n\nAndroid concede accesso anche alle notifiche di altre app. DotDock filtra quelle di ChatGPT e non salva il contenuto. Puoi revocare il permesso in qualsiasi momento.</string>
+    <string name="notification_scope">\n\nIn Android, apri le notifiche di ChatGPT in ogni profilo. Lascia attive «Codex Voce» per mostrare l’avatar durante la chiamata e «Chiamate in arrivo» per le chiamate in ingresso. Puoi disattivare le altre categorie. I nomi possono variare.\n\nAndroid concede accesso anche alle notifiche di altre app. DotDock filtra quelle di ChatGPT e non salva il contenuto. Puoi revocare il permesso in qualsiasi momento.</string>
     <string name="notification_data">\n\nDotDock conserva sul telefono il nome e una miniatura dell’avatar della chiamata per la scheda del profilo. Le notifiche di lavoro potrebbero essere bloccate.</string>
     <string name="android_settings">Impostazioni Android</string>
     <string name="help_dual">Per il secondo account, tocca la scheda Lavoro e scegli Collega. Accedi con il secondo account nella copia di ChatGPT con la valigetta. Ripeti la prima chiamata per ogni profilo.</string>
     <string name="help_single">Per un solo account è tutto. Se in futuro vuoi aggiungerne un altro, tocca l’orologio e scegli Aggiungi un secondo account.</string>
     <string name="help_title">Come usare DotDock</string>
-    <string name="help_text">Tocca l’orologio per aprire il menu. In chiamata usa il punto in alto a destra.\n\nLa luminosità automatica segue la luce della stanza. Disattivala per scegliere un livello fisso.\n\nAttiva Schermata chiamata e tocca Configura chiamate sulla scheda del Dot. Per il microfono di ChatGPT segui Prima chiamata. Poi abilita Comando della cornetta per chiamare dalla scheda. Per aprire ChatGPT senza chiamare usa Scorciatoie → Apri ChatGPT.\n\nAttiva Comando vocale per insegnare a DotDock il nome da riconoscere. Puoi ripetere la prova da Chiamate → Impostazione vocale. Pronuncia il nome con l’orologio visibile, poi fai una pausa. Per sospendere l’ascolto apri il menu.\n\n</string>
+    <string name="help_text">Tocca l’orologio per aprire il menu. In chiamata usa il punto in alto a destra.\n\nCon «Schermo acceso a batteria» DotDock resta visibile anche senza caricatore. Al 10% o meno, se il telefono è scollegato, vedi la batteria anche in «Solo orario».\n\nLa luminosità automatica segue la luce della stanza. Disattivala per scegliere un livello fisso.\n\nAttiva Schermata chiamata e tocca Configura chiamate sulla scheda del Dot. Per il microfono di ChatGPT segui Prima chiamata. Poi abilita Comando della cornetta per chiamare dalla scheda. Per aprire ChatGPT senza chiamare usa Scorciatoie → Apri ChatGPT.\n\nAttiva Comando vocale. Registra «Hei» seguito dal nome del Dot, senza pause tra le parole. Per verificarlo vai su Chiamate → Impostazione vocale → Prova senza chiamare. Pronuncia il comando con l’orologio visibile, poi fai una pausa. Per sospendere l’ascolto apri il menu.\n\n</string>
     <string name="licenses">Licenze</string>
     <string name="notices_missing">Avvisi non disponibili.</string>
     <string name="pin_hint">Tieni premuta l’icona di DotDock e trascina il collegamento sulla Home.</string>
@@ -120,8 +119,18 @@
     <string name="find_explain">Dopo l’accesso a ChatGPT, puoi attivare DotDock · Comando vocale in Accessibilità. DotDock aprirà la pagina del Dot senza chiamare e salverà sul telefono solo il nome del profilo mostrato vicino alla cornetta. Il nome sarà visibile anche nelle scorciatoie. Android concede al servizio la possibilità di vedere e controllare lo schermo.</string>
     <string name="later">Non ora</string>
     <string name="check_profile_chat">Controlla il profilo e ChatGPT.</string>
-    <string name="setup">Configura</string>
-    <string name="train_again">Ripeti la prova vocale</string>
+    <string name="probe">Prova senza chiamare</string>
+    <string name="probe_speak">%1$d di %2$d   ·   Pronuncia «%3$s», poi fai una pausa di un secondo. La prova non avvia chiamate.</string>
+    <string name="probe_count">Tentativi riconosciuti   %1$d su %2$d.</string>
+    <string name="probe_match">Comando riconosciuto per questo Dot.</string>
+    <string name="probe_other">Ho riconosciuto il comando dell’altro Dot. Controlla il profilo selezionato e ripeti la frase completa.</string>
+    <string name="probe_ambiguous">I comandi si somigliano troppo. Ripeti la frase completa scandendo bene il nome del Dot.</string>
+    <string name="probe_duration">La durata è molto diversa dagli esempi. Ripeti le stesse parole allo stesso ritmo.</string>
+    <string name="probe_short">Suono troppo breve. Attendi il messaggio e pronuncia il comando intero.</string>
+    <string name="probe_long">Suono troppo lungo o rumore continuo. Riduci il rumore di fondo e fai una pausa prima e dopo il comando.</string>
+    <string name="probe_no_signal">Nessun suono si è distinto dal rumore di fondo. Avvicinati al telefono e riprova.</string>
+    <string name="probe_different">Ho rilevato un suono diverso dal comando registrato. Riprova alla stessa distanza usata durante la configurazione.</string>
+    <string name="train_again">Registra di nuovo il comando</string>
     <string name="forget_voice">Dimentica la voce</string>
     <string name="profile_first">Configura prima il profilo e ChatGPT.</string>
     <string name="mic_missing">Microfono non disponibile. L’ascolto resta spento.</string>
@@ -129,10 +138,10 @@
     <string name="quiet">Un momento di silenzio…</string>
     <string name="retry">Riprova</string>
     <string name="save_failed">Non riesco a salvare il modello vocale.</string>
-    <string name="wake_ready">Comando vocale attivo. Quando vedi l’orologio, pronuncia il nome.</string>
+    <string name="wake_ready">Comando vocale attivo. Quando vedi l’orologio, pronuncia «%1$s».</string>
     <string name="open_dot_failed">Non riesco ad aprire il Dot in questo profilo.</string>
     <string name="interrupted">Comando interrotto. Verifica la schermata di ChatGPT.</string>
-    <string name="not_confirmed">Chiamata non confermata da ChatGPT.</string>
+    <string name="not_confirmed">Notifica di chiamata assente. Controlla «Codex Voce» nelle notifiche di ChatGPT.</string>
     <string name="not_unique">Non trovo una sola cornetta nella schermata Dot.</string>
     <string name="unresponsive">La cornetta non risponde. Apri la chiamata manualmente.</string>
     <string name="shortcut_blocked">Profilo non disponibile. Controlla la configurazione.</string>
@@ -140,11 +149,9 @@
     <string name="work">Lavoro</string>
     <string name="during_call">"In chiamata  ·  %s"</string>
     <string name="listen_failed">Ascolto sospeso. Controlla il microfono e riprova dal menu.</string>
-    <string name="first_sample">"1 di 3  ·  Pronuncia il nome del Dot"</string>
     <string name="train_expired">Tempo scaduto. Avvicinati al telefono e riprova in un luogo tranquillo.</string>
-    <string name="short_phrase">Di’ solo il nome, poi fai una pausa.</string>
-    <string name="different_sound">Suono diverso. Ripeti il nome allo stesso volume.</string>
-    <string name="conflict">I due richiami sono troppo simili. Prova a usare un nome diverso o aggiungi «Ehi».</string>
+    <string name="different_sound">Suono diverso. Ripeti «%1$s» allo stesso volume.</string>
+    <string name="conflict">I comandi si somigliano troppo. Registra di nuovo la frase completa scandendo bene il nome del Dot.</string>
     <string name="voice_access">DotDock rileva e salva il nome del Dot per schede e scorciatoie. Su tua richiesta cerca la cornetta nella sezione Dot di ChatGPT, la attiva una volta e torna in primo piano quando la chiamata è confermata. Può vedere e controllare la schermata. Non salva messaggi o schermate. Dalla notifica di chiamata conserva sul telefono una miniatura dell’avatar.</string>
     <string name="admin">Se scegli di creare un profilo, DotDock lo inizializza solo per la seconda copia di ChatGPT. Non imposta criteri di blocco o cancellazione.</string>
     <string name="personal_app">DotDock · Personale</string>
@@ -156,7 +163,7 @@
     <string name="first_generic">1. Apri ChatGPT nel profilo desiderato e seleziona il tuo Dot.</string>
     <string name="first_personal">1. In ChatGPT accedi con il tuo account personale e verifica il nome del Dot.</string>
     <string name="first_work">1. Nella copia di ChatGPT con la valigetta accedi con il secondo account e verifica il nome del Dot.</string>
-    <string name="first_call_steps">\n\n2. Tocca la cornetta del Dot. Se Android lo chiede, consenti a ChatGPT di usare il microfono mentre usi l’app.\n\n3. Saluta il Dot e torna in DotDock senza valigetta. Attiva «Comando vocale» per insegnare il nome.\n\nChatGPT usa il microfono per la chiamata. DotDock chiede un permesso separato per riconoscere il nome.</string>
+    <string name="first_call_steps">\n\nIn Android, apri le notifiche di ChatGPT in ogni profilo. Lascia attive «Codex Voce» per mostrare l’avatar durante la chiamata e «Chiamate in arrivo» per le chiamate in ingresso. Puoi disattivare le altre categorie. I nomi possono variare.\n\n2. Tocca la cornetta del Dot. Se Android lo chiede, consenti a ChatGPT di usare il microfono mentre usi l’app.\n\n3. Saluta il Dot e torna in DotDock senza valigetta. Attiva «Comando vocale» e registra «Hei» seguito dal nome del Dot.\n\nChatGPT usa il microfono per la chiamata. DotDock chiede un permesso separato per riconoscere la frase.</string>
     <string name="already_done">Già fatto</string>
     <string name="first_notifications">Attiva prima «Schermata chiamata» e poi torna su questa scheda.\n\n</string>
     <string-array name="clock_styles">
@@ -165,4 +172,11 @@
         <item>Flip Clock</item>
         <item>Fuzzy Clock</item>
     </string-array>
+    <string name="record_phrase">Registra frase</string>
+    <string name="repeat_phrase">%1$d di %2$d  ·  Pronuncia «%3$s»</string>
+    <string name="incomplete_phrase">Pronuncia «%1$s» tutto di seguito, poi fai una pausa.</string>
+    <string name="inconsistent_phrase">I tre esempi suonano diversi. Riprova con le stesse parole dalla distanza abituale.</string>
+    <string name="wake_phrase">Hei %1$s</string>
+    <string name="generic_phrase">Hei + nome del Dot</string>
+    <string name="replace_name">Il comando precedente è disattivato. Per riattivare la chiamata a voce, registra la frase completa.</string>
 </resources>

@@ -9,7 +9,31 @@ public final class HeatTest {
     private static void check(boolean ok,String message) {
         if(!ok)throw new AssertionError(message);
     }
+    private static void powerAndLevel(){
+        HeatState s=new HeatState();
+        check(!s.lowBattery() && s.displayedPercent(true)==-1,"no reading at startup");
+        for(boolean plugged:new boolean[]{true,false}){
+            for(int level:new int[]{11,10,9,1,0,10,11,100,-1,101}){
+                s.battery(true,300,BATTERY_HEALTH_GOOD,level,100,plugged);
+                boolean low=!plugged && level>=0 && level<=10;
+                check(s.lowBattery()==low,"threshold "+level);
+                check(s.displayedPercent(true)==(low?level:-1),"time only "+level);
+                check(s.displayedPercent(false)==(level>100?-1:level),"standard "+level);
+                check(s.keepScreenOn(true,false)==plugged,"charging only");
+                check(s.keepScreenOn(false,true)!=plugged,"battery only");
+                check(s.keepScreenOn(true,true) && !s.keepScreenOn(false,false),"both or neither");
+            }
+        }
+        s.battery(true,300,BATTERY_HEALTH_OVERHEAT,1,10,false);
+        check(s.displayedPercent(true)==10 && s.warning()==BATTERY,"heat and low charge coexist");
+        s.battery(true,300,BATTERY_HEALTH_GOOD,1,10,true);
+        check(!s.lowBattery() && s.displayedPercent(true)==-1 && s.displayedPercent(false)==10,
+                "reconnecting at the same percentage");
+        s.battery(false,300,BATTERY_HEALTH_UNKNOWN,0,100,false);
+        check(!s.lowBattery() && s.displayedPercent(true)==-1,"missing battery");
+    }
     public static void main(String[] args) {
+        powerAndLevel();
         HeatState s=new HeatState();
         check(s.warning()==NONE && s.reading(Locale.ITALY,"–").equals("–"),"unknown at start");
         s.battery(true,278,BATTERY_HEALTH_GOOD,5,8,true);
@@ -42,6 +66,6 @@ public final class HeatTest {
         check(s.reading(Locale.ITALY,"–").equals("0,0 °C") && s.percent==-1,"real zero");
         s.battery(true,-14,BATTERY_HEALTH_COLD,9,100,false);
         check(s.reading(Locale.ITALY,"–").equals("-1,4 °C") && s.warning()==NONE,"below zero");
-        System.out.println("OK: battery temperature, charge, Android heat warnings and recovery");
+        System.out.println("OK: independent screen settings, low charge in both clock modes, heat and recovery");
     }
 }

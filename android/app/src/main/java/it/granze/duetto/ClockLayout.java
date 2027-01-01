@@ -23,6 +23,20 @@ final class ClockLayout {
         }
     }
     static final int LIGHT=0,BOLD=1,FLIP=2,FUZZY=3;
+    // On the Pixel 3a the outgoing task could linger for 460 ms after
+    // onResume. A reused task may also skip the entry animation callback.
+    static boolean canReveal(long elapsedMs,boolean entered,boolean identifying){
+        if(identifying)return entered || elapsedMs>=700;
+        return elapsedMs>=600 && (entered || elapsedMs>=900);
+    }
+    // Display rotations are quarter turns. Preserve the physical orientation
+    // of the clock if a portrait app changes the size of the overlay.
+    static int transitionDegrees(int start,int current,int w,int h){
+        if(start<0 || w>=h)return 0;
+        int delta=(start-current+4)%4;
+        if(delta==1 || delta==3)return delta==1?90:-90;
+        return start==3?-90:90;
+    }
     private static final String[] HOURS={"twelve","one","two","three","four","five",
             "six","seven","eight","nine","ten","eleven"};
     private static final String[] MINUTES={"","five","ten","a quarter","twenty","twenty-five","half"};

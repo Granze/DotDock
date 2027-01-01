@@ -6,10 +6,7 @@
     <string name="link_confirmation">Android found profile %1$d. Make sure this is your work profile before linking it to “%2$s”. DotDock can’t check which account is signed in to ChatGPT.</string>
     <string name="open_name">Open %1$s</string>
     <string name="call_undo">"Calling · %1$s     Cancel"</string>
-    <string name="teach_phrase">Say %1$s three times, pausing between repetitions. Your phone saves a sound pattern without keeping the recordings.\n\nWhile the clock is visible, a similar sound can start a call to this profile’s Dot. You’ll have a moment to cancel. Open the menu to pause listening.</string>
-    <string name="quoted">“%1$s”</string>
-    <string name="your_dot_name">your Dot’s name</string>
-    <string name="repeat_sample">"%1$d of 3  ·  Repeat the name"</string>
+    <string name="teach_phrase">Say “%1$s” three times. Pause between repetitions and speak from your usual distance.\n\nOnly a sound pattern is saved. Similar sounds can start a call. Tap Cancel to stop it.</string>
     <string name="battery_description">, battery %1$s</string>
     <string name="battery_temperature">Battery temperature</string>
     <string name="temperature_unavailable">Unavailable</string>
@@ -41,6 +38,8 @@
     <string name="no_light_sensor">Light sensor unavailable.</string>
     <string name="landscape">Lock to landscape</string>
     <string name="stay_awake">Keep screen on while charging</string>
+    <string name="stay_awake_battery">Keep screen on while unplugged</string>
+    <string name="low_battery_description">, low battery at %1$s</string>
     <string name="account">ACCOUNT</string>
     <string name="single_account">Use one account</string>
     <string name="single_explain">Only the personal card will be visible. Your work profile and its data will stay on the phone. DotDock work shortcuts will stop opening it.</string>
@@ -106,13 +105,13 @@
     <string name="calls_os">The call screen requires Android 12 or later.</string>
     <string name="notifications_yes">Notification access is on.</string>
     <string name="notifications_no">Notification access is off.</string>
-    <string name="notification_scope">\n\nAndroid also grants access to other apps’ notifications. DotDock filters ChatGPT call notifications and does not save their message text. You can revoke access at any time.</string>
+    <string name="notification_scope">\n\nIn Android, open ChatGPT notifications for each profile. Keep Codex Voice on for the avatar during calls and Incoming calls for incoming alerts. You can turn off other categories. Labels may vary.\n\nAndroid also grants access to other apps’ notifications. DotDock filters ChatGPT call notifications and does not save their message text. You can revoke access at any time.</string>
     <string name="notification_data">\n\nDotDock saves the caller name and a small avatar image on this phone for the profile card. Work notifications may be blocked.</string>
     <string name="android_settings">Android settings</string>
     <string name="help_dual">For a second account, tap the Work card and select Link. Sign in to your second account in the copy of ChatGPT with the briefcase icon. Make a first call in each profile.</string>
     <string name="help_single">You’re all set for one account. To add another one later, tap the clock and choose Add a second account.</string>
     <string name="help_title">Using DotDock</string>
-    <string name="help_text">Tap the clock to open the menu. During a call, tap the dot at the top right.\n\nAutomatic brightness follows the light in the room. Turn it off to set a fixed level.\n\nEnable Call screen and tap Set up calls on the Dot card. See First call for ChatGPT microphone instructions. Then enable Automatic dialing to call from the card. To open ChatGPT without calling, choose Shortcuts → Open ChatGPT.\n\nTurn on Voice command to teach DotDock your wake phrase. You can change it under Calls → Voice setup. Say it with the clock visible, then pause. Open the menu to pause listening.\n\n</string>
+    <string name="help_text">Tap the clock to open the menu. During a call, tap the dot at the top right.\n\nTurn on “Keep screen on while unplugged” to keep DotDock visible on battery power. At 10% or less while unplugged, the battery appears even in “Time only”.\n\nAutomatic brightness follows the light in the room. Turn it off to set a fixed level.\n\nEnable Call screen and tap Set up calls on the Dot card. See First call for ChatGPT microphone instructions. Then enable Automatic dialing to call from the card. To open ChatGPT without calling, choose Shortcuts → Open ChatGPT.\n\nTurn on Voice command. Record “Hei” followed by your Dot’s name, without pausing between words. Check it under Calls → Voice setup → Test without calling. Say it with the clock visible, then pause. Open the menu to pause listening.\n\n</string>
     <string name="licenses">Licenses</string>
     <string name="notices_missing">License notices unavailable.</string>
     <string name="pin_hint">Touch and hold the DotDock icon, then drag the shortcut to your home screen.</string>
@@ -120,7 +119,17 @@
     <string name="find_explain">After signing in to ChatGPT, enable DotDock · Voice command in Accessibility. DotDock will open the Dot page without calling and save the name next to the call button on your phone. The name will also appear in shortcuts. Android gives the service permission to view and control your screen.</string>
     <string name="later">Not now</string>
     <string name="check_profile_chat">Check your profile and ChatGPT.</string>
-    <string name="setup">Set up</string>
+    <string name="probe">Test without calling</string>
+    <string name="probe_speak">%1$d of %2$d   ·   Say “%3$s”, then pause for one second. This test will not start a call.</string>
+    <string name="probe_count">Recognized %1$d out of %2$d attempts.</string>
+    <string name="probe_match">Recognized. This phrase matches the selected Dot.</string>
+    <string name="probe_other">This matched the other Dot. Check the selected profile and say the full phrase.</string>
+    <string name="probe_ambiguous">These commands sound too similar. Say the full phrase, pronouncing the Dot’s name clearly.</string>
+    <string name="probe_duration">The sound was much shorter or longer than the saved examples. Use the same words at the same pace.</string>
+    <string name="probe_short">The sound was too short. Wait for the prompt and say the whole phrase.</string>
+    <string name="probe_long">Sound continued for too long. Pause before and after the phrase and reduce background noise.</string>
+    <string name="probe_no_signal">No sound stood out from the background. Move closer and try again.</string>
+    <string name="probe_different">I heard a sound that did not match the saved phrase. Try again at the same distance you used during setup.</string>
     <string name="train_again">Retrain wake phrase</string>
     <string name="forget_voice">Forget wake phrase</string>
     <string name="profile_first">Set up your profile and ChatGPT first.</string>
@@ -129,10 +138,10 @@
     <string name="quiet">Stay quiet for a moment…</string>
     <string name="retry">Try again</string>
     <string name="save_failed">Couldn’t save the voice template.</string>
-    <string name="wake_ready">Voice command is on. Say the name when you see the clock.</string>
+    <string name="wake_ready">Voice command is on. Say “%1$s” when the clock is visible.</string>
     <string name="open_dot_failed">Couldn’t open the Dot in this profile.</string>
     <string name="interrupted">Action interrupted. Check the ChatGPT screen.</string>
-    <string name="not_confirmed">ChatGPT did not confirm the call.</string>
+    <string name="not_confirmed">No call notification. Check Codex Voice in ChatGPT notifications.</string>
     <string name="not_unique">No unique call button found on the Dot screen.</string>
     <string name="unresponsive">The call button didn’t respond. Start the call manually.</string>
     <string name="shortcut_blocked">Profile unavailable. Check your settings.</string>
@@ -140,11 +149,9 @@
     <string name="work">Work</string>
     <string name="during_call">"In call  ·  %s"</string>
     <string name="listen_failed">Listening paused. Check the microphone and try again from the menu.</string>
-    <string name="first_sample">"1 of 3  ·  Say your Dot’s name"</string>
     <string name="train_expired">Time’s up. Move closer to the phone and try again somewhere quiet.</string>
-    <string name="short_phrase">Say just the name, then pause.</string>
-    <string name="different_sound">That sounded different. Repeat the name at the same volume.</string>
-    <string name="conflict">The two wake phrases sound too similar. Try a different name or add “Hey”.</string>
+    <string name="different_sound">That sounded different. Say “%1$s” again at the same volume.</string>
+    <string name="conflict">These commands sound too similar. Record the full phrase again, pronouncing the Dot’s name clearly.</string>
     <string name="voice_access">DotDock reads and saves your Dot’s name for profile cards and shortcuts. When you request a call, it looks for the call button in ChatGPT’s Dot section, taps it once and returns to the foreground when the call is confirmed. It can view and control the screen. It does not save messages or screenshots. It saves a small avatar image from the call notification on your phone.</string>
     <string name="admin">If you create a profile, DotDock sets it up for a second copy of ChatGPT. It does not set screen lock or data wipe policies.</string>
     <string name="personal_app">DotDock · Personal</string>
@@ -156,7 +163,7 @@
     <string name="first_generic">1. Open ChatGPT in the right profile and select your Dot.</string>
     <string name="first_personal">1. In ChatGPT, sign in with your personal account and check the Dot’s name.</string>
     <string name="first_work">1. In the copy of ChatGPT with the briefcase icon, sign in to your second account and check the Dot’s name.</string>
-    <string name="first_call_steps">\n\n2. Tap the phone icon next to your Dot. If Android asks, allow ChatGPT to use the microphone while using the app.\n\n3. Say goodbye and return to DotDock without the briefcase icon. Turn on “Voice command” to teach it the name.\n\nChatGPT uses the microphone for calls. DotDock requests its own microphone permission to recognize the name.</string>
+    <string name="first_call_steps">\n\nIn Android, open ChatGPT notifications for each profile. Keep Codex Voice on for the avatar during calls and Incoming calls for incoming alerts. You can turn off other categories. Labels may vary.\n\n2. Tap the phone icon next to your Dot. If Android asks, allow ChatGPT to use the microphone while using the app.\n\n3. Say goodbye and return to DotDock without the briefcase icon. Turn on “Voice command” and record “Hei” followed by your Dot’s name.\n\nChatGPT uses the microphone for calls. DotDock requests its own microphone permission to recognize the phrase.</string>
     <string name="already_done">Already done</string>
     <string name="first_notifications">First enable “Call screen”, then come back to this card.\n\n</string>
     <string-array name="clock_styles">
@@ -165,4 +172,11 @@
         <item>Flip Clock</item>
         <item>Fuzzy Clock</item>
     </string-array>
+    <string name="record_phrase">Record phrase</string>
+    <string name="repeat_phrase">%1$d of %2$d  ·  Say “%3$s”</string>
+    <string name="incomplete_phrase">Say “%1$s” in one go, then pause.</string>
+    <string name="inconsistent_phrase">The three examples sound different. Try again with the same words at your usual distance.</string>
+    <string name="wake_phrase">Hei %1$s</string>
+    <string name="generic_phrase">Hei + your Dot’s name</string>
+    <string name="replace_name">Your previous voice command is off. Record the full phrase to turn it back on.</string>
 </resources>

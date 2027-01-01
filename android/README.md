@@ -24,6 +24,12 @@ Automatic brightness uses [the Android ambient light sensor](https://developer.a
 
 Switch automatic brightness off for a fixed level between 3% and 100%. This is also the fallback on devices without the sensor. On upgrade, users who enabled the previous night mode start at a fixed 4% so their clock stays dim. Other users start in automatic mode when available.
 
+## Screen power and low battery
+
+**Keep screen on while charging** defaults to on. **Keep screen on while unplugged** defaults to off. The switches operate independently while the personal DotDock activity is visible. They use the window flag only. Android's system timeout and manual lock stay unchanged.
+
+At 10% or less while unplugged, a warm-colored battery icon and percentage appear even in **Time only**. The clock stays centered and the date stays hidden. Reconnecting power or passing 10% restores the usual layout. The heat warning is independent. A missing battery reading never triggers a low-battery warning.
+
 ## Battery temperature
 
 The personal activity listens for [battery changes](https://developer.android.com/reference/android/content/Intent#ACTION_BATTERY_CHANGED) and thermal status changes while visible. Preferences show the latest battery temperature in °C, or “Unavailable” when the battery or reading is missing. Readings stay in memory. There is no polling, new permission or charging control.
@@ -36,6 +42,17 @@ The build runs `HeatTest` with synthetic changes, including missing readings and
 
 On Android 12 and later, an unconfigured card shows **Set up calls**. The first call opens the Dot page without the accessibility overlay or an automatic tap, so Android can show the ChatGPT microphone prompt. Linking an installed work copy brings up the instructions first. The same guidance is available in **Help → First call**. The app does not grant permissions to ChatGPT.
 
+### ChatGPT notification channels
+
+Enable **Call screen** in DotDock. In **Android Settings → Apps → ChatGPT → Notifications**, leave notifications on for each copy of ChatGPT, including the one with the briefcase. The table lists the two categories observed on a Pixel 3a running ChatGPT 1.2026.349.
+
+| Italian label | Android channel ID | Purpose |
+| --- | --- | --- |
+| Codex Voce | `codex_realtime_voice` | Ongoing call. DotDock received the outgoing work-profile call on this channel and displayed the avatar and timer. |
+| Chiamate in arrivo | `agent_voice_incoming_calls` | Incoming call alerts. This category alone did not deliver the ongoing notification. |
+
+The other categories can be muted. Labels and IDs can change. DotDock filters by package, profile and ongoing CallStyle type, so the IDs above are for troubleshooting only. If a call is audible but no avatar appears, verify notification delivery for that profile before retraining the voice command.
+
 A matching ongoing call notification or the user’s **Already done** choice completes onboarding for that Android user serial. A saved thumbnail matching the serial and Dot name preserves setup across upgrades from 0.6.1. The flag records onboarding completion only. It does not reflect later permission changes. Unlinking the work profile resets its onboarding status.
 
 ## Name discovery
@@ -44,9 +61,27 @@ When an Android profile has no saved Dot name and the accessibility service is c
 
 ## Voice command
 
+Record “Hei” followed by the Dot’s name, for example “Hei Huginn”. The setup screen and all three prompts use the same prefix in both languages. Speak without pausing between the words. The detector compares the sound of the full phrase locally. It does not transcribe speech or enforce spelling.
+
+Starting in 0.6.6, only phrase templates can arm the clock. DotDock disables name-only and unmarked templates, including those from 0.6.5. Previously enabled commands prompt for a replacement. Tap **Voice command** in preferences to record later. Existing phrase templates recorded in beta.7 or beta.8 retain their listening setting. A new successful recording replaces the previous template for that profile. A cancelled attempt leaves the previous template untouched.
+
+The matcher compares the first and last thirds against at least two examples and rejects phrases shorter than 72% of the median example or 50 feature frames. The score limit is capped at 0.26 and the minimum score gap between two Dots is 0.04. These values are experimental.
+
+**Calls → Voice setup → Test without calling** checks up to three attempts with the same detector as the clock. It compares the selected template with the other enabled templates. The test stops early after a timeout or prolonged sound. It releases the microphone before showing the result. It cannot dial, save a recording or replace a template.
+
 Each slot can store three quantized acoustic feature sequences in the app’s private preferences. The local detector uses an energy gate, mel-frequency cepstral features and dynamic time warping. It requires an isolated utterance, rejects ambiguous matches and has no speaker authentication. Launching the menu suspends listening. **Calls → Voice setup → Forget wake phrase** removes the saved template for that profile. To open a profile without calling, use **Shortcuts → Open ChatGPT**.
 
-For an explicit button press or a trained voice match, the launcher opens the ChatGPT Dot page via a package-scoped Android link. The optional accessibility service checks for the exact Dot marker and one visible Chiama or Call description. It waits for a consistent window, makes one accessibility click and waits for an ongoing call notification in the selected Android profile. While the service waits for the call it draws a temporary clock using TYPE_ACCESSIBILITY_OVERLAY. A tap dismisses it without forwarding the touch to ChatGPT. Locking the phone, switching apps or reaching the timeout also dismisses it. If the screen is unfamiliar, the service times out. There is no coordinate fallback. The page selects the actual Dot. Validate that selection after switching ChatGPT accounts.
+For an explicit button press or a trained voice match, the launcher opens the ChatGPT Dot page via a package-scoped Android link. The optional accessibility service checks for the exact Dot marker and one visible Chiama or Call description. It waits for a consistent window, makes one accessibility click and waits for an ongoing call notification in the selected Android profile.
+
+The service draws the clock in a temporary `TYPE_ACCESSIBILITY_OVERLAY` window. Once it confirms the call for the requested profile, it shows the avatar and timer in that same window while the main activity returns. Both views use the same notification and timer base. A tap dismisses the temporary window without forwarding the touch to ChatGPT. Locking the phone, switching to another app or reaching the timeout also dismisses it.
+
+On a Pixel 3a running Android 12L, Android briefly faded the clock when it prepared ChatGPT for portrait while DotDock was locked to landscape. For the most consistent transition, position the phone upright in its landscape stand with the USB-C port on the right and allow Android to rotate to that orientation. The landscape switch in DotDock applies to DotDock. It does not change the system rotation setting.
+
+During a request only, the service asks Android to track interactive windows. When Android loses the active root during a profile change, the fallback checks the focused application window and still requires the ChatGPT package, Dot marker and unique enabled phone control. An expired control can be reacquired before the first click. A click is never repeated. If the screen is unfamiliar, the service times out. There is no coordinate fallback.
+
+For USB debugging, `adb shell dumpsys activity service it.granze.duetto/.DotAccess` reports a single in-memory stage code with no message text, account identifier or audio. A new request replaces it. During a user-initiated test DotDock also reports per-attempt technical results, including duration, signal level and comparison scores. Scores and limits are in thousandths. This separate report expires after 90 seconds or when the test is closed.
+
+The page selects the actual Dot. Validate that selection after switching ChatGPT accounts.
 
 On a Pixel 3a running Android 12, voice testing with both profiles enabled in 0.6.1 confirmed that each name selected its own ChatGPT copy and that listening resumed after each call. Check both profiles on each new device. For a managed profile, open the work copy of DotDock once so its work-only page launcher becomes available. Managed profile restrictions may block this flow. The emulator fixture only covers profile routing and the call display. A real ChatGPT build is required for hands-free integration tests.
 

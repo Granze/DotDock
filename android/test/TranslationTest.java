@@ -48,6 +48,14 @@ public final class TranslationTest {
         for(String key:en.keySet())
             if(!arguments(en.get(key)).equals(arguments(it.get(key))))throw new AssertionError(key);
         for(Map<String,String> lang:java.util.Arrays.asList(en,it)){
+            String wake=String.format(Locale.ROOT,lang.get("wake_phrase"),"Huginn");
+            if(!wake.equals("Hei Huginn") || lang.containsKey("name_only") ||
+               !String.format(Locale.ROOT,lang.get("teach_phrase"),wake).contains(wake) ||
+               !String.format(Locale.ROOT,lang.get("wake_ready"),wake).contains(wake))
+                throw new AssertionError("single wake phrase");
+            for(int i=1;i<=3;i++)for(String key:new String[]{"repeat_phrase","probe_speak"})
+                if(!String.format(Locale.ROOT,lang.get(key),i,3,wake).contains(wake))
+                    throw new AssertionError(key);
             if(!String.format(Locale.ROOT,lang.get("brightness_value"),25).endsWith("25%") ||
                !String.format(Locale.ROOT,lang.get("link_confirmation"),12L,"Nora").contains("Nora"))
                 throw new AssertionError("formatted text");

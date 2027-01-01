@@ -22,6 +22,15 @@ final class HeatState {
     void thermal(int status) {
         severe=status>=PowerManager.THERMAL_STATUS_SEVERE;
     }
+    boolean keepScreenOn(boolean onPower,boolean onBattery) {
+        return plugged?onPower:onBattery;
+    }
+    boolean lowBattery() {
+        return !plugged && percent>=0 && percent<=10;
+    }
+    int displayedPercent(boolean timeOnly) {
+        return timeOnly && !lowBattery()?-1:percent;
+    }
     Warning warning() {
         if(overheated)return Warning.BATTERY;
         return severe?Warning.PHONE:Warning.NONE;

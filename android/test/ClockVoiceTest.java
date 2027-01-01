@@ -10,7 +10,104 @@ public final class ClockVoiceTest {
         for(int i=0;i<pcm.length;i++)pcm[i]=(short)(9000*Math.sin(i*2*Math.PI*frequency/16000));
         return WakeWord.extract(pcm,pcm.length);
     }
+    static void probeChecks(WakeWord.Model[] models,byte[][] a,byte[][] b){
+        WakeWord.Model first=models[0];
+        check(WakeWord.assess(a,models,0)==WakeWord.Verdict.MATCH);
+        check(WakeWord.assess(b,models,0)==WakeWord.Verdict.OTHER);
+        check(WakeWord.assess(b,models,1)==WakeWord.Verdict.MATCH);
+        check(WakeWord.assess(a,new WakeWord.Model[]{first,first},0)==WakeWord.Verdict.AMBIGUOUS);
+        check(WakeWord.assess(b,new WakeWord.Model[]{first,null},0)==WakeWord.Verdict.DIFFERENT);
+        check(WakeWord.assess(Arrays.copyOf(a,35),models,0)==WakeWord.Verdict.DURATION);
+        check(WakeWord.assess(new byte[0][],models,0)==WakeWord.Verdict.SHORT);
+        short[] silence=new short[WakeWord.BLOCK], sound=new short[WakeWord.BLOCK];
+        WakeWord.Probe probe=new WakeWord.Probe();
+        for(int i=0;i<519;i++)check(probe.feed(silence,models,0)==null);
+        check(probe.feed(silence,models,0)==WakeWord.Verdict.NO_SIGNAL);
+        probe=new WakeWord.Probe();
+        WakeWord.Gate clock=new WakeWord.Gate();
+        for(int i=0;i<20;i++){
+            check(!probe.ready() && probe.feed(silence,models,1)==null);
+            clock.feed(silence);
+        }
+        check(probe.ready());
+        WakeWord.Verdict decision=null;
+        byte[][] heard=null;
+        for(int i=0;i<66;i++){
+            for(int j=0;j<sound.length;j++)
+                sound[j]=(short)(9000*Math.sin((i*sound.length+j)*2*Math.PI*1420/16000));
+            short[] frame=i<50?sound:silence;
+            decision=probe.feed(frame,models,1);
+            heard=clock.feed(frame);
+            if(i<65)check(decision==null && heard==null);
+        }
+        check(decision==WakeWord.Verdict.MATCH && WakeWord.match(heard,models)==1);
+        for(int pass=0;pass<2;pass++){
+            for(int i=0;i<24;i++)check(probe.feed(silence,models,1)==null);
+            for(int i=0;i<66;i++){
+                double f=pass==0?460:1420;
+                for(int j=0;j<sound.length;j++)
+                    sound[j]=(short)(9000*Math.sin((i*sound.length+j)*2*Math.PI*f/16000));
+                decision=probe.feed(i<50?sound:silence,models,1);
+            }
+            check(decision==(pass==0?WakeWord.Verdict.OTHER:WakeWord.Verdict.MATCH));
+        }
+        check(probe.finished() && probe.hits==2 && probe.attempts==3);
+        check(probe.report().contains("#2=OTHER") && probe.report().contains("#3=MATCH"));
+        probe=new WakeWord.Probe();
+        for(int i=0;i<20;i++)probe.feed(silence,models,0);
+        for(int i=0;i<130 && !probe.finished();i++)probe.feed(sound,models,0);
+        check(probe.problem==WakeWord.Verdict.LONG && probe.attempts==1);
+    }
+    private static byte[][] command(int first,int last,int strength){
+        byte[][] data=new byte[90][14];
+        for(int i=0;i<90;i++){
+            data[i][i<30?first:last]=(byte)strength;
+            data[i][13]=(byte)Math.round(Math.sqrt(112*112-strength*strength));
+        }
+        return data;
+    }
+    private static void phraseChecks()throws Exception{
+        byte[][] first=command(0,1,112),second=command(0,2,112);
+        check(WakeWord.Enrollment.of(true,true,true)==WakeWord.Enrollment.PHRASE);
+        check(WakeWord.Enrollment.of(true,true,false)==WakeWord.Enrollment.LEGACY);
+        check(WakeWord.Enrollment.of(false,true,true)==WakeWord.Enrollment.MISSING);
+        check(WakeWord.Enrollment.of(false,true,false)==WakeWord.Enrollment.MISSING);
+        check(WakeWord.Enrollment.of(true,false,true)==WakeWord.Enrollment.MISSING);
+        WakeWord.Model stored=new WakeWord.Model(new byte[][][]{first,first,first});
+        WakeWord.Model phrase=WakeWord.Model.decode(stored.encode());
+        WakeWord.Model other=new WakeWord.Model(new byte[][][]{second,second,second});
+        WakeWord.Model[] models={phrase,other};
+        check(Arrays.equals(stored.encode(),phrase.encode()));
+        check(phrase.limit==.15);
+        check(WakeWord.match(first,models)==0 && WakeWord.match(second,models)==1);
+        byte[][] variant=command(0,1,97);
+        check(WakeWord.match(variant,models)==0);
+        check(WakeWord.match(variant,new WakeWord.Model[]{phrase,phrase})==-1);
+        check(WakeWord.match(Arrays.copyOfRange(first,30,90),models)==-1);
+        check(WakeWord.match(Arrays.copyOfRange(first,0,30),models)==-1);
+        check(WakeWord.match(command(0,0,112),models)==-1);
+        check(WakeWord.match(command(1,1,112),models)==-1);
+        check(!phrase.wholePhrase(command(3,1,112)) && !phrase.wholePhrase(command(0,3,112)));
+        check(WakeWord.match(command(0,3,112),models)==-1);
+        check(WakeWord.assess(Arrays.copyOfRange(first,30,90),models,0)==WakeWord.Verdict.DURATION);
+        System.out.println("OK: enrollment migration, phrase tolerance, partial phrases, shared prefix and ambiguity");
+    }
     public static void main(String[] args)throws Exception{
+        phraseChecks();
+        for(int elapsed:new int[]{0,86,460,599}){
+            check(!ClockLayout.canReveal(elapsed,true,false));
+            check(!ClockLayout.canReveal(elapsed,false,false));
+        }
+        check(ClockLayout.canReveal(600,true,false));
+        check(!ClockLayout.canReveal(899,false,false));
+        check(ClockLayout.canReveal(900,false,false));
+        check(ClockLayout.canReveal(0,true,true));
+        check(ClockLayout.canReveal(700,false,true));
+        System.out.println("OK: call display handoff, early and missing entry callbacks, read-only lookup");
+        check(ClockLayout.transitionDegrees(1,0,1080,2220)==90);
+        check(ClockLayout.transitionDegrees(3,0,1080,2220)==-90);
+        check(ClockLayout.transitionDegrees(1,1,2220,1080)==0);
+        check(ClockLayout.transitionDegrees(-1,0,1080,2220)==0);
         for(int[] size:new int[][]{{2220,1080},{1080,2220}}){
             ClockLayout f=new ClockLayout(size[0],size[1],113,49,-144,2,false);
             ClockLayout only=new ClockLayout(size[0],size[1],113,49,-144,2,true);
@@ -56,6 +153,8 @@ public final class ClockVoiceTest {
         WakeWord.Model first=new WakeWord.Model(new byte[][][]{a,a,a});
         WakeWord.Model back=WakeWord.Model.decode(first.encode());
         WakeWord.Model[] models={back,new WakeWord.Model(new byte[][][]{b,b,b})};
+        probeChecks(models,a,b);
+        System.out.println("OK: eight voice test outcomes, live gate parity and temporary clock rotation");
         check(WakeWord.match(a,models)==0 && WakeWord.match(b,models)==1);
         check(WakeWord.match(a,new WakeWord.Model[]{back,first})==-1);
         check(WakeWord.match(b,new WakeWord.Model[]{first,null})==-1);

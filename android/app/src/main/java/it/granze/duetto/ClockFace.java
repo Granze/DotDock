@@ -26,6 +26,7 @@ final class ClockFace extends LinearLayout {
     private long started;
     private boolean preview;
     private int levelPct=-1;
+    private boolean lowBattery;
     private final Runnable tick=new Runnable() {
         public void run() {
             long now=System.currentTimeMillis();
@@ -67,9 +68,11 @@ final class ClockFace extends LinearLayout {
         addView(dial,new LayoutParams(-1,0,1));
     }
     void setBattery(HeatState state){
-        boolean levelChanged=!only && levelPct!=state.percent;
+        int nextLevel=state.displayedPercent(only);
+        boolean levelChanged=levelPct!=nextLevel || lowBattery!=state.lowBattery();
         if(levelChanged){
-            levelPct=state.percent;
+            levelPct=nextLevel;
+            lowBattery=state.lowBattery();
             battery=levelPct<0?"":levelPct+"%";
             dial.invalidate();
         }
@@ -89,7 +92,9 @@ final class ClockFace extends LinearLayout {
     }
     private void describe(){
         if(time==null)return;
-        String label=only?time:date+", "+time+(levelPct<0?"":getContext().getString(R.string.battery_description,battery));
+        String label=only?time:date+", "+time;
+        if(levelPct>=0)label+=getContext().getString(lowBattery?
+                R.string.low_battery_description:R.string.battery_description,battery);
         setContentDescription(warning.getVisibility()==VISIBLE?warning.getText()+" "+label:label);
     }
     void setNight(boolean value){
@@ -113,7 +118,11 @@ final class ClockFace extends LinearLayout {
             if(f<1)dial.postInvalidateOnAnimation();
         } else if(style==ClockLayout.FUZZY) drawPhrase(c,w,h,wide);
         else drawDigits(c,w,h,wide);
-        if(only)return;
+        if(only){
+            // Even the tallest digits leave the top 10.5% clear. Keep the clock centered.
+            if(lowBattery)drawBattery(c,w*.95f,h*.055f,u*.05f,true);
+            return;
+        }
         float size=Math.min(u*(wide?.059f:.052f),30*dp);
         p.setTextSize(size);p.setLetterSpacing(.082f);
         p.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
@@ -122,11 +131,14 @@ final class ClockFace extends LinearLayout {
         if(p.measureText(date)>max)p.setTextSize(size*max/p.measureText(date));
         p.setTextAlign(wide?Paint.Align.LEFT:Paint.Align.CENTER);
         c.drawText(date,wide?left:w/2, (wide?dotY:h*.64f) + p.getTextSize()*.355f,p);
-        if(levelPct<0)return;
-        float s=u*.045f;
-        p.setColor(night?0xff89583f:0xffadb2c2);
+        if(levelPct>=0)drawBattery(c,wide?dotX-34*dp:left,dotY,u*.045f,wide);
+    }
+
+    private void drawBattery(Canvas c,float edge,float dotY,float s,boolean alignRight){
+        p.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
+        p.setColor(lowBattery?(night?0xffd88359:0xffff927d):(night?0xff89583f:0xffadb2c2));
         p.setTextSize(s);p.setLetterSpacing(.02f);
-        float x=wide?dotX-34*dp-p.measureText(battery)-s*1.93f:left;
+        float x=alignRight?edge-p.measureText(battery)-s*1.93f:edge;
         p.setTextAlign(Paint.Align.LEFT);
         c.drawText(battery,x+s*1.93f,dotY+s*.36f,p);
         p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(.087f*s);

@@ -166,6 +166,10 @@ public final class MainActivity extends Activity {
         DotAccess.resumed(getWindow().getDecorView());
         afterGrant();
     }
+    @Override public void onEnterAnimationComplete(){
+        super.onEnterAnimationComplete();
+        if(active)DotAccess.entered(getWindow().getDecorView());
+    }
     @Override protected void onPause() {light.stop();active=false;ui.removeCallbacks(lookup); CallMonitor.unwatch(sync); stopWake();super.onPause();}
     @Override protected void onNewIntent(Intent i) {super.onNewIntent(i);stopWake();if(!DotAccess.identifying())menu=false;render();}
     private boolean menu;
@@ -366,6 +370,8 @@ public final class MainActivity extends Activity {
         });
         boolean powered=profiles.prefs.getBoolean("onPower",true);
         row(right,getString(R.string.stay_awake),powered,()->toggle("onPower",!powered));
+        boolean unplugged=profiles.prefs.getBoolean("onBattery",false);
+        row(right,getString(R.string.stay_awake_battery),unplugged,()->toggle("onBattery",!unplugged));
         section(right,getString(R.string.account),19);
         if(multi) {
             item(right,getString(R.string.single_account),()->dialog(getString(R.string.single_account),
@@ -386,7 +392,7 @@ public final class MainActivity extends Activity {
         row(right,getString(R.string.phone_action),DotAccess.available(),this::accessSettings);
         for(int i=0;i<profiles.count();i++){
             final int slot=i;
-            if(WakeListener.has(profiles,i))
+            if(WakeListener.has(profiles,i) || WakeListener.legacy(profiles,i))
                 item(right,getString(R.string.voice_setup)+(multi?" · "+profiles.alias(slot):""),()->voiceOptions(slot));
         }
         section(right,getString(R.string.shortcuts),19);
@@ -627,7 +633,8 @@ public final class MainActivity extends Activity {
     }
     private void applyScreen() {
         int flag=WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
-        boolean keep=battery.state.plugged && profiles.prefs.getBoolean("onPower",true);
+        boolean keep=battery.state.keepScreenOn(profiles.prefs.getBoolean("onPower",true),
+                profiles.prefs.getBoolean("onBattery",false));
         if(keep!=((getWindow().getAttributes().flags&flag)!=0)){
             if(keep)getWindow().addFlags(flag);
             else getWindow().clearFlags(flag);
@@ -686,7 +693,7 @@ public final class MainActivity extends Activity {
     @Override public void onWindowFocusChanged(boolean focused){
         super.onWindowFocusChanged(focused);
         if(!focused && !menu)stopWake();
-        if(focused && active){queueLookup();if(!menu)queueClock();}
+        if(focused && active && !offerVoiceUpdate()){queueLookup();if(!menu)queueClock();}
     }
     private final Runnable lookup=this::discover;
     private static final java.util.Set<Long> probed=new java.util.HashSet<>();
@@ -766,21 +773,96 @@ public final class MainActivity extends Activity {
         WakeListener.enable(profiles,slot,!on);
         render();
     }
-    private boolean resumeTrained;
-    private void voiceOptions(int slot){
-        boolean has=WakeListener.has(profiles,slot);
-        String label=profiles.identified(slot)||profiles.multiple()?" · "+profiles.alias(slot):"";
-        String about=getString(R.string.teach_phrase,profiles.identified(slot)?
-                getString(R.string.quoted,profiles.alias(slot)):getString(R.string.your_dot_name));
-        AlertDialog.Builder b=dialog(getString(R.string.voice_setup)+label,about);
-        if(!has) b.setPositiveButton(getString(R.string.setup),(d,i)->prepareLearning(slot))
-            .setNegativeButton(getString(R.string.cancel),null);
-        else b.setItems(new String[]{getString(R.string.train_again),getString(R.string.forget_voice)},(d,i)->{
-            if(i==0)prepareLearning(slot);
-            else {WakeListener.forget(profiles,slot);render();}
+    private boolean resumeTrained,offeredUpdate;
+    // A previous name-only model can neither arm the clock nor be enabled.
+    // Invite the user once, without starting the mic or deleting their model.
+    private boolean offerVoiceUpdate(){
+        if(offeredUpdate || menu || training!=null || pending!=null || requested>=0 ||
+                profiles.isWork() || profiles.locked() || isFinishing() ||
+                CallMonitor.busy() || DotAccess.running())return false;
+        for(int i=0;i<profiles.count();i++){
+            if(!WakeListener.needsReminder(profiles,i))continue;
+            offeredUpdate=true;
+            WakeListener.enable(profiles,i,false);
+            explainCommand(i,true);
+            return true;
+        }
+        return false;
+    }
+    private void explainCommand(int slot,boolean upgrade){
+        boolean legacy=WakeListener.legacy(profiles,slot);
+        String message=(legacy?getString(R.string.replace_name)+"\n\n":"")+
+                getString(R.string.teach_phrase,WakeListener.phrase(profiles,slot));
+        AlertDialog.Builder guide=dialog(getString(R.string.voice_setup),message)
+            .setPositiveButton(R.string.record_phrase,(d,i)->{
+                if(upgrade){
+                    openMenu(true);
+                    if(showFirstCall(slot))return;
+                }
+                prepareLearning(slot);
+            })
+            .setNegativeButton(upgrade?R.string.later:R.string.cancel,null);
+        if(legacy && !upgrade)guide.setNeutralButton(R.string.forget_voice,(d,i)->{
+            WakeListener.forget(profiles,slot);render();
         });
-        if(has)b.setMessage(null).setNegativeButton(getString(R.string.close),null);
-        b.show();
+        guide.show();
+    }
+    private void voiceOptions(int slot){
+        if(!WakeListener.has(profiles,slot)){explainCommand(slot,false);return;}
+        String label=profiles.identified(slot)||profiles.multiple()?" · "+profiles.alias(slot):"";
+        new AlertDialog.Builder(this).setTitle(getString(R.string.voice_setup)+label)
+            .setItems(new String[]{getString(R.string.probe),getString(R.string.train_again),getString(R.string.forget_voice)},(d,i)->{
+            if(i==0)testVoice(slot);
+            else if(i==1)explainCommand(slot,false);
+            else {WakeListener.forget(profiles,slot);render();}
+        }).setNegativeButton(getString(R.string.close),null).show();
+    }
+    private int probeMessage(WakeWord.Verdict result){
+        switch(result){
+            case MATCH:return R.string.probe_match;
+            case OTHER:return R.string.probe_other;
+            case AMBIGUOUS:return R.string.probe_ambiguous;
+            case DURATION:return R.string.probe_duration;
+            case SHORT:return R.string.probe_short;
+            case LONG:return R.string.probe_long;
+            case NO_SIGNAL:return R.string.probe_no_signal;
+            default:return R.string.probe_different;
+        }
+    }
+    private void testVoice(int slot){
+        if(!active || !menu || !WakeListener.has(profiles,slot))return;
+        if(CallMonitor.busy()){note(getString(R.string.busy));return;}
+        if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
+            note(getString(R.string.mic_missing));return;
+        }
+        stopWake();
+        AlertDialog test=dialog(getString(R.string.probe)+" · "+profiles.alias(slot),getString(R.string.quiet))
+            .setNegativeButton(R.string.close,null)
+            .setPositiveButton(R.string.retry,(d,i)->testVoice(slot)).create();
+        training=test;
+        DotAccess.reportProbe(null);
+        test.setOnDismissListener(d->{if(training==d){DotAccess.reportProbe(null);training=null;stopWake();}});
+        test.setCanceledOnTouchOutside(false);
+        test.show();
+        test.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(View.GONE);
+        wake=new WakeListener();
+        wake.test(profiles,slot,new WakeListener.ProbeEvents(){
+            public void progress(String prompt){if(training==test)test.setMessage(prompt);}
+            public void failed(String problem){finishTest(problem);}
+            public void tested(int hits,int count,WakeWord.Verdict problem,String report){
+                if(training!=test)return;
+                DotAccess.reportProbe(report);
+                String message=getString(R.string.probe_count,hits,count);
+                if(problem!=null)message+="\n\n"+getString(probeMessage(problem));
+                finishTest(message);
+            }
+            private void finishTest(String message){
+                if(training!=test)return;
+                wake.close();wake=null;
+                test.setMessage(message);
+                test.getButton(AlertDialog.BUTTON_POSITIVE).setVisibility(View.VISIBLE);
+            }
+        });
     }
     private void prepareLearning(int slot){
         resumeTrained=false;
@@ -820,7 +902,7 @@ public final class MainActivity extends Activity {
                 try{WakeListener.save(profiles,slot,m);}
                 catch(java.io.IOException e){info(getString(R.string.retry),getString(R.string.save_failed));return;}
                 openMenu(false);
-                note(getString(R.string.wake_ready));
+                note(getString(R.string.wake_ready,WakeListener.phrase(profiles,slot)));
             }
         });
     }

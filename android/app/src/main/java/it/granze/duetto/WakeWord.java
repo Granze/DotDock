@@ -5,6 +5,13 @@ import java.util.Arrays;
 
 /** Short isolated words at 16 kHz. Stores three sequences of quantized spectral features, never PCM. */
 final class WakeWord {
+    enum Enrollment {
+        MISSING, LEGACY, PHRASE;
+        static Enrollment of(boolean bound,boolean stored,boolean phrase){
+            if(!bound || !stored)return MISSING;
+            return phrase?PHRASE:LEGACY;
+        }
+    }
     static final int RATE=16000, BLOCK=320, EXAMPLES=3;
     private static final int FRAME=400, HOP=160, N=512, BANDS=24, DIM=14;
     private static final int[] boundaries=new int[BANDS+2];
@@ -29,6 +36,7 @@ final class WakeWord {
         private int cool;
         boolean ready(){return frames>=20;}
         boolean speaking(){return speaking;}
+        boolean tooLong(){return over;}
         byte[][] feed(short[] chunk){
             double energy=0;
             for(short v:chunk)energy+=(double)v*v;
@@ -123,10 +131,13 @@ final class WakeWord {
         }
         return out;
     }
+    private static boolean comparableLengths(int n,int m){
+        return Math.min(n,m)>=15 && Math.min(n,m)>=.60*Math.max(n,m);
+    }
     /** Symmetric dynamic time warping with a limited rate difference. Lower is closer. */
     static double distance(byte[][] a,byte[][] b){
         int n=a.length,m=b.length;
-        if(Math.min(n,m)<15 || Math.min(n,m)<.60*Math.max(n,m))return 1;
+        if(!comparableLengths(n,m))return 1;
         double[] prev=new double[m+1],cur=new double[m+1];
         Arrays.fill(prev,1000);prev[0]=0;
         for(int i=1;i<=n;i++){
@@ -145,10 +156,30 @@ final class WakeWord {
     static final class Model {
         final byte[][][] words;
         final double limit;
+        private final int minFrames;
+        static final int PHRASE_MIN=50;
         Model(byte[][][] examples){
             words=examples;
             double d=(distance(words[0],words[1])+distance(words[1],words[2])+distance(words[2],words[0]))/3;
-            limit=Math.min(.235,Math.max(.12,d*1.25+.018));
+            limit=Math.min(.26,Math.max(.12,d*1.25+.018)+.03);
+            int[] lengths={words[0].length,words[1].length,words[2].length};
+            Arrays.sort(lengths);
+            minFrames=Math.max(PHRASE_MIN,(int)Math.ceil(lengths[1]*.72));
+        }
+        private static byte[][] edge(byte[][] word,boolean first){
+            int n=word.length/3;
+            return first?Arrays.copyOf(word,n):Arrays.copyOfRange(word,word.length-n,word.length);
+        }
+        // A shared prefix alone or an isolated name must not earn the extra
+        // tolerance. Check both ends independently on two reference phrases.
+        boolean wholePhrase(byte[][] speech){
+            if(speech.length<minFrames)return false;
+            byte[][] start=edge(speech,true),end=edge(speech,false);
+            int matches=0;
+            for(byte[][] word:words){
+                if(distance(start,edge(word,true))<.38 && distance(end,edge(word,false))<.38)matches++;
+            }
+            return matches>=2;
         }
         double score(byte[][] speech){
             double[] d=new double[EXAMPLES];
@@ -167,12 +198,67 @@ final class WakeWord {
             if(d.readInt()!=1)throw new IOException();
             byte[][][] words=new byte[EXAMPLES][][];
             for(int i=0;i<EXAMPLES;i++){
-                int n=d.readInt();if(n<15 || n>220)throw new IOException();
+                int n=d.readInt();if(n<PHRASE_MIN || n>220)throw new IOException();
                 words[i]=new byte[n][DIM];for(byte[] frame:words[i])d.readFully(frame);
             }
             if(d.read()!=-1)throw new IOException();
             return new Model(words);
         }
+    }
+    enum Verdict { MATCH, OTHER, AMBIGUOUS, DIFFERENT, DURATION, SHORT, LONG, NO_SIGNAL }
+    /** A bounded test using the live gate, including its pause between attempts.
+     * Only scalar comparisons survive each attempt. No phrase is enrolled here. */
+    static final class Probe {
+        static final int COUNT=3;
+        private final Gate gate=new Gate();
+        private int blocks,peak;
+        private final StringBuilder summary=new StringBuilder();
+        int attempts,hits;
+        Verdict problem;
+        boolean ready(){return gate.ready();}
+        boolean finished(){return attempts>=COUNT || problem==Verdict.NO_SIGNAL || problem==Verdict.LONG;}
+        String report(){return summary.toString();}
+        private static int points(double d){return (int)Math.round(1000*d);}
+        Verdict feed(short[] frame,Model[] models,int target){
+            if(finished())throw new IllegalStateException();
+            blocks++;
+            if(ready())for(short sample:frame)peak=Math.max(peak,Math.abs((int)sample));
+            byte[][] word=gate.feed(frame);
+            Verdict verdict;
+            if(gate.tooLong())verdict=Verdict.LONG;
+            else if(word!=null)verdict=assess(word,models,target);
+            else if(blocks>=520 && !gate.speaking())verdict=Verdict.NO_SIGNAL;
+            else return null;
+            attempts++;
+            if(verdict==Verdict.MATCH)hits++;
+            else if(problem==null || verdict==Verdict.NO_SIGNAL || verdict==Verdict.LONG)problem=verdict;
+            Model expected=models[target];
+            summary.append(" #").append(attempts).append('=').append(verdict)
+                .append(" peak=").append(peak).append(" noise=").append(Math.round(gate.noise))
+                .append(" frames=").append(word==null?0:word.length);
+            if(word!=null && word.length>=15){
+                summary.append(" score=").append(points(expected.score(word)))
+                    .append(" limit=").append(points(expected.limit)).append(" refs=");
+                for(byte[][] sample:expected.words)
+                    summary.append(sample.length).append('/').append(points(distance(word,sample))).append(',');
+                for(int i=0;i<models.length;i++)if(i!=target && models[i]!=null)
+                    summary.append(" other=").append(points(models[i].score(word)));
+            }
+            blocks=peak=0;
+            return verdict;
+        }
+    }
+    static Verdict assess(byte[][] word,Model[] models,int target){
+        if(word.length<15)return Verdict.SHORT;
+        int slot=match(word,models);
+        if(slot>=0)return slot==target?Verdict.MATCH:Verdict.OTHER;
+        Model expected=models[target];
+        int comparable=0;
+        for(byte[][] sample:expected.words)
+            if(comparableLengths(word.length,sample.length))comparable++;
+        if(comparable<2 || word.length<expected.minFrames)return Verdict.DURATION;
+        if(!expected.wholePhrase(word))return Verdict.DIFFERENT;
+        return expected.score(word)<expected.limit?Verdict.AMBIGUOUS:Verdict.DIFFERENT;
     }
     static int match(byte[][] word,Model[] models){
         if(word.length<15)return -1;
@@ -182,6 +268,7 @@ final class WakeWord {
             double d=models[i].score(word);
             if(d<best){next=best;best=d;slot=i;}else next=Math.min(next,d);
         }
-        return slot>=0 && best<models[slot].limit && next-best>.04?slot:-1;
+        return slot>=0 && best<models[slot].limit && next-best>.04 &&
+                models[slot].wholePhrase(word)?slot:-1;
     }
 }

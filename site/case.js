@@ -22,14 +22,18 @@
   // Finish before the footer even on tall screens with little scroll left.
   function followScroll() {
     frame = 0;
+    if (reduced.matches) {
+      view.classList.remove('follow');
+      if (!manual) separate(100);
+      return;
+    }
     const rect = view.getBoundingClientRect();
     const height = window.innerHeight;
-    if (rect.top >= height) manual = false;
-    view.classList.toggle('follow', !manual && rect.top < height && !reduced.matches);
-    if (manual) return;
-    if (reduced.matches) return separate(100);
-    const center = rect.top + rect.height / 2;
     const bottom = document.documentElement.scrollHeight - window.scrollY - height;
+    if (rect.top >= height) manual = false;
+    view.classList.toggle('follow', !manual && rect.top < height);
+    if (manual) return;
+    const center = rect.top + rect.height / 2;
     const start = height * 0.83;
     const finish = Math.max(height * 0.43, center - bottom + 28);
     const t = Math.min(1, Math.max(0, (start - center) / Math.max(1, start - finish)));
@@ -45,9 +49,28 @@
     separate(slider.valueAsNumber);
   });
   reduced.addEventListener('change', () => { manual = false; schedule(); });
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  window.addEventListener('pageshow', schedule);
   controls.hidden = false;
-  followScroll();
+  separate(reduced.matches ? 100 : 0);
+
+  // Avoid measuring the whole page during startup or tracking offscreen scrolls.
+  function track(visible) {
+    if (visible) {
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      schedule();
+    } else {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      manual = false;
+      view.classList.remove('follow');
+      separate(reduced.matches ? 100 : 0);
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => track(entry.isIntersecting), {
+      rootMargin: '120px 0px'
+    }).observe(view);
+  } else track(true);
 })();

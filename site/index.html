@@ -4,14 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7f1">
-  <title>DotDock — A bedside clock for your ChatGPT Dot</title>
-  <meta name="description" content="Turn an old Android phone into a bedside clock. Just say your ChatGPT Dot’s name to start a call. Try all four clock styles in your browser.">
+  <title>DotDock – Android Bedside Clock for ChatGPT Dots</title>
+  <meta name="description" content="Turn an old Android phone into a bedside clock and call your ChatGPT Dot by name. Try four clock faces and download the 3D print files for the Pixel 3a case.">
+  <link rel="canonical" href="https://granze.net/DotDock/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://granze.net/DotDock/">
+  <meta property="og:site_name" content="DotDock">
+  <meta property="og:title" content="DotDock – Android Bedside Clock for ChatGPT Dots">
+  <meta property="og:description" content="Give an old Android phone a spot on your nightstand. Try four clock faces, call your Dot by name and 3D print a case for the Pixel 3a.">
+  <meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="A render of DotDock showing 07:32 in a white and sage case on a wooden nightstand.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/bedside.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="style.css?v=ravens">
-  <script defer src="clock.js"></script>
-  <script defer src="case.js"></script>
+  <link rel="preload" href="assets/ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="clock.js?v=2"></script>
+  <script defer src="case.js?v=2"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://granze.net/DotDock/",
+    "name": "DotDock – Android Bedside Clock for ChatGPT Dots",
+    "inLanguage": "en",
+    "image": "https://granze.net/DotDock/assets/bedside.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Maurizio Mangione",
+      "alternateName": "Granze",
+      "url": "https://granze.net/"
+    },
+    "mainEntity": {
+      "@type": "SoftwareSourceCode",
+      "name": "DotDock",
+      "description": "An open-source bedside clock for Android that lets you call your ChatGPT Dot by name.",
+      "codeRepository": "https://github.com/Granze/DotDock",
+      "license": "https://github.com/Granze/DotDock/blob/main/LICENSE",
+      "programmingLanguage": "Java",
+      "runtimePlatform": "Android"
+    },
+    "video": {
+      "@type": "VideoObject",
+      "name": "From the DotDock clock to a ChatGPT Dot call",
+      "description": "A simulated call with Huginn shows how DotDock switches from the clock to the caller’s avatar and back.",
+      "thumbnailUrl": "https://granze.net/DotDock/assets/bedside.webp",
+      "contentUrl": "https://granze.net/DotDock/assets/dotdock.mp4?v=2",
+      "uploadDate": "2027-01-01T16:09:57+01:00",
+      "duration": "PT9.5S"
+    }
+  }
+  </script>
 </head>
 <body>
   <header>
@@ -26,12 +74,15 @@
     <section class="intro" aria-labelledby="heading">
       <div class="copy">
         <h1 id="heading">Got an old phone<br><span>lying around?</span></h1>
-        <p>Turn it into a bedside clock. Just say your ChatGPT Dot’s name to start a call.</p>
+        <p>DotDock turns your Android phone into a bedside clock. Say your ChatGPT Dot’s name to start a call.</p>
+        <a class="setup-link" href="https://github.com/Granze/DotDock#get-started">Set up DotDock on Android
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </a>
       </div>
       <div class="film">
-        <video muted playsinline loop preload="metadata" controls poster="assets/bedside.jpg" width="1536" height="864" aria-label="Simulated DotDock call" aria-describedby="description">
-          <source src="assets/dotdock.mp4?v=ravens" type="video/mp4">
-          <a href="assets/dotdock.mp4?v=ravens">Watch the DotDock demo</a>
+        <video muted playsinline loop preload="none" controls poster="assets/bedside.webp" width="1152" height="648" aria-label="Simulated DotDock call" aria-describedby="description">
+          <source src="assets/dotdock.mp4?v=2" type="video/mp4">
+          <a href="assets/dotdock.mp4?v=2">Watch the DotDock demo</a>
         </video>
         <p id="description" class="sr">A bedside clock shows 07:32. The screen switches to Huginn’s avatar and a running call timer, then returns to the clock. This silent demo uses a sample assistant.</p>
         <button class="play" aria-label="Play demo" type="button" hidden>
@@ -51,11 +102,12 @@
                 <span class="sr">Sample battery level </span>86%
               </span>
             </div>
-            <time class="face" aria-label="Local time">
+            <time class="sr" id="local-time"></time>
+            <div class="face" aria-hidden="true">
               <svg id="numbers" viewBox="0 0 1000 340" aria-hidden="true"></svg>
               <div class="flips" hidden aria-hidden="true"></div>
               <div class="fuzzy" hidden aria-hidden="true"><span></span><strong></strong></div>
-            </time>
+            </div>
           </div>
         </div>
         <div class="panel">
@@ -91,13 +143,17 @@
         </a>
       </div>
       <a class="preferences" href="assets/two-dots.png?v=ravens" target="_blank" rel="noopener">
-        <img src="assets/two-dots.png?v=ravens" width="2220" height="1080" alt="DotDock preferences with voice commands enabled for Huginn in Personal and Muninn in Work." loading="lazy">
+        <img src="assets/two-dots-740.webp"
+             srcset="assets/two-dots-740.webp 740w, assets/two-dots-1480.webp 1480w"
+             sizes="auto, (max-width: 780px) min(91vw, 620px), min(50vw, 644px)"
+             width="740" height="360" alt="DotDock preferences with voice commands enabled for Huginn in Personal and Muninn in Work."
+             loading="lazy" decoding="async" fetchpriority="low">
         <span class="sr">Open the full-size screenshot in a new tab.</span>
       </a>
     </section>
     <section class="enclosure" id="case" aria-labelledby="case-heading">
       <div class="case-copy">
-        <h2 id="case-heading">Print your own case.</h2>
+        <h2 id="case-heading">3D print your own case.</h2>
         <p>The two-piece case holds a Pixel 3a at a 12° tilt. A right-angle USB-C adapter routes the cable out the back.</p>
       </div>
       <a class="download" href="https://github.com/Granze/DotDock/releases/download/v0.6.5/DotDock-Pixel-3a-0.6.5.zip">
@@ -106,10 +162,10 @@
       </a>
       <div class="assembly" role="img" aria-label="Exploded view of the white front frame, a Pixel 3a with a right-angle USB-C adapter, and the vented grey back with a recessed DotDock logo.">
         <div class="parts">
-          <div class="shell"><img src="assets/case-shell.webp" width="1344" height="1344" loading="lazy" alt=""></div>
-          <div class="pixel"><img src="assets/case-pixel.webp" width="1344" height="1344" loading="lazy" alt=""></div>
-          <div class="bezel"><img src="assets/case-bezel.webp" width="1344" height="1344" loading="lazy" alt=""></div>
-          <img class="closed" src="assets/case-closed.webp" width="1344" height="1344" loading="lazy" alt="">
+          <div class="shell"><img src="assets/case-shell-544.webp" srcset="assets/case-shell-544.webp 544w, assets/case-shell.webp 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+          <div class="pixel"><img src="assets/case-pixel-544.webp" srcset="assets/case-pixel-544.webp 544w, assets/case-pixel.webp 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+          <div class="bezel"><img src="assets/case-bezel-544.webp" srcset="assets/case-bezel-544.webp 544w, assets/case-bezel.webp 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+          <img class="closed" src="assets/case-closed-640.webp" srcset="assets/case-closed-640.webp 640w, assets/case-closed.webp 1344w" sizes="min(50vw, 634px)" width="640" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="">
         </div>
       </div>
       <div class="scrub" hidden>

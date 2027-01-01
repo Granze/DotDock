@@ -1,11 +1,11 @@
 'use strict';
 const byId=id=>document.getElementById(id);
 const form=byId('settings'), statusEl=byId('status'), drawing=byId('drawing');
-const fields=[...form.querySelectorAll('input,select')];
+const fields=[...form.querySelectorAll('input[type=number],select')];
 const margins=[...byId('margins').querySelectorAll('input')];
 const config=()=>Object.fromEntries(fields.map(e=>[e.id,e.type==='number'||e.id==='bed_size'?Number(e.value):e.value]));
 const fmt=x=>String(+x.toFixed(2));
-let rear=false, busy=false, active=null;
+let rear=false, busy=false, active=null, badLink=false;
 function rect(x,y,w,h,r,fill,attr=''){
   return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+attr+'/>';
 }
@@ -62,29 +62,104 @@ function draw(p) {
    if(fit)byId('note').textContent='Trial frame · '+fmt(p.gap_length)+' mm per end and '+fmt(p.gap_width)+' mm per long edge. Place flat, test without a cable and never force the phone.';
    else byId('note').textContent+=' The thin frame needs '+fmt(L+14.8)+' mm.';
  }
- return fit||sample||(gauge && L+14.8<=p.bed_size+.001);
+ const phase=gauge?0:sample?1:2;
+ document.querySelectorAll('.order li').forEach((item,i)=>{
+   if(i===phase)item.setAttribute('aria-current','step');
+   else item.removeAttribute('aria-current');
+ });
+ if(fit||sample||(gauge && L+14.8<=p.bed_size+.001))return '';
+ const required=gauge?L+14.8:W+6;
+ const partName=byId('part').selectedOptions[0].textContent;
+ return partName+' needs '+fmt(required)+' mm including margins. Your plate is '+p.bed_size+' mm. Choose a larger plate or select a USB sample.';
 }
+
+// Keep settings in the fragment so they stay out of HTTP requests. Store all
+// the fields, even the defaults, so a saved design survives a preset change.
+function settingsHash(){
+ return '#'+new URLSearchParams({v:'1',...active,view:rear?'back':'front'});
+}
+function setHash(hash){
+ if(location.hash===hash)return;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+hash)}
+ catch{ /* Copy still works in browsers that limit history updates. */ }
+}
+function readHash(){
+ if(!location.hash)return true;
+ const values=new URLSearchParams(location.hash.slice(1));
+ if(values.get('v')!=='1'||!['front','back'].includes(values.get('view'))||
+    [...values].length!==fields.length+2)return false;
+ // Validate the entire link before changing any of the user's measurements.
+ for(const field of fields){
+   const value=values.get(field.id);
+   if(!value)return false;
+   const test=field.cloneNode(true);
+   test.disabled=false;
+   test.value=value;
+   if(!test.value||!test.validity.valid)return false;
+ }
+ for(const field of fields)field.value=values.get(field.id);
+ rear=values.get('view')==='back';
+ return true;
+}
+function restore(){
+ if(!location.hash){
+   for(const field of fields)field.value=field.type==='number'?field.defaultValue:field.options[0].value;
+   rear=false;
+ }
+ badLink=!readHash();
+ update();
+}
+window.addEventListener('hashchange',restore);
+byId('share').onclick=async()=>{
+ if(!active)return;
+ const hash=settingsHash();
+ setHash(hash);
+ const url=location.href.split('#')[0]+hash;
+ const message=byId('share-status');
+ try{
+   await navigator.clipboard.writeText(url);
+   if(active && settingsHash()===hash)message.textContent='Link copied. Open it to restore these settings.';
+ }catch{
+   if(!active||settingsHash()!==hash)return;
+   byId('copy-fallback').hidden=false;
+   byId('settings-url').value=url;
+   byId('settings-url').select();
+   message.textContent='Select and copy the link below.';
+ }
+};
 function update(event){
  statusEl.textContent='';
+ byId('share-status').textContent='';
+ byId('copy-fallback').hidden=true;
+ if(event?.type==='input')badLink=false;
  if(event?.target===byId('part'))rear=byId('part').value.endsWith('Back');
  const p=config();
  byId('margins').hidden=p.window_mode==='Auto';
  const invalid=fields.find(f=>!f.validity.valid && !(byId('margins').hidden && margins.includes(f)));
- const fits=!invalid && draw(p);
+ let reason=invalid?'':draw(p);
  if(invalid){
    const label=invalid.parentElement.firstChild.textContent;
-   byId('note').textContent=label+' must be between '+invalid.min+' and '+invalid.max+' mm in steps of '+Number(invalid.step)+' mm. The drawing shows the last valid size.';
+   reason=label+' must be between '+invalid.min+' and '+invalid.max+' mm in steps of '+Number(invalid.step)+' mm.';
+   byId('note').textContent=reason+' The drawing shows the last valid size.';
    byId('note').classList.add('warn');
  }
- active=invalid?null:p;
- byId('make').disabled=byId('stl').disabled=busy||!fits;
- byId('code').disabled=busy||!!invalid;
+ byId('link-warning').hidden=!badLink;
+ if(badLink){
+   reason='Could not load this settings link. Check your measurements or reset to Pixel 3a before printing.';
+   byId('link-warning').textContent=reason;
+ }
+ byId('warning').textContent=reason;
+ byId('warning').hidden=!reason;
+ active=invalid||badLink?null:p;
+ byId('make').disabled=byId('stl').disabled=busy||!!reason;
+ byId('share').disabled=byId('code').disabled=busy||!active;
+ if(active && event)setHash(settingsHash());
 }
 form.addEventListener('input',update);
 form.addEventListener('submit',e=>e.preventDefault());
-form.addEventListener('reset',()=>{rear=false;setTimeout(update,0)});
-byId('front').onclick=()=>{rear=false;update()};
-byId('back').onclick=()=>{rear=true;update()};
+form.addEventListener('reset',()=>{rear=false;badLink=false;setHash('');setTimeout(update,0)});
+byId('front').onclick=event=>{rear=false;update(event)};
+byId('back').onclick=event=>{rear=true;update(event)};
 function source(p){
  return byId('cad').textContent.replace(/^([a-z_]+) = [^;]+;/gm,(s,key)=>Object.hasOwn(p,key)?key+' = '+JSON.stringify(p[key])+';':s);
 }
@@ -94,7 +169,7 @@ function download(file,data){
 }
 function name(p){return 'DotDock-'+p.phone_length+'x'+p.phone_width+'x'+p.phone_thickness+'-'+p.gap_length+'-'+p.gap_width+'-'+p.part}
 byId('code').onclick=()=>download(name(active)+'.scad',source(active));
-update();
+restore();
 // Three XML members in a stored ZIP. Keep the two coupons as separate objects.
 function zip(files){
  const locals=[],index=[],enc=new TextEncoder();

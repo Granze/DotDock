@@ -43,7 +43,7 @@ button:hover{background:#e2eae4}.seg button{padding:6px 14px;border-radius:18px}
 .metrics{margin:20px 2px}.metrics div+div{padding-left:16px;border-left:1px solid var(--line)}
 .metrics b{display:block;font-size:clamp(16px,1.58vw,22px);letter-spacing:-.04em}
 #note{padding:14px 18px;font-size:14px;background:#e6f0e9;border-radius:14px;color:#274d40}
-#note.warn{background:#ffe9cd;color:#793c11}
+#note.warn,.warn{background:#ffe9cd;color:#793c11}
 form{background:white;border:1px solid #e6e6df;border-radius:26px;padding:23px 26px;box-shadow:0 8px 36px #26382807;align-self:start}
 form .row button{color:var(--green);font-size:13px;padding:8px 10px}
 .fields{margin:12px 0}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -52,6 +52,21 @@ details{margin-top:4px;padding-block:5px;border-top:1px solid #e7ece8}details p{
 input,select{display:block;background:#fcfcfa;width:100%;min-width:0;padding:11px 10px;margin-top:5px;border:1px solid #cdd7cf;border-radius:11px;font-size:16px;font-weight:400}
 input:invalid{border-color:#b05426}.sub{font-size:13px;margin:5px 0 16px}
 .action{margin-top:6px;border-top:1px solid #dfe6e0;padding-top:16px}
+.action .row{flex-wrap:wrap;gap:4px 8px}
+.action #share{display:inline-flex;align-items:center;gap:6px;background:#e6f0e9;border-radius:20px;padding:9px 13px}
+.action #share:hover{background:#d7e8dd}
+#share svg{width:16px;margin:0}
+#share-status,#warning{font-size:13px;font-weight:600}
+#share-status{color:var(--green)}
+#share-status:not(:empty),#copy-fallback{margin-top:8px}
+#warning,#link-warning{padding:11px 13px;border-radius:11px;margin-top:12px}
+#link-warning{font-size:14px}
+.order{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:6px 0 0;letter-spacing:-.02em;color:var(--dim);font-size:13px}
+.order li{display:flex;gap:5px;align-items:center}
+.order b{display:grid;place-items:center;background:#edf1ed;border-radius:50%;width:21px;height:21px;font-weight:600}
+.order li[aria-current]{color:var(--green);font-weight:600}
+.order li[aria-current] b{color:#fff;background:var(--green)}
+.sequence{margin-top:14px}
 .cta{display:flex;gap:8px;margin:12px 0}.cta button{background:var(--ink);color:white;flex:1;padding:13px 10px}.cta button:hover{background:var(--green)}.cta button+button{flex:0 0 72px;background:#dcece3;color:#264d40}.cta button+button:hover{background:#c9e2d5}
 button:disabled,button:disabled:hover{opacity:.5;cursor:not-allowed}
 #code{padding:7px 0;color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:3px}
@@ -78,7 +93,8 @@ footer a{text-underline-offset:3px;margin-right:8px}
 <main><div class="drawing">
 <div class="intro"><span class="badge">CASE DESIGNER · BETA</span>
 <h1>Make it <span>fit your phone.</span></h1>
-<p>Enter your phone’s dimensions and print the fit frame first. The clearances are still being tested. Use the USB sample to check the adapter and sliding guides.</p></div>
+<p>Enter your phone’s dimensions. Print the fit frame first, then test the USB-C adapter and sliding guides before printing both halves. Clearances are still being tested.</p>
+<p id="link-warning" class="warn" role="alert" hidden></p></div>
 <noscript>Enable JavaScript to preview and export your case, or <a href="https://github.com/Granze/DotDock/blob/main/hardware/parametric/DotDock.scad">open the model in OpenSCAD</a>.</noscript>
 <div class="preview"><div class="row"><div class="seg"><button id="front" aria-pressed="true">Front</button><button id="back" aria-pressed="false">Back</button></div><span id="tag">Pixel 3a</span></div>
 <svg id="drawing" viewBox="-121 -78 242 156" role="img" aria-label="Dimensioned front view in millimeters"></svg>
@@ -123,14 +139,32 @@ footer a{text-underline-offset:3px;margin-right:8px}
 <label>Guide gap<input id="guide_gap" type="number" value=".20" min=".15" max=".35" step=".05" required></label></div>
 <p>The guide clearance is per side. The elbow, cable channel and speaker grilles are based on the Pixel 3a design.</p>
 </details>
-<div class="action"><h2>Print files</h2>
+<div class="action">
+<div class="row"><h2>Print files</h2>
+<button id="share" type="button" aria-describedby="share-status">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 15 6-6m-2-2 2-2a4 4 0 1 1 6 6l-4 4a4 4 0 0 1-6 0m0 2-2 2a4 4 0 1 1-6-6l4-4a4 4 0 0 1 6 0"/></svg>
+  Copy settings link
+</button></div>
+<div id="share-status" role="status"></div>
+<label id="copy-fallback" hidden>Copy this link<input id="settings-url" type="text" readonly></label>
+<p class="small sequence" id="order-label">Recommended print order</p>
+<ol class="order" aria-labelledby="order-label" role="list">
+  <li><b>1</b> Fit frame</li>
+  <li><b>2</b> USB sample</li>
+  <li><b>3</b> Front + back</li>
+</ol>
 <div class="fields two"><label>Build plate<select id="bed_size"><option value="180">A1 mini · 180</option><option value="220">220 mm</option><option value="256">256 mm</option><option value="300">300 mm</option></select></label>
-<label>Part<select id="part"><option value="Gauge">Fit frame</option><option value="Sample">USB sample</option><option value="TestFront">Front sample</option><option value="TestBack">Back sample</option><option value="Front">Front frame</option><option value="Back">Vented back</option></select></label></div>
+<label>Part<select id="part">
+  <optgroup label="1. Check the phone"><option value="Gauge">Fit frame</option></optgroup>
+  <optgroup label="2. Test the connector"><option value="Sample">USB sample</option><option value="TestFront">Front sample</option><option value="TestBack">Back sample</option></optgroup>
+  <optgroup label="3. Print both halves"><option value="Front">Front frame</option><option value="Back">Vented back</option></optgroup>
+</select></label></div>
 <p class="small">These files contain the model only. Select your printer and filament in your slicer, keep the scale at 100% and check the preview.</p>
-<div class="cta"><button id="make" type="button">Download 3MF ↓</button><button id="stl" type="button" aria-label="Download STL">STL ↓</button></div>
+<p id="warning" class="warn" hidden></p>
+<div class="cta"><button id="make" type="button" aria-describedby="warning status">Download 3MF ↓</button><button id="stl" type="button" aria-label="Download STL" aria-describedby="warning status">STL ↓</button></div>
 <div id="status" role="status" aria-live="polite"></div>
 <button id="code" type="button">Save editable OpenSCAD file</button>
-<p class="small">3MF and STL exports load OpenSCAD WebAssembly from jsDelivr on demand. Your dimensions stay in this browser. The SCAD file also works offline.</p>
+<p class="small">The link includes your measurements and print settings. Your browser builds the files locally and loads OpenSCAD from jsDelivr for 3MF and STL. You can save the SCAD file offline.</p>
 </div>
 </form>
 </main>

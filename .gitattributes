@@ -5,3 +5,4 @@
 *.3mf binary
 *.FCMacro linguist-language=Python
 hardware/pixel-3a/montaggio.html linguist-generated=true
+site/case-designer/index.html linguist-generated=true

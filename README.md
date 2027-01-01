@@ -59,6 +59,10 @@ For a Bambu Lab A1 mini with a 0.4 mm nozzle, open the [PLA front](hardware/pixe
 
 Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.5/DotDock-Pixel-3a-0.6.5.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
 
+### Got a different phone?
+
+[Design your case](https://granze.net/DotDock/case-designer/) in the browser or open the [parametric model](hardware/parametric/) in OpenSCAD. The designer is in beta. Start with the thin fit frame, then check the USB-C adapter with the short sample. Custom exports contain geometry only. Select the printer and filament in your slicer.
+
 ## Website
 
 [Open the live demo](https://granze.net/DotDock/) to switch between the four clock styles and toggle the date and battery. The clock uses local time and a sample battery level. The video shows a simulated call with Huginn. The [preferences screenshot](site/assets/two-dots.png) shows DotDock 0.6.5 running in an Android emulator. Huginn and Muninn are [fictional examples](docs/images/avatars/) for the personal and work profiles. The Android app uses your own Dot’s name and avatar. The website does not access the microphone or make calls.

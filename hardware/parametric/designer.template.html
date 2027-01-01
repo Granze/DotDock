@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DotDock Case Designer – 3D Print a Case for Your Phone</title>
+<meta name="description" content="Enter your phone’s dimensions to design a DotDock case. Preview the fit, check your build plate and download 3MF, STL or editable OpenSCAD files.">
+<meta name="theme-color" content="#faf7f1">
+<link rel="canonical" href="https://granze.net/DotDock/case-designer/">
+<link rel="icon" type="image/svg+xml" href="@ICON@">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DotDock">
+<meta property="og:title" content="DotDock Case Designer – 3D Print a Case for Your Phone">
+<meta property="og:url" content="https://granze.net/DotDock/case-designer/">
+<meta property="og:description" content="Measure your phone, preview your case and download the files to 3D print it.">
+<meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg">
+<meta property="og:image:alt" content="A render of a white and sage DotDock case on a nightstand.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@FONTS@
+:root{--ink:#191c29;--green:#316451;--paper:#faf7f1;--line:#d7ddd6;--dim:#555e63;font:15px/1.5 Dock,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0 auto;width:min(92%,1160px);padding-bottom:32px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:1px solid #a7c7b9}header img{display:block;width:169px;height:auto}
+.return{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.return:hover{text-decoration:underline;text-underline-offset:4px}
+.return svg{width:18px;height:18px}
+.intro .badge{display:inline-block;margin-bottom:14px}
+small,.small{font-size:13px;color:var(--dim)}.badge{background:#e2eee7;font-size:12px;font-weight:600;letter-spacing:.04em;border-radius:20px;padding:7px 14px;color:#2d5a48}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4vw,48px);line-height:1.16;letter-spacing:-.05em;margin-bottom:9px}
+h1 span,a{color:var(--green)}h2{font-size:20px;letter-spacing:-.04em}p{color:var(--dim)}
+main{display:grid;grid-template-columns:1.36fr 1fr;gap:clamp(28px,4vw,60px);padding:36px 0}
+.intro{margin:4px 0 24px}.intro p{max-width:38em}
+.preview{border-radius:26px;background:radial-gradient(ellipse at 30% 20%,#f2f5ee,#d4e6dd);overflow:hidden;padding:18px 22px 10px}
+.preview .row{font-size:13px;font-weight:600}.preview .row>span{margin-right:5px}
+svg{display:block;width:100%;overflow:visible;margin:6px 0}
+svg text{font:600 5.4px Dock,sans-serif;fill:var(--green);text-anchor:middle}
+.dim{fill:none;stroke:#58826f;stroke-width:.35}
+.seg{display:inline-flex;padding:4px;background:#d3e2d9;border-radius:22px;gap:2px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
+button{border:none;background:none;border-radius:14px;font-weight:600;padding:11px 16px}
+button:hover{background:#e2eae4}.seg button{padding:6px 14px;border-radius:18px}.seg button[aria-pressed=true]{color:white;background:var(--green)}
+:focus-visible{outline:3px solid #53947c;outline-offset:3px}
+#caption{font-size:13px;color:#315843;text-align:center;padding:0 2px 9px}
+.metrics,.fields{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metrics{margin:20px 2px}.metrics div+div{padding-left:16px;border-left:1px solid var(--line)}
+.metrics b{display:block;font-size:clamp(16px,1.58vw,22px);letter-spacing:-.04em}
+#note{padding:14px 18px;font-size:14px;background:#e6f0e9;border-radius:14px;color:#274d40}
+#note.warn{background:#ffe9cd;color:#793c11}
+form{background:white;border:1px solid #e6e6df;border-radius:26px;padding:23px 26px;box-shadow:0 8px 36px #26382807;align-self:start}
+form .row button{color:var(--green);font-size:13px;padding:8px 10px}
+.fields{margin:12px 0}.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+label,summary{display:block;font-weight:600;font-size:13px}summary{cursor:pointer;padding:9px 0;display:list-item;color:var(--green);font-size:14px}
+details{margin-top:4px;padding-block:5px;border-top:1px solid #e7ece8}details p{font-size:13px}
+input,select{display:block;background:#fcfcfa;width:100%;min-width:0;padding:11px 10px;margin-top:5px;border:1px solid #cdd7cf;border-radius:11px;font-size:16px;font-weight:400}
+input:invalid{border-color:#b05426}.sub{font-size:13px;margin:5px 0 16px}
+.action{margin-top:6px;border-top:1px solid #dfe6e0;padding-top:16px}
+.cta{display:flex;gap:8px;margin:12px 0}.cta button{background:var(--ink);color:white;flex:1;padding:13px 10px}.cta button:hover{background:var(--green)}.cta button+button{flex:0 0 72px;background:#dcece3;color:#264d40}.cta button+button:hover{background:#c9e2d5}
+button:disabled,button:disabled:hover{opacity:.5;cursor:not-allowed}
+#code{padding:7px 0;color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#status{font-size:13px;font-weight:600;color:#2b5a48;overflow-wrap:anywhere}#status.error{color:#8f350f}
+footer{padding-top:20px;border-top:1px solid #a7c7b9;font-size:13px;flex-wrap:wrap}
+footer a{text-underline-offset:3px;margin-right:8px}
+[hidden]{display:none!important}
+@media(min-width:881px){.drawing{position:sticky;top:10px;align-self:start}}
+@media(max-width:880px){body{max-width:650px}main{grid-template-columns:1fr;padding-top:22px}.intro{margin-bottom:20px}form{padding:19px}.preview{padding:14px}.metrics{gap:4px}.metrics div+div{padding-left:9px}}
+@media(max-width:500px){body{width:93%}header{padding:16px 0}header img{width:137px}h1{font-size:33px}.preview{padding:12px 9px}.fields{gap:8px}form{padding:16px 12px}.seg button{padding:6px 10px}.metrics small{font-size:12px}.metrics b{font-size:14px}input,select{padding:10px 6px}.row{flex-wrap:wrap}.preview .row{padding-inline:6px}svg text{font-size:6.4px}.cta button{font-size:14px}.intro p{font-size:14px}#caption{font-size:12px}}
+@media(max-width:500px){.return{font-size:13px;gap:5px}.return svg{width:15px}header{gap:4px}}
+@media(max-width:350px){header img{width:120px}}
+</style>
+<noscript><style>.preview,.metrics,#note,#settings{display:none}</style></noscript>
+</head>
+<body>
+<header>
+  <a href="@HOME@"><img src="@MARK@" width="512" height="104" alt="DotDock"></a>
+  <a class="return" href="@HOME@#case">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+    Back to DotDock
+  </a>
+</header>
+<main><div class="drawing">
+<div class="intro"><span class="badge">CASE DESIGNER · BETA</span>
+<h1>Make it <span>fit your phone.</span></h1>
+<p>Enter your phone’s dimensions and print the fit frame first. The clearances are still being tested. Use the USB sample to check the adapter and sliding guides.</p></div>
+<noscript>Enable JavaScript to preview and export your case, or <a href="https://github.com/Granze/DotDock/blob/main/hardware/parametric/DotDock.scad">open the model in OpenSCAD</a>.</noscript>
+<div class="preview"><div class="row"><div class="seg"><button id="front" aria-pressed="true">Front</button><button id="back" aria-pressed="false">Back</button></div><span id="tag">Pixel 3a</span></div>
+<svg id="drawing" viewBox="-121 -78 242 156" role="img" aria-label="Dimensioned front view in millimeters"></svg>
+<div id="caption"></div></div>
+<div class="metrics"><div><small>Shell width</small><b id="extent"></b></div><div><small>Window</small><b id="window-size"></b></div><div><small>USB sample</small><b id="sample"></b></div></div>
+<div id="note" role="status"></div>
+</div>
+<form autocomplete="off" id="settings">
+<div class="row"><h2>Phone size</h2><button type="reset">Reset to Pixel 3a</button></div>
+<div class="fields">
+<label>Length<input id="phone_length" type="number" step=".1" value="151.3" min="128" max="185" required></label>
+<label>Width<input id="phone_width" type="number" step=".1" value="70.1" min="60" max="92" required></label>
+<label>Thickness<input id="phone_thickness" type="number" step=".1" value="8.2" min="6" max="11.5" required></label>
+</div>
+<p class="sub">Measure in millimeters without a cover. Length is the long edge. Leave out the camera bump. Choose the sides with the screen facing you in landscape.</p>
+<div class="fields two">
+<label>USB-C side<select id="usb_side"><option>Right</option><option>Left</option></select></label>
+<label>Button edge<select id="buttons"><option>Top</option><option>Bottom</option><option>Both</option><option>None</option></select></label>
+</div>
+<details id="fit"><summary>Phone clearance per side</summary>
+<div class="fields two"><label>Left and right<input id="gap_length" type="number" value="0.25" min="0.15" max="0.85" step=".05" required></label><label>Top and bottom<input id="gap_width" type="number" value="0.25" min="0.15" max="0.85" step=".05" required></label></div>
+<p id="seat"></p><p>0.25 mm is a trial fit. Use 0.60 mm on both axes for the original Pixel 3a seat. Leave the guide gap unchanged.</p></details>
+<details><summary>Screen opening &amp; corners</summary>
+<p>Auto keeps the original Pixel 3a opening at its exact dimensions. Other phones start with 1.5 mm on each edge. Check the screen, light sensor and earpiece.</p>
+<div class="fields two"><label>Window<select id="window_mode"><option>Auto</option><option>Manual</option></select></label><label>Corner radius<input id="phone_radius" type="number" min="4" max="12" value="9" step=".1" required></label></div>
+<div id="margins" hidden>
+<p>Set the overlap from the phone edge to the window, in mm.</p>
+<div class="fields two">
+<label>USB-C end<input type="number" id="usb_lip" value="8.95" min="1.2" max="14" step=".05" required></label>
+<label>Opposite end<input type="number" id="far_lip" value="2.15" min="1.2" max="14" step=".05" required></label>
+<label>Top<input type="number" id="top_lip" value="1.75" min="1.2" max="8" step=".05" required></label>
+<label>Bottom<input type="number" id="bottom_lip" value="1.75" min="1.2" max="8" step=".05" required></label>
+</div></div>
+</details>
+<details><summary>USB-C elbow, camera &amp; clearances</summary>
+<p>Use a positive port offset above the center. Extra elbow space increases the 5.05 mm distance from the phone edge to the cable axis.</p>
+<div class="fields two"><label>Port offset<input id="port_y" type="number" min="-5" max="5" value="0" step=".1" required></label>
+<label>Extra elbow space<input id="elbow_extra" type="number" min="0" max="8" value="0" step=".1" required></label></div>
+<p>Shift the four pads inward if they touch a camera. Check the position of the buttons, speakers and microphones before printing.</p>
+<div class="fields two"><label>Pad shift<input id="pad_shift" type="number" value="0" min="0" max="8" step=".5" required></label>
+
+<label>Guide gap<input id="guide_gap" type="number" value=".20" min=".15" max=".35" step=".05" required></label></div>
+<p>The guide clearance is per side. The elbow, cable channel and speaker grilles are based on the Pixel 3a design.</p>
+</details>
+<div class="action"><h2>Print files</h2>
+<div class="fields two"><label>Build plate<select id="bed_size"><option value="180">A1 mini · 180</option><option value="220">220 mm</option><option value="256">256 mm</option><option value="300">300 mm</option></select></label>
+<label>Part<select id="part"><option value="Gauge">Fit frame</option><option value="Sample">USB sample</option><option value="TestFront">Front sample</option><option value="TestBack">Back sample</option><option value="Front">Front frame</option><option value="Back">Vented back</option></select></label></div>
+<p class="small">These files contain the model only. Select your printer and filament in your slicer, keep the scale at 100% and check the preview.</p>
+<div class="cta"><button id="make" type="button">Download 3MF ↓</button><button id="stl" type="button" aria-label="Download STL">STL ↓</button></div>
+<div id="status" role="status" aria-live="polite"></div>
+<button id="code" type="button">Save editable OpenSCAD file</button>
+<p class="small">3MF and STL exports load OpenSCAD WebAssembly from jsDelivr on demand. Your dimensions stay in this browser. The SCAD file also works offline.</p>
+</div>
+</form>
+</main>
+<footer><span>DotDock by <a href="https://granze.net/">Maurizio Mangione AKA Granze</a></span><span><a href="https://github.com/Granze/DotDock/tree/main/hardware/parametric">Source &amp; fit guide</a> <a href="https://creativecommons.org/licenses/by/4.0/">Model · CC BY 4.0</a> <a href="https://www.npmjs.com/package/openscad-wasm">OpenSCAD WASM</a></span></footer>
+<script id="cad" type="text/plain">@SCAD@</script>
+<script>@JS@</script>
+<!-- @LICENSE@ -->
+</body></html>

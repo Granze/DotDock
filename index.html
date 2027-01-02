@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7f1">
-  <title>DotDock – Android Bedside Clock for ChatGPT Dots</title>
+  <title>DotDock – A direct line to your ChatGPT Dots</title>
   <meta name="description" content="Call your ChatGPT Dot hands-free from an old Android phone. Try four clock faces and design a 3D-printable case for your phone.">
   <link rel="canonical" href="https://granze.net/DotDock/">
   <meta name="robots" content="max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://granze.net/DotDock/">
   <meta property="og:site_name" content="DotDock">
-  <meta property="og:title" content="DotDock – Android Bedside Clock for ChatGPT Dots">
-  <meta property="og:description" content="Give an old Android phone a spot on your nightstand. Try four clock faces, call your Dot hands-free and design a case to 3D print.">
+  <meta property="og:title" content="DotDock – A direct line to your ChatGPT Dots">
+  <meta property="og:description" content="Call your ChatGPT Dot hands-free from an old Android phone. Try four clock faces and design a 3D-printable case for your phone.">
   <meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1672">
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/bedside.webp?v=3" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=067b">
+  <link rel="stylesheet" href="style.css?v=067d">
   <link rel="preload" href="assets/ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="clock.js?v=2"></script>
@@ -31,7 +31,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "url": "https://granze.net/DotDock/",
-    "name": "DotDock – Android Bedside Clock for ChatGPT Dots",
+    "name": "DotDock – A direct line to your ChatGPT Dots",
     "inLanguage": "en",
     "image": "https://granze.net/DotDock/assets/bedside.jpg?v=3",
     "author": {
@@ -126,6 +126,7 @@
     </section>
     <section id="clocks" aria-labelledby="clock-heading">
       <h2 id="clock-heading">Customize your <span>home screen.</span></h2>
+      <p class="clock-intro">Try it right here. Switch between four clock styles and customize the display in real time.</p>
       <div class="studio">
         <div class="display">
           <div class="screen">
@@ -188,34 +189,32 @@
     <section class="enclosure" id="case" aria-labelledby="case-heading">
       <div class="case-copy">
         <h2 id="case-heading">3D print your own case.</h2>
-        <p>The frame hides the buttons in a pocket along the inside edge. Slide it off to reach them. A right-angle USB-C adapter keeps the cable out of sight. <button type="button" class="inspect" aria-haspopup="dialog" aria-controls="rim-view" hidden>Look inside the frame <span aria-hidden="true">↗</span></button></p>
-      </div>
-      <a class="download" href="assets/DotDock-Pixel-3a-closed-beta.zip">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
-        Download Pixel 3a files · Beta<span class="sr"> (ZIP)</span>
-      </a>
-      <div class="assembly" role="img" aria-label="Exploded view of the closed white frame with an internal button pocket, a Pixel 3a with a right-angle USB-C adapter, and the vented grey back with a recessed DotDock logo.">
-        <div class="parts">
-          <div class="shell"><img src="assets/case-shell-544.webp?v=3" srcset="assets/case-shell-544.webp?v=3 544w, assets/case-shell.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
-          <div class="pixel"><img src="assets/case-pixel-544.webp?v=3" srcset="assets/case-pixel-544.webp?v=3 544w, assets/case-pixel.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
-          <div class="bezel"><img src="assets/case-bezel-544.webp?v=3" srcset="assets/case-bezel-544.webp?v=3 544w, assets/case-bezel.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
-          <img class="closed" src="assets/case-closed-640.webp?v=3" srcset="assets/case-closed-640.webp?v=3 640w, assets/case-closed.webp?v=3 1344w" sizes="min(50vw, 634px)" width="640" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="">
-        </div>
-      </div>
-      <div class="scrub" hidden>
-        <span>Assembled</span>
-        <input type="range" min="0" max="100" step="1" value="100" aria-label="Case separation" aria-valuetext="Exploded">
-        <span>Exploded</span>
-      </div>
-      <div class="custom-case" id="custom-case">
-        <div>
-          <h3>Got a <span>different phone?</span></h3>
-          <p>Enter your phone’s dimensions and download custom 3MF or STL files.</p>
-        </div>
+        <p>Enter your phone’s dimensions and generate a custom 3D-printable case.</p>
         <a class="design-link" href="case-designer/">Design your case
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
+        <div class="pixel-files">Have a Pixel 3a? <a class="download" href="assets/DotDock-Pixel-3a-closed-beta.zip">Download ready-made files · Beta<span class="sr"> (ZIP)</span></a></div>
       </div>
+      <figure class="prototype">
+        <div class="assembly" role="img" aria-label="Exploded view of the closed white frame with an internal button pocket, a Pixel 3a with a right-angle USB-C adapter, and the vented grey back with a recessed DotDock logo.">
+          <div class="parts">
+            <div class="shell"><img src="assets/case-shell-544.webp?v=3" srcset="assets/case-shell-544.webp?v=3 544w, assets/case-shell.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+            <div class="pixel"><img src="assets/case-pixel-544.webp?v=3" srcset="assets/case-pixel-544.webp?v=3 544w, assets/case-pixel.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+            <div class="bezel"><img src="assets/case-bezel-544.webp?v=3" srcset="assets/case-bezel-544.webp?v=3 544w, assets/case-bezel.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+            <img class="closed" src="assets/case-closed-640.webp?v=3" srcset="assets/case-closed-640.webp?v=3 640w, assets/case-closed.webp?v=3 1344w" sizes="min(50vw, 634px)" width="640" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="">
+          </div>
+        </div>
+        <div class="scrub" hidden>
+          <span>Assembled</span>
+          <input type="range" min="0" max="100" step="1" value="100" aria-label="Case separation" aria-valuetext="Exploded">
+          <span>Exploded</span>
+        </div>
+        <figcaption>
+          <strong>Pixel 3a prototype</strong>
+          <p>A pocket inside the frame leaves room for the buttons. Slide the frame off to reach them. A right-angle USB-C adapter routes the cable out the back.</p>
+          <button type="button" class="inspect" aria-haspopup="dialog" aria-controls="rim-view" hidden>Look inside the frame <span aria-hidden="true">↗</span></button>
+        </figcaption>
+      </figure>
     </section>
     <dialog id="rim-view" aria-labelledby="rim-title">
       <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
@@ -253,7 +252,7 @@
         </details>
         <details name="faq">
           <summary>Do I need a 3D printer?</summary>
-          <p>No. Prop up your phone in landscape on any stand. If you have access to a printer, use the <a href="#case">Pixel 3a files</a> or <a href="case-designer/">customize the case</a> for another phone.</p>
+          <p>No. Prop up your phone in landscape on any stand. If you have access to a printer, <a href="case-designer/">design a case for your phone</a> or use the <a href="#case">ready-made Pixel 3a files</a>.</p>
         </details>
         <details name="faq">
           <summary>How do I install the APK?</summary>

@@ -66,15 +66,15 @@ Each name selects an Android profile. ChatGPT decides which Dot opens in that pr
 - **Battery temperature** appears in preferences. The clock shows a warning only when Android reports battery overheating or a severe or higher thermal status, even with **Time only** enabled.
 - **Language** follows the phone’s preferences. DotDock supports Italian and English, with English as the fallback.
 
-## Print the Pixel 3a case
+## Print the Pixel 3a case · beta
 
-The [enclosure](hardware/pixel-3a/README.md) holds a bare Pixel 3a in landscape at a 12° tilt. An angled USB-C cable exits at the back. The two shells print separately, so you can choose different colors for the front and back.
+The [enclosure](hardware/pixel-3a/README.md) holds a bare Pixel 3a in landscape at a 12° tilt. An angled USB-C cable exits at the back. The closed frame has a 52 mm pocket for the power and volume buttons. Slide the front off to reach them. The front and back print separately so you can choose different colors.
 
-For a Bambu Lab A1 mini with a 0.4 mm nozzle, open the [PLA front](hardware/pixel-3a/Bambu/DotDock-01-Frontale-A1-mini-PLA.3mf) and [PETG rear](hardware/pixel-3a/Bambu/DotDock-02-Retro-A1-mini-PETG.3mf) as separate Bambu Studio projects. The rear project includes the recessed DotDock symbol. The generic models are unmarked.
+For a Bambu Lab A1 mini with a 0.4 mm nozzle, open the [PLA front](hardware/pixel-3a/Bambu/DotDock-01-Frontale-A1-mini-PLA.3mf) and [PETG rear](hardware/pixel-3a/Bambu/DotDock-02-Retro-A1-mini-PETG.3mf) as separate Bambu Studio projects. The recessed DotDock mark on the back matches the exploded view. Choose **Plain** in the designer for the smooth finish in the video.
 
-Start with the [46 mm fit sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](https://github.com/Granze/DotDock/releases/download/v0.6.7/DotDock-Pixel-3a-0.6.7.zip) includes both Bambu Studio projects, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
+Start with the [fit frame](hardware/pixel-3a/3MF/00-Fit.3mf), then print the [46 mm USB sample](hardware/pixel-3a/3MF/00-Provino-USB.3mf). Check your connector, cable clearance and guides before printing both shells. The [case download](site/assets/DotDock-Pixel-3a-closed-beta.zip) includes Bambu Studio projects, OpenSCAD, FreeCAD, STEP, STL and generic 3MF files, plus illustrated assembly instructions in Italian.
 
-**Prototype fit.** On the first print, the Pixel could move in the frame and the two halves could separate. Hold both halves when lifting. The [V2 latch samples](hardware/latch-v2/) are a separate experiment awaiting a physical fit test.
+**Prototype fit.** The 0.25 mm clearance per side was tested on a bare Pixel 3a in the fit frame. The buttons stayed free. The full assembly still needs a print test. The original guides slide apart and there are no magnets. Hold both halves when lifting. The [V2 latch samples](hardware/latch-v2/) are a separate experiment awaiting a physical fit test.
 
 ### Got a different phone?
 

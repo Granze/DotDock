@@ -10,7 +10,7 @@
 <meta property="og:title" content="DotDock Case Designer – 3D Print a Case for Your Phone">
 <meta property="og:url" content="https://granze.net/DotDock/case-designer/">
 <meta property="og:description" content="Measure your phone, preview your case and download the files to 3D print it.">
-<meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg">
+<meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg?v=3">
 <meta property="og:image:alt" content="A render of a white and sage DotDock case on a nightstand.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -79,6 +79,13 @@ footer a{text-underline-offset:3px;margin-right:8px}
 @media(max-width:500px){body{width:93%}header{padding:16px 0}header img{width:137px}h1{font-size:33px}.preview{padding:12px 9px}.fields{gap:8px}form{padding:16px 12px}.seg button{padding:6px 10px}.metrics small{font-size:12px}.metrics b{font-size:14px}input,select{padding:10px 6px}.row{flex-wrap:wrap}.preview .row{padding-inline:6px}svg text{font-size:6.4px}.cta button{font-size:14px}.intro p{font-size:14px}#caption{font-size:12px}}
 @media(max-width:500px){.return{font-size:13px;gap:5px}.return svg{width:15px}header{gap:4px}}
 @media(max-width:350px){header img{width:120px}}
+#caption{min-height:30px}
+#pocket-info,.cut-note{margin-top:8px;color:var(--green)}
+#pocket-error{color:#8f350f;font-weight:600}
+#pockets .fields{margin-block:10px}
+#guide-info{font-size:13px;margin:10px 0;color:#315843}
+@media(max-width:410px){.preview .row{gap:4px;padding-inline:0}.seg button{padding-inline:9px}#tag{font-size:12px;margin:0}}
+@media(max-width:345px){#tag{display:none}}
 </style>
 <noscript><style>.preview,.metrics,#note,#settings{display:none}</style></noscript>
 </head>
@@ -93,10 +100,10 @@ footer a{text-underline-offset:3px;margin-right:8px}
 <main><div class="drawing">
 <div class="intro"><span class="badge">CASE DESIGNER · BETA</span>
 <h1>Make it <span>fit your phone.</span></h1>
-<p>Enter your phone’s dimensions. Print the fit frame first, then test the USB-C adapter and sliding guides before printing both halves. Clearances are still being tested.</p>
+<p>The closed rim leaves room for the buttons inside. Lift off the frame to reach them. Print the fit frame first, then test the USB-C adapter and guides.</p>
 <p id="link-warning" class="warn" role="alert" hidden></p></div>
-<noscript>Enable JavaScript to preview and export your case, or <a href="https://github.com/Granze/DotDock/blob/main/hardware/parametric/DotDock.scad">open the model in OpenSCAD</a>.</noscript>
-<div class="preview"><div class="row"><div class="seg"><button id="front" aria-pressed="true">Front</button><button id="back" aria-pressed="false">Back</button></div><span id="tag">Pixel 3a</span></div>
+<noscript>Enable JavaScript to preview and export your case, or <a href="@HOME@assets/DotDock.scad">open the model in OpenSCAD</a>.</noscript>
+<div class="preview"><div class="row"><div class="seg"><button id="front" aria-pressed="true">Front</button><button id="inside" aria-pressed="false">Inside</button><button id="back" aria-pressed="false">Back</button></div><span id="tag">Pixel 3a</span></div>
 <svg id="drawing" viewBox="-121 -78 242 156" role="img" aria-label="Dimensioned front view in millimeters"></svg>
 <div id="caption"></div></div>
 <div class="metrics"><div><small>Shell width</small><b id="extent"></b></div><div><small>Window</small><b id="window-size"></b></div><div><small>USB sample</small><b id="sample"></b></div></div>
@@ -114,9 +121,25 @@ footer a{text-underline-offset:3px;margin-right:8px}
 <label>USB-C side<select id="usb_side"><option>Right</option><option>Left</option></select></label>
 <label>Button edge<select id="buttons"><option>Top</option><option>Bottom</option><option>Both</option><option>None</option></select></label>
 </div>
+<details id="pockets"><summary>Side button pockets</summary>
+<p>Choose the edge with raised buttons. Measure how far they stick out from the phone body in mm. Choose None for flush buttons.</p>
+<div class="fields two">
+<label>Layout<select id="button_layout"><option>Auto</option><option>Wide</option><option>Measured</option></select></label>
+<label>Button height<input type="number" id="button_height" value="1.3" step=".05" min=".2" max="2" required></label>
+</div>
+<p id="auto-info">Auto uses the Pixel 3a layout for this preset and a wider pocket for other sizes. Choose Wide for another phone of the same size.</p>
+<div id="measured" hidden>
+<p>Face the screen in landscape. Measure from the <strong>left end of the phone</strong> to the first and last edges of the button group, even when USB-C is on the left. The pocket adds 1 mm at each end.</p>
+<div class="fields two" id="top-pair"><label>Top start<input id="top_start" type="number" step=".05" min="0" max="185" value="38.35" required></label>
+<label>Top end<input id="top_end" type="number" step=".05" min="0" max="185" value="88.35" required></label></div>
+<div class="fields two" id="bottom-pair"><label>Bottom start<input id="bottom_start" type="number" step=".05" min="0" max="185" value="28" required></label>
+<label>Bottom end<input id="bottom_end" type="number" step=".05" min="0" max="185" value="83" required></label></div>
+</div>
+<p id="pocket-info"></p><p id="pocket-error" role="alert"></p>
+</details>
 <details id="fit"><summary>Phone clearance per side</summary>
 <div class="fields two"><label>Left and right<input id="gap_length" type="number" value="0.25" min="0.15" max="0.85" step=".05" required></label><label>Top and bottom<input id="gap_width" type="number" value="0.25" min="0.15" max="0.85" step=".05" required></label></div>
-<p id="seat"></p><p>0.25 mm is a trial fit. Use 0.60 mm on both axes for the original Pixel 3a seat. Leave the guide gap unchanged.</p></details>
+<p id="seat"></p><p>The 0.25 mm gap left a little play on a bare Pixel 3a and kept the buttons free. Check your own print before adjusting in 0.05 mm steps.</p></details>
 <details><summary>Screen opening &amp; corners</summary>
 <p>Auto keeps the original Pixel 3a opening at its exact dimensions. Other phones start with 1.5 mm on each edge. Check the screen, light sensor and earpiece.</p>
 <div class="fields two"><label>Window<select id="window_mode"><option>Auto</option><option>Manual</option></select></label><label>Corner radius<input id="phone_radius" type="number" min="4" max="12" value="9" step=".1" required></label></div>
@@ -139,6 +162,10 @@ footer a{text-underline-offset:3px;margin-right:8px}
 <label>Guide gap<input id="guide_gap" type="number" value=".20" min=".15" max=".35" step=".05" required></label></div>
 <p>The guide clearance is per side. The elbow, cable channel and speaker grilles are based on the Pixel 3a design.</p>
 </details>
+<details><summary>Side logo</summary>
+<label>Right side of the back<select id="side_mark"><option value="DotDock">Recessed DotDock logo</option><option>Plain</option></select></label>
+<p class="cut-note">The exploded view shows the recessed logo. Choose Plain for the smooth finish in the bedside video. The logo is reserved.</p>
+</details>
 <div class="action">
 <div class="row"><h2>Print files</h2>
 <button id="share" type="button" aria-describedby="share-status">
@@ -160,6 +187,7 @@ footer a{text-underline-offset:3px;margin-right:8px}
   <optgroup label="3. Print both halves"><option value="Front">Front frame</option><option value="Back">Vented back</option></optgroup>
 </select></label></div>
 <p class="small">These files contain the model only. Select your printer and filament in your slicer, keep the scale at 100% and check the preview.</p>
+<p id="guide-info"></p>
 <p id="warning" class="warn" hidden></p>
 <div class="cta"><button id="make" type="button" aria-describedby="warning status">Download 3MF ↓</button><button id="stl" type="button" aria-label="Download STL" aria-describedby="warning status">STL ↓</button></div>
 <div id="status" role="status" aria-live="polite"></div>

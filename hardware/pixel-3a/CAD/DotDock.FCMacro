@@ -1,4 +1,4 @@
-# DotDock, Pixel 3a senza cover • millimetri • prototipo 01
+# DotDock, Pixel 3a senza cover • millimetri • bordo chiuso • beta
 # Eseguire come macro in FreeCAD. Gli export vanno in una nuova directory.
 # X destra, Y alto, Z verso il retro nelle costruzioni. Alla fine si passa
 # alle coordinate del banco, con il piano XY alla base e il frontale verso -Y.
@@ -12,7 +12,7 @@ width,height,corner=174.,92.,14.
 joint,depth,wall=17.,50.,2.4
 phoneL,phoneH,phoneT=151.3,70.1,8.2
 offset=-4.7
-play=.60                    # spazio per lato del Pixel
+play=.25                    # spazio per lato del Pixel
 rim=1.80
 keyW,keyH,keyFit=16.,3.7,.20 # gioco per lato delle linguette
 stopGap=.50
@@ -55,7 +55,8 @@ front=front.cut(rect(-8.1,0,140.2,66.6,7.6,-1,2.1))
 front=front.cut(rect(-80,0,9,47,3,rim,19))
 front=front.cut(rect(76,0,17,50,3,rim,19))
 front=front.cut(rect(77.4,0,14.2,16.6,1.8,.8,19))
-front=front.cut(rect(-1.5,47,83,27,3,rim,19))
+# Tasca interna lunga 52 mm, 1 mm in più per estremità rispetto ai tasti.
+front=front.cut(rect(-17,35.55,52,3,.45,rim,19))
 # Passaggi per i microfoni e l'altoparlante, senza pareti sul lato interno.
 for sign in [-1,1]:
     for x,h in zip([72.0,75.6,79.2,82.8],[8,12,12,8]):
@@ -78,11 +79,35 @@ back=back.cut(rect(exitX,0,exitW,exitH,3.5,depth-4,depth+1))
 for i in range(-8,9):
     h=48.-max(0,abs(i)-5)**2*2.7
     back=back.cut(rect(i*4.8,depth*lean,2.65,h,1.30,depth-4,depth+1))
+# Marchio DotDock riservato. Disattivare per esportare una calotta senza logo.
+withLogo=True
+if withLogo:
+    cs,sn=math.cos(math.radians(ang)),math.sin(math.radians(ang))
+    def mark(u,v):
+        a,b=(u-137)*14/275,(137.5-v)*14/275
+        return V(width/2-.45,33.5*lean+22.8/cs-height/2+a*sn+b*cs,33.5+a*cs-b*sn)
+    def arc(a,b,c,d):
+        points=[]
+        for i in range(1,21):
+            t=i/20
+            points.append(a*((1-t)**3)+b*(3*t*(1-t)**2)+c*(3*t*t*(1-t))+d*(t**3))
+        return points
+    border=[mark(0,26)]+arc(mark(0,26),mark(0,10),mark(10,0),mark(26,0))+[mark(130,0)]
+    border+=arc(mark(130,0),mark(217,0),mark(274,57),mark(274,137.5))
+    border+=arc(mark(274,137.5),mark(274,217),mark(217,275),mark(130,275))+[mark(26,275)]
+    border+=arc(mark(26,275),mark(10,275),mark(0,265),mark(0,249))+[border[0]]
+    cutter=Part.Face(Part.makePolygon(border)).extrude(V(1,0,0))
+    dot=Part.makeCylinder(3,2,mark(127,137.5)-V(.1,0,0),V(1,0,0))
+    back=back.cut(cutter.cut(dot))
 front,back=refine(front),refine(back)
+gauge=refine(front.common(rect(offset,0,phoneL+8.8,phoneH+8.8,12.4,-1,6.6)))
 clip=Part.makeBox(100,160,80,V(section,-80,-5))
 slices=[refine(s.common(clip)) for s in [front,back]]
 # Solo ingombri di riferimento, esclusi dagli STL di stampa.
 phone=rect(offset,0,phoneL,phoneH,9,rim,rim+phoneT)
+# Ingombro di riferimento del gruppo tasti in fase di inserimento.
+keys=rect(-17,35.65,50.5,1.9,0,4.7,18)
+assert front.common(keys).Volume<.00001
 male=rect(71.725,0,1.55,8.6,0,4.4,7.4)
 usb=refine(rect(76,0,7,12,.8,1.8,22.8).fuse(male))
 cable=refine(rect(76,0,7.4,13.,1.,22.8,46.).fuse(Part.makeCylinder(2.0,20,V(76,0,45))))
@@ -109,7 +134,7 @@ for id,label,shape,col in [('Frontale','01  Cornice',front,(.86,.79,.69)),('Retr
     if obj.ViewObject:obj.ViewObject.ShapeColor=col
     if id in ['Frontale','Retro']:pieces.append(ws)
     mesh(ws,'Viste/'+id)
-for n,s,rev in [('01_Frontale',front,False),('02_Retro',back,True),('00A_Prova_frontale',slices[0],False),('00B_Prova_retro',slices[1],True)]:
+for n,s,rev in [('00_Fit',gauge,False),('01_Frontale',front,False),('02_Retro',back,True),('00A_Prova_frontale',slices[0],False),('00B_Prova_retro',slices[1],True)]:
     bed=onBed(s,rev)
     mesh(bed,'STL/'+n)
     tests[n]=[round(v,3) for v in [bed.BoundBox.XLength,bed.BoundBox.YLength,bed.BoundBox.ZLength,bed.Volume]]

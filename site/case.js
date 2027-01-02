@@ -1,6 +1,19 @@
 'use strict';
 
 (() => {
+  const dialog = document.getElementById('rim-view');
+  const inspect = document.querySelector('.inspect');
+  if (dialog?.showModal && inspect) {
+    inspect.hidden = false;
+    inspect.addEventListener('click', () => {
+      const image = dialog.querySelector('img');
+      if (!image.hasAttribute('src')) image.src = image.dataset.src;
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
   const view = document.querySelector('.assembly');
   const controls = document.querySelector('.scrub');
   const slider = controls.querySelector('input');

@@ -11,7 +11,7 @@
 <meta property="og:title" content="DotDock Case Designer – 3D Print a Case for Your Phone">
 <meta property="og:url" content="https://granze.net/DotDock/case-designer/">
 <meta property="og:description" content="Measure your phone, preview your case and download the files to 3D print it.">
-<meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg">
+<meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg?v=3">
 <meta property="og:image:alt" content="A render of a white and sage DotDock case on a nightstand.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -83,6 +83,13 @@ footer a{text-underline-offset:3px;margin-right:8px}
 @media(max-width:500px){body{width:93%}header{padding:16px 0}header img{width:137px}h1{font-size:33px}.preview{padding:12px 9px}.fields{gap:8px}form{padding:16px 12px}.seg button{padding:6px 10px}.metrics small{font-size:12px}.metrics b{font-size:14px}input,select{padding:10px 6px}.row{flex-wrap:wrap}.preview .row{padding-inline:6px}svg text{font-size:6.4px}.cta button{font-size:14px}.intro p{font-size:14px}#caption{font-size:12px}}
 @media(max-width:500px){.return{font-size:13px;gap:5px}.return svg{width:15px}header{gap:4px}}
 @media(max-width:350px){header img{width:120px}}
+#caption{min-height:30px}
+#pocket-info,.cut-note{margin-top:8px;color:var(--green)}
+#pocket-error{color:#8f350f;font-weight:600}
+#pockets .fields{margin-block:10px}
+#guide-info{font-size:13px;margin:10px 0;color:#315843}
+@media(max-width:410px){.preview .row{gap:4px;padding-inline:0}.seg button{padding-inline:9px}#tag{font-size:12px;margin:0}}
+@media(max-width:345px){#tag{display:none}}
 </style>
 <noscript><style>.preview,.metrics,#note,#settings{display:none}</style></noscript>
 </head>
@@ -97,10 +104,10 @@ footer a{text-underline-offset:3px;margin-right:8px}
 <main><div class="drawing">
 <div class="intro"><span class="badge">CASE DESIGNER · BETA</span>
 <h1>Make it <span>fit your phone.</span></h1>
-<p>Enter your phone’s dimensions. Print the fit frame first, then test the USB-C adapter and sliding guides before printing both halves. Clearances are still being tested.</p>
+<p>The closed rim leaves room for the buttons inside. Lift off the frame to reach them. Print the fit frame first, then test the USB-C adapter and guides.</p>
 <p id="link-warning" class="warn" role="alert" hidden></p></div>
-<noscript>Enable JavaScript to preview and export your case, or <a href="https://github.com/Granze/DotDock/blob/main/hardware/parametric/DotDock.scad">open the model in OpenSCAD</a>.</noscript>
-<div class="preview"><div class="row"><div class="seg"><button id="front" aria-pressed="true">Front</button><button id="back" aria-pressed="false">Back</button></div><span id="tag">Pixel 3a</span></div>
+<noscript>Enable JavaScript to preview and export your case, or <a href="../assets/DotDock.scad">open the model in OpenSCAD</a>.</noscript>
+<div class="preview"><div class="row"><div class="seg"><button id="front" aria-pressed="true">Front</button><button id="inside" aria-pressed="false">Inside</button><button id="back" aria-pressed="false">Back</button></div><span id="tag">Pixel 3a</span></div>
 <svg id="drawing" viewBox="-121 -78 242 156" role="img" aria-label="Dimensioned front view in millimeters"></svg>
 <div id="caption"></div></div>
 <div class="metrics"><div><small>Shell width</small><b id="extent"></b></div><div><small>Window</small><b id="window-size"></b></div><div><small>USB sample</small><b id="sample"></b></div></div>
@@ -118,9 +125,25 @@ footer a{text-underline-offset:3px;margin-right:8px}
 <label>USB-C side<select id="usb_side"><option>Right</option><option>Left</option></select></label>
 <label>Button edge<select id="buttons"><option>Top</option><option>Bottom</option><option>Both</option><option>None</option></select></label>
 </div>
+<details id="pockets"><summary>Side button pockets</summary>
+<p>Choose the edge with raised buttons. Measure how far they stick out from the phone body in mm. Choose None for flush buttons.</p>
+<div class="fields two">
+<label>Layout<select id="button_layout"><option>Auto</option><option>Wide</option><option>Measured</option></select></label>
+<label>Button height<input type="number" id="button_height" value="1.3" step=".05" min=".2" max="2" required></label>
+</div>
+<p id="auto-info">Auto uses the Pixel 3a layout for this preset and a wider pocket for other sizes. Choose Wide for another phone of the same size.</p>
+<div id="measured" hidden>
+<p>Face the screen in landscape. Measure from the <strong>left end of the phone</strong> to the first and last edges of the button group, even when USB-C is on the left. The pocket adds 1 mm at each end.</p>
+<div class="fields two" id="top-pair"><label>Top start<input id="top_start" type="number" step=".05" min="0" max="185" value="38.35" required></label>
+<label>Top end<input id="top_end" type="number" step=".05" min="0" max="185" value="88.35" required></label></div>
+<div class="fields two" id="bottom-pair"><label>Bottom start<input id="bottom_start" type="number" step=".05" min="0" max="185" value="28" required></label>
+<label>Bottom end<input id="bottom_end" type="number" step=".05" min="0" max="185" value="83" required></label></div>
+</div>
+<p id="pocket-info"></p><p id="pocket-error" role="alert"></p>
+</details>
 <details id="fit"><summary>Phone clearance per side</summary>
 <div class="fields two"><label>Left and right<input id="gap_length" type="number" value="0.25" min="0.15" max="0.85" step=".05" required></label><label>Top and bottom<input id="gap_width" type="number" value="0.25" min="0.15" max="0.85" step=".05" required></label></div>
-<p id="seat"></p><p>0.25 mm is a trial fit. Use 0.60 mm on both axes for the original Pixel 3a seat. Leave the guide gap unchanged.</p></details>
+<p id="seat"></p><p>The 0.25 mm gap left a little play on a bare Pixel 3a and kept the buttons free. Check your own print before adjusting in 0.05 mm steps.</p></details>
 <details><summary>Screen opening &amp; corners</summary>
 <p>Auto keeps the original Pixel 3a opening at its exact dimensions. Other phones start with 1.5 mm on each edge. Check the screen, light sensor and earpiece.</p>
 <div class="fields two"><label>Window<select id="window_mode"><option>Auto</option><option>Manual</option></select></label><label>Corner radius<input id="phone_radius" type="number" min="4" max="12" value="9" step=".1" required></label></div>
@@ -143,6 +166,10 @@ footer a{text-underline-offset:3px;margin-right:8px}
 <label>Guide gap<input id="guide_gap" type="number" value=".20" min=".15" max=".35" step=".05" required></label></div>
 <p>The guide clearance is per side. The elbow, cable channel and speaker grilles are based on the Pixel 3a design.</p>
 </details>
+<details><summary>Side logo</summary>
+<label>Right side of the back<select id="side_mark"><option value="DotDock">Recessed DotDock logo</option><option>Plain</option></select></label>
+<p class="cut-note">The exploded view shows the recessed logo. Choose Plain for the smooth finish in the bedside video. The logo is reserved.</p>
+</details>
 <div class="action">
 <div class="row"><h2>Print files</h2>
 <button id="share" type="button" aria-describedby="share-status">
@@ -164,6 +191,7 @@ footer a{text-underline-offset:3px;margin-right:8px}
   <optgroup label="3. Print both halves"><option value="Front">Front frame</option><option value="Back">Vented back</option></optgroup>
 </select></label></div>
 <p class="small">These files contain the model only. Select your printer and filament in your slicer, keep the scale at 100% and check the preview.</p>
+<p id="guide-info"></p>
 <p id="warning" class="warn" hidden></p>
 <div class="cta"><button id="make" type="button" aria-describedby="warning status">Download 3MF ↓</button><button id="stl" type="button" aria-label="Download STL" aria-describedby="warning status">STL ↓</button></div>
 <div id="status" role="status" aria-live="polite"></div>
@@ -173,7 +201,7 @@ footer a{text-underline-offset:3px;margin-right:8px}
 </form>
 </main>
 <footer><span>DotDock by <a href="https://granze.net/">Maurizio Mangione AKA Granze</a></span><span><a href="https://github.com/Granze/DotDock/tree/main/hardware/parametric">Source &amp; fit guide</a> <a href="https://creativecommons.org/licenses/by/4.0/">Model · CC BY 4.0</a> <a href="https://www.npmjs.com/package/openscad-wasm">OpenSCAD WASM</a></span></footer>
-<script id="cad" type="text/plain">// DotDock parametric enclosure | https://github.com/Granze/DotDock
+<script id="cad" type="text/plain">// DotDock • closed button edges • parametric enclosure beta | https://github.com/Granze/DotDock
 // Copyright (c) 2027 Maurizio Mangione AKA Granze. Code MIT, models CC BY 4.0.
 // Measurements in mm, screen facing you in landscape. Start with the short fit test.
 
@@ -188,8 +216,26 @@ phone_width = 70.1; // [60:0.1:92]
 phone_thickness = 8.2; // [6:0.1:11.5]
 // Where the charging port faces when you look at the screen
 usb_side = "Right"; // [Right,Left]
-// Centered opening on the long edge for the side buttons
+// Long edges with protruding buttons. The exterior stays closed. Select None only for flush buttons.
 buttons = "Top"; // [Top,Bottom,Both,None]
+
+/* [Side button pockets] */
+// Auto uses the Pixel 3a layout for that preset, Wide otherwise. Choose Wide explicitly for a different phone of the same size.
+button_layout = "Auto"; // [Auto,Wide,Measured]
+// Maximum button protrusion beyond the phone body. Measure this separately from body width.
+button_height = 1.3; // [0.2:0.05:2]
+// Measured only. Start and end are distances from the LEFT end of the phone as seen from the screen, even for left-hand USB.
+top_start = 38.35; // [0:0.05:185]
+// Last edge of the top button group
+top_end = 88.35; // [0:0.05:185]
+// First edge of the bottom button group
+bottom_start = 28; // [0:0.05:185]
+// Last edge of the bottom button group
+bottom_end = 83; // [0:0.05:185]
+
+/* [Right side of the rear shell] */
+// The DotDock logo is reserved and excluded from the model license. Choose Plain for an unbranded case.
+side_mark = "DotDock"; // [DotDock,Plain]
 
 /* [2. Screen] */
 // Auto uses the original window at Pixel 3a dimensions and a narrow lip otherwise.
@@ -214,7 +260,7 @@ elbow_extra = 0; // [0:0.1:8]
 pad_shift = 0; // [0:0.5:8]
 
 /* [4. Fit and printer] */
-// Left and right gap per side. 0.25 is a trial. The original Pixel shell used 0.60.
+// Left and right gap per side. 0.25 was tested in the Pixel 3a fit frame. The original Pixel shell used 0.60.
 gap_length = 0.25; // [0.15:0.05:0.85]
 // Top and bottom gap per side
 gap_width = 0.25; // [0.15:0.05:0.85]
@@ -232,6 +278,15 @@ module validate() {
     assert(in_range(port_y,-5,5) && in_range(elbow_extra,0,8) && in_range(pad_shift,0,8), "Check connector or pad adjustment");
     assert(usb_side=="Right" || usb_side=="Left", "Select a USB side");
     assert(buttons=="Top" || buttons=="Bottom" || buttons=="Both" || buttons=="None", "Select button edge");
+    assert(side_mark=="DotDock" || side_mark=="Plain", "Choose a side finish");
+    assert(button_layout=="Auto" || button_layout=="Wide" || button_layout=="Measured","Choose a pocket layout");
+    assert(in_range(button_height,.2,2), "Button projection should be between 0.2 and 2 mm. Check the actual phone.");
+    for(s=[1,-1]) if(has_buttons(s)){
+        assert(last(s)>first(s) && first(s)>=phone_radius+3 && last(s)<=phone_length-phone_radius-3,
+               str(s==1?"Top":"Bottom"," buttons must lie on the straight edge. Leave at least corner radius + 3 mm at both ends."));
+        echo(str(s==1?"Top":"Bottom"," pocket from ",first(s)-1," to ",last(s)+1," mm from the left. Maximum button projection ",button_height," mm."));
+    }
+    echo(str("Closed rim. Guide shift on each side ",guide_shift," mm. Use matching front and back."));
     assert(window_mode=="Auto" || window_mode=="Manual", "Select a window mode");
     assert(in_range(usb_lip,1.2,14) && in_range(far_lip,1.2,14) && in_range(top_lip,1.2,8) && in_range(bottom_lip,1.2,8), "Check window margins");
     assert(test_piece || part=="Gauge" || part=="Front" || part=="Back" || part=="Assembly","Select an output");
@@ -251,14 +306,14 @@ depth = 50;
 wall = 2.4;
 rim = 1.8;
 W = phone_length + 22.7 + elbow_extra;
-H = phone_width + 21.9;
+
 R = 14;
 cx = -4.7 - elbow_extra/2;
 end_x = cx + phone_length/2;
 far_x = cx - phone_length/2;
 jack_x = end_x + 5.05 + elbow_extra;
 key_x = phone_length/2 - 23.65;
-key_y = phone_width/2 + 3.75;
+
 sw = 46 + elbow_extra;
 test_piece = part=="Sample" || part=="TestFront" || part=="TestBack";
 pixel = phone_length==151.3 && phone_width==70.1 && phone_thickness==8.2;
@@ -273,6 +328,24 @@ seat_r = phone_radius - .6;
 win_r = max(1.5,phone_radius-1.4);
 dir = usb_side == "Right" ? 1 : -1;
 slots = floor((key_x - 8.5 - 1.325 - 1.5) / 4.8);
+
+// Pockets stay open to the rear during insertion. They do not break through the exterior.
+// Dimensions are in landscape as viewed from the glass. print_part() mirrors X a second time for left USB.
+pixel_keys = pixel && usb_side=="Right" && phone_radius==9 && buttons=="Top" && button_layout=="Auto";
+function has_buttons(s) = buttons=="Both" || buttons==(s==1?"Top":"Bottom");
+function first(s) = button_layout=="Measured" ? (s==1 ? top_start : bottom_start) :
+                    pixel_keys ? 38.35 : phone_radius+4;
+function last(s) = button_layout=="Measured" ? (s==1 ? top_end : bottom_end) :
+                   pixel_keys ? 88.35 : phone_length-phone_radius-4;
+function pocket_x(s) = cx + dir*((first(s)+last(s))/2 - phone_length/2);
+function pocket_width(s) = last(s)-first(s)+2;
+pocket_depth = gap_width + button_height + .45;
+// If the pocket reaches a guide, offset the guides, posts and shell together.
+// The standard Pixel keeps its original seam, guides and outer envelope.
+function near_guide(s) = has_buttons(s) && abs(abs(pocket_x(s))-key_x) < pocket_width(s)/2 + 8 + guide_gap + .8 - .0001;
+guide_shift = (near_guide(1) || near_guide(-1)) ? max(0,pocket_depth+1.2-(3.75-1.85-guide_gap)) : 0;
+key_y = phone_width/2 + 3.75 + guide_shift;
+H = phone_width + 21.9 + 2*guide_shift;
 
 module box(x,y,w,h,r,z,end) {
     translate([x,y,z]) linear_extrude(height=end-z,convexity=6)
@@ -293,13 +366,32 @@ module front() {
         box(jack_x-elbow_extra/2,0,17+elbow_extra,50,3,rim,seam+2);
         box(jack_x+1.4-elbow_extra/2,port_y,14.2+elbow_extra,16.6,1.8,.8,seam+2);
         for(s=[-1,1]) {
-            if(buttons=="Both" || buttons==(s==1 ? "Top" : "Bottom"))
-                box(-1.5,s*(phone_width/2+11.95),2*key_x-21,27,3,rim,seam+2);
+            if(has_buttons(s))
+                box(pocket_x(s),s*(phone_width/2+(pocket_depth-1)/2),
+                    pocket_width(s),pocket_depth+1,.45,rim,seam+2);
             for(i=[0:3]) box(jack_x-4+3.6*i,s*16.5,1.85,(i==0 || i==3) ? 8 : 12,.9,-1,rim+.6);
             for(x=[-key_x,key_x]) box(x,s*key_y,16+2*guide_gap,3.7+2*guide_gap,0,4.2,seam+1);
         }
         for(i=[-2:2]) translate([-W/2-3,i*3.5,6]) rotate([0,90,0]) cylinder(h=8,r=.92);
     }
+}
+// DotDock mark © 2027 Maurizio Mangione AKA Granze. All rights reserved.
+// The SVG uses a 275-unit viewport. Leave the 6 mm dot flush with the wall.
+function curve(a,b,c,d) = [for(i=[1:20]) let(t=i/20,u=1-t)
+    a*pow(u,3)+b*(3*u*u*t)+c*(3*u*t*t)+d*pow(t,3)];
+module side_recess() {
+    center_y = 33.5*lean + 22.8/cos(tilt) - H/2;
+    outline = concat([[0,26]],curve([0,26],[0,10],[10,0],[26,0]),[[130,0]],
+        curve([130,0],[217,0],[274,57],[274,137.5]),
+        curve([274,137.5],[274,217],[217,275],[130,275]),[[26,275]],
+        curve([26,275],[10,275],[0,265],[0,249]));
+    // Keep the mark on the right, upright after the 12 degree tilt, even with left USB.
+    translate([dir*(W/2-.45),center_y,33.5])
+        multmatrix([[0,0,dir,0],[sin(tilt),cos(tilt),0,0],[cos(tilt),-sin(tilt),0,0],[0,0,0,1]])
+        linear_extrude(height=1) difference() {
+            polygon([for(v=outline) [(v[0]-137)*14/275,(137.5-v[1])*14/275]]);
+            translate([-10*14/275,0]) circle(r=3,$fn=120);
+        }
 }
 module back() {
     difference() {
@@ -311,13 +403,14 @@ module back() {
             intersection() {
                 shell(seam,depth);
                 union() for(x=[-key_x,key_x],s=[-1,1])
-                    box(x,s*(phone_width/2-4.05),17,23,0,seam-.1,depth-2);
+                    box(x,s*(phone_width/2-4.05+guide_shift/2),17,23+guide_shift,0,seam-.1,depth-2);
             }
             for(x=[-key_x,key_x],s=[-1,1]) {
                 box(x,s*key_y,16,3.7,0,5,seam+.35);
                 box(x,s*(phone_width/2-9.55-pad_shift),14,10,1.5,rim+phone_thickness+.5,seam+.35);
             }
         }
+        if(side_mark=="DotDock") side_recess();
         box(jack_x-1,port_y,18.6,16.8,3.5,depth-4,depth+1);
         for(i=[-slots:slots])
             box(i*4.8,depth*lean,2.65,min(48,phone_width-22.1)-2.7*pow(max(0,abs(i)-slots+3),2),1.3,depth-4,depth+1);
@@ -369,12 +462,37 @@ const fields=[...form.querySelectorAll('input[type=number],select')];
 const margins=[...byId('margins').querySelectorAll('input')];
 const config=()=>Object.fromEntries(fields.map(e=>[e.id,e.type==='number'||e.id==='bed_size'?Number(e.value):e.value]));
 const fmt=x=>String(+x.toFixed(2));
-let rear=false, busy=false, active=null, badLink=false;
+const added=['button_layout','button_height','top_start','top_end','bottom_start','bottom_end','side_mark'];
+const defaultValue=field=>field.type==='number'?field.defaultValue:field.options[0].value;
+let view='front', busy=false, active=null, badLink=false;
 function rect(x,y,w,h,r,fill,attr=''){
   return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" '+attr+'/>';
 }
-function draw(p) {
- const L=p.phone_length,h=p.phone_width,e=p.elbow_extra,W=L+22.7+e,H=h+21.9;
+// Match the OpenSCAD pocket and guide calculations. Both views use screen coordinates.
+function pockets(p) {
+ const L=p.phone_length,r=p.phone_radius;
+ const preset=L===151.3&&p.phone_width===70.1&&p.phone_thickness===8.2&&r===9&&
+   p.usb_side==='Right'&&p.buttons==='Top'&&p.button_layout==='Auto';
+ const dir=p.usb_side==='Right'?1:-1,center=dir*(-4.7-p.elbow_extra/2);
+ const depth=p.gap_width+p.button_height+.45;
+ const cuts=[];
+ for (const edge of ['Top','Bottom']){
+   if(p.buttons!=='Both'&&p.buttons!==edge)continue;
+   const measured=p.button_layout==='Measured',key=edge.toLowerCase();
+   const start=measured?p[key+'_start']:preset?38.35:r+4;
+   const end=measured?p[key+'_end']:preset?88.35:L-r-4;
+   if(start>=end||start<r+3||end>L-r-3)
+     return {error:edge+' buttons must start and end between '+fmt(r+3)+' and '+fmt(L-r-3)+' mm, with the start before the end.'};
+   cuts.push({edge,x:center+(start+end-L)/2,width:end-start+2,sign:edge==='Top'?-1:1});
+ }
+ const near=cuts.some(q=>Math.abs(Math.abs(q.x)-(L/2-23.65))<q.width/2+8+p.guide_gap+.8-.0001);
+ const shift=near?Math.max(0,depth+1.2-(3.75-1.85-p.guide_gap)):0;
+ return {cuts,depth,shift};
+}
+function draw(p,layout) {
+ const rear=view==='back',inside=view==='inside';
+ const {cuts,depth,shift}=layout;
+ const L=p.phone_length,h=p.phone_width,e=p.elbow_extra,W=L+22.7+e,H=h+21.9+2*shift;
  const pixel=L===151.3&&h===70.1&&p.phone_thickness===8.2;
  if (p.window_mode==='Auto') {
    const edges=pixel?[8.95,2.15,1.75,1.75]:[1.5,1.5,1.5,1.5];
@@ -387,16 +505,33 @@ function draw(p) {
  const sampleLine=d*(W/2-sw);
  const offset=rear?-50*Math.tan(12*Math.PI/180):0;
  const dimX=W/2+10,dimY=-H/2-10,fill='#1a2028';
- drawing.setAttribute('aria-label',(rear?'Rear':'Front')+' schematic of a '+fmt(W)+' by '+fmt(H)+' mm case');
+ drawing.setAttribute('aria-label',(rear?'Rear':inside?'Inside of front frame':'Front')+' schematic of a '+fmt(W)+' by '+fmt(H)+' mm case');
  drawing.setAttribute('viewBox',[-W/2-24,-H/2-24,W+48,H+46].join(' '));
  let svg='<defs><linearGradient id="frame" x1="0" x2="0.7" y1="0" y2="1"><stop stop-color="'+(rear?'#aab3b0':'#fffefa')+'"/><stop offset="1" stop-color="'+(rear?'#808b8c':'#f3efe8')+'"/></linearGradient><clipPath id="crop">'+rect(0,0,W,H,14,'white')+'</clipPath></defs>';
  svg+=rect(0,3,W,H,14,rear?'#697578':'#b0b4ab')+rect(0,0,W,H,14,'url(#frame)','stroke="#13202125" stroke-width=".28"');
- if(!rear){
+ if(inside){
+   // Transparent view through the front, so left stays left when taking measurements.
+   svg+=rect(d*c,0,L+2*p.gap_length,h+2*p.gap_width,p.phone_radius-.6,'#b4cabb');
+   svg+=rect(d*(c-L/2+.35),0,9,47,3,'#b4cabb');
+   svg+=rect(d*(j-e/2),0,17+e,50,3,'#b4cabb');
+   svg+=rect(d*(j+1.4-e/2),-p.port_y,14.2+e,16.6,1.8,'#94b1a3');
+   for(const sign of [-1,1])for(let i=0;i<4;i++)
+     svg+=rect(d*(j-4+3.6*i),sign*16.5,1.85,(i===0||i===3)?8:12,.9,'#e5f0e8');
+   svg+=rect(x,y,ww,wh,p.phone_radius-1.4,'#e5f0e8','stroke="#89ad9b" stroke-width=".25"');
+   for(const a of [-1,1])for(const b of [-1,1])
+     svg+=rect(a*k,b*(h/2+3.75+shift),16+2*p.guide_gap,3.7+2*p.guide_gap,.3,'#788881');
+   for(const q of cuts){
+     const y=q.sign*(h/2+(depth-1)/2);
+     svg+=rect(q.x,y,q.width,depth+1,.45,'#21614d','class="pocket"');
+     svg+='<path class="dim" d="M'+q.x+' '+(q.sign*(h/2-1))+'v'+(-q.sign*7)+'"/>';
+     svg+='<text x="'+q.x+'" y="'+(q.sign*(h/2-13)+1.8)+'" style="font-size:4.7px">'+fmt(q.width)+' mm</text>';
+   }
+   svg+='<text x="'+d*c+'" y="1.8" style="fill:#648473;font-weight:400;font-size:4.6px">Screen</text>';
+ }else if(!rear){
    svg+=rect(x,y,ww,wh,p.phone_radius-1.4,'#0e1016');
    svg+='<text x="'+x+'" y="'+(y+wh*.213)+'" style="fill:#faf7f1;font-weight:300;font-size:'+Math.min(wh*.68,ww*.322)+'px;letter-spacing:-.06em">07:32</text>';
    for(let s of [-1,1]) {
      for(let i=0;i<4;i++)svg+=rect(d*(j-4+3.6*i),s*16.5,1.85,(i===0||i===3)?8:12,.9,fill);
-     if(p.buttons==='Both'||p.buttons===(s===1?'Bottom':'Top'))svg+=rect(-1.5*d,s*(H/2-.6),2*k-21,1.4,.7,'#688f80');
    }
    svg+=rect(d*c,0,L,h,p.phone_radius,'none','stroke="#5c8d7c" stroke-dasharray="2 1.5" stroke-width=".5"');
  }else{
@@ -413,19 +548,24 @@ function draw(p) {
  drawing.innerHTML=svg;
  byId('tag').textContent=pixel?'Pixel 3a size':'Custom phone';
  byId('caption').textContent=(rear?'Rear view · Dashed pads inside':'Front view · Dashed phone outline')+(sample?' · Tinted sample':'');
- byId('extent').textContent=fmt(W)+' mm';byId('sample').textContent=sw+' mm';byId('window-size').textContent=fmt(ww)+' × '+fmt(wh);
+ byId('extent').textContent=fmt(W)+' mm';byId('sample').textContent=fmt(sw)+' mm';byId('window-size').textContent=fmt(ww)+' × '+fmt(wh);
  byId('seat').textContent='Seat size '+fmt(L+2*p.gap_length)+' × '+fmt(h+2*p.gap_width)+' mm.';
  const gauge=p.part==='Gauge';
  const fit=W+6<=p.bed_size+.001;
  byId('note').classList.toggle('warn',!fit);
  byId('note').textContent=fit?'Fits the '+p.bed_size+' mm plate with '+fmt((p.bed_size-W)/2)+' mm on each side. Check the sample before printing both shells.':'Full parts need a '+fmt(W+6)+' mm plate with 3 mm margins. Select a larger plate. You can still print the USB samples here.';
- byId('front').setAttribute('aria-pressed',!rear);
+ byId('front').setAttribute('aria-pressed',view==='front');
+ byId('inside').setAttribute('aria-pressed',inside);
  byId('back').setAttribute('aria-pressed',rear);
  if(gauge){
    byId('caption').textContent='Full case shown · Fit frame checks both axes without a cable';
-   if(fit)byId('note').textContent='Trial frame · '+fmt(p.gap_length)+' mm per end and '+fmt(p.gap_width)+' mm per long edge. Place flat, test without a cable and never force the phone.';
+   if(fit)byId('note').textContent='Fit frame · '+fmt(p.gap_length)+' mm per end and '+fmt(p.gap_width)+' mm per long edge. Place flat, test without a cable and never force the phone.';
    else byId('note').textContent+=' The thin frame needs '+fmt(L+14.8)+' mm.';
  }
+ if(inside)byId('caption').textContent=(cuts.length?'Green · Button pockets':'No button pockets')+' · Viewed through the screen';
+ if(rear)byId('caption').textContent='Rear view · '+(p.side_mark==='Plain'?'Plain side':'Recessed logo on the right side')+(sample?' · Tinted sample':'');
+ byId('pocket-info').textContent=cuts.map(q=>q.edge+' pocket · '+fmt(q.width)+' mm long').join(' / ');
+ byId('guide-info').textContent=shift?'Guides move out by '+fmt(shift)+' mm per side to clear the buttons. Print both halves with these settings.':'Use the same settings for both halves. The guides slide apart, so hold both pieces when lifting.';
  const phase=gauge?0:sample?1:2;
  document.querySelectorAll('.order li').forEach((item,i)=>{
    if(i===phase)item.setAttribute('aria-current','step');
@@ -440,7 +580,7 @@ function draw(p) {
 // Keep settings in the fragment so they stay out of HTTP requests. Store all
 // the fields, even the defaults, so a saved design survives a preset change.
 function settingsHash(){
- return '#'+new URLSearchParams({v:'1',...active,view:rear?'back':'front'});
+ return '#'+new URLSearchParams({v:'2',...active,view});
 }
 function setHash(hash){
  if(location.hash===hash)return;
@@ -450,10 +590,12 @@ function setHash(hash){
 function readHash(){
  if(!location.hash)return true;
  const values=new URLSearchParams(location.hash.slice(1));
- if(values.get('v')!=='1'||!['front','back'].includes(values.get('view'))||
-    [...values].length!==fields.length+2)return false;
+ const old=values.get('v')==='1';
+ const expected=old?fields.filter(f=>!added.includes(f.id)):fields;
+ if((!old&&values.get('v')!=='2')||!(old?['front','back']:['front','inside','back']).includes(values.get('view'))||
+    [...values].length!==expected.length+2)return false;
  // Validate the entire link before changing any of the user's measurements.
- for(const field of fields){
+ for(const field of expected){
    const value=values.get(field.id);
    if(!value)return false;
    const test=field.cloneNode(true);
@@ -461,14 +603,14 @@ function readHash(){
    test.value=value;
    if(!test.value||!test.validity.valid)return false;
  }
- for(const field of fields)field.value=values.get(field.id);
- rear=values.get('view')==='back';
+ for(const field of fields)field.value=values.get(field.id)??defaultValue(field);
+ view=values.get('view');
  return true;
 }
 function restore(){
  if(!location.hash){
-   for(const field of fields)field.value=field.type==='number'?field.defaultValue:field.options[0].value;
-   rear=false;
+   for(const field of fields)field.value=defaultValue(field);
+   view=new URLSearchParams(location.search).get('view')==='inside'?'inside':'front';
  }
  badLink=!readHash();
  update();
@@ -496,11 +638,30 @@ function update(event){
  byId('share-status').textContent='';
  byId('copy-fallback').hidden=true;
  if(event?.type==='input')badLink=false;
- if(event?.target===byId('part'))rear=byId('part').value.endsWith('Back');
+ if(event?.target===byId('part'))view=byId('part').value.endsWith('Back')?'back':'front';
+ if(event?.target===byId('buttons')||event?.target?.closest('#pockets'))view='inside';
+ const edge=byId('buttons').value;
+ byId('pockets').hidden=edge==='None';
+ byId('measured').hidden=byId('button_layout').value!=='Measured';
+ byId('auto-info').hidden=!byId('measured').hidden;
+ byId('top-pair').hidden=edge==='Bottom';
+ byId('bottom-pair').hidden=edge==='Top';
+ for(const f of fields)if(f.closest('[hidden]')&&!f.validity.valid)f.value=defaultValue(f);
  const p=config();
  byId('margins').hidden=p.window_mode==='Auto';
- const invalid=fields.find(f=>!f.validity.valid && !(byId('margins').hidden && margins.includes(f)));
- let reason=invalid?'':draw(p);
+ const invalid=fields.find(f=>!f.validity.valid && !f.closest('[hidden]'));
+ const layout=invalid?{}:pockets(p);
+ byId('pocket-error').textContent=layout.error||'';
+ if(invalid || layout.error) {
+   byId('pocket-info').textContent='';
+   byId('guide-info').textContent='';
+ }
+ if(layout.error){
+   byId('pockets').open=true;
+   byId('note').textContent=layout.error+' The drawing shows the last valid size.';
+   byId('note').classList.add('warn');
+ }
+ let reason=invalid?'':layout.error||draw(p,layout);
  if(invalid){
    const label=invalid.parentElement.firstChild.textContent;
    reason=label+' must be between '+invalid.min+' and '+invalid.max+' mm in steps of '+Number(invalid.step)+' mm.';
@@ -514,16 +675,23 @@ function update(event){
  }
  byId('warning').textContent=reason;
  byId('warning').hidden=!reason;
- active=invalid||badLink?null:p;
+ active=invalid||layout.error||badLink?null:p;
  byId('make').disabled=byId('stl').disabled=busy||!!reason;
  byId('share').disabled=byId('code').disabled=busy||!active;
  if(active && event)setHash(settingsHash());
 }
 form.addEventListener('input',update);
 form.addEventListener('submit',e=>e.preventDefault());
-form.addEventListener('reset',()=>{rear=false;badLink=false;setHash('');setTimeout(update,0)});
-byId('front').onclick=event=>{rear=false;update(event)};
-byId('back').onclick=event=>{rear=true;update(event)};
+form.addEventListener('reset',()=>{
+ view='front';badLink=false;
+ const url=new URL(location.href);url.searchParams.delete('view');url.hash='';
+ try{history.replaceState(history.state,'',url)}catch{setHash('')}
+ setTimeout(update,0);
+});
+for(const id of ['front','inside','back'])byId(id).onclick=event=>{view=id;update(event)};
+byId('pockets').addEventListener('toggle',event=>{
+ if(byId('pockets').open&&view!=='inside'&&!badLink){view='inside';update(event)}
+});
 function source(p){
  return byId('cad').textContent.replace(/^([a-z_]+) = [^;]+;/gm,(s,key)=>Object.hasOwn(p,key)?key+' = '+JSON.stringify(p[key])+';':s);
 }
@@ -531,7 +699,7 @@ function download(file,data){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
  a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
-function name(p){return 'DotDock-'+p.phone_length+'x'+p.phone_width+'x'+p.phone_thickness+'-'+p.gap_length+'-'+p.gap_width+'-'+p.part}
+function name(p){return 'DotDock-Closed-'+p.phone_length+'x'+p.phone_width+'x'+p.phone_thickness+'-'+p.gap_length+'-'+p.gap_width+'-'+p.part}
 byId('code').onclick=()=>download(name(active)+'.scad',source(active));
 restore();
 // Three XML members in a stored ZIP. Keep the two coupons as separate objects.
@@ -583,7 +751,7 @@ function model(bytes,p){
  return zip({
   '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
   '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
-  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">'+name(p)+'</metadata><metadata name="Designer">Maurizio Mangione AKA Granze</metadata><metadata name="LicenseTerms">CC BY 4.0 https://creativecommons.org/licenses/by/4.0/</metadata><resources>'+parts.join('')+'</resources><build>'+build.join('')+'</build></model>'
+  '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">'+name(p)+'</metadata><metadata name="Designer">Maurizio Mangione AKA Granze</metadata><metadata name="LicenseTerms">Geometry CC BY 4.0. DotDock logo reserved. https://creativecommons.org/licenses/by/4.0/</metadata><resources>'+parts.join('')+'</resources><build>'+build.join('')+'</build></model>'
  });
 }
 let engineBlob;

@@ -25,7 +25,7 @@ def generate(n,title,layout,stls):
     main=['<?xml version="1.0" encoding="UTF-8"?>','<model unit="millimeter" xml:lang="it-IT" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">','<metadata name="Title">'+title+'</metadata>',
           '<metadata name="Designer">Maurizio Mangione AKA Granze</metadata>',
           '<metadata name="Copyright">Copyright (c) 2027 Maurizio Mangione AKA Granze</metadata>',
-          '<metadata name="LicenseTerms">CC BY 4.0 https://creativecommons.org/licenses/by/4.0/</metadata>',
+          '<metadata name="LicenseTerms">Geometry CC BY 4.0. DotDock logo reserved. https://creativecommons.org/licenses/by/4.0/</metadata>',
           '<resources>']
     build=[]
     boxes=[]
@@ -55,6 +55,7 @@ def generate(n,title,layout,stls):
     print(path,boxes)
 if __name__=='__main__':
     st={p.stem:p for p in (root/'STL').glob('*.stl')}
+    generate('00-Fit','DotDock - Pixel 3a 0.25 mm',[('00_Fit',90,90)],st)
     generate('00-Provino-USB','DotDock - prova USB e innesti',[('00A_Prova_frontale',60,90),('00B_Prova_retro',120,90)],st)
     generate('01-Frontale','DotDock - cornice Pixel 3a',[('01_Frontale',90,90)],st)
     generate('02-Retro','DotDock - retro ventilato Pixel 3a',[('02_Retro',90,90)],st)

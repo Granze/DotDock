@@ -13,19 +13,19 @@
   <meta property="og:site_name" content="DotDock">
   <meta property="og:title" content="DotDock – Android Bedside Clock for ChatGPT Dots">
   <meta property="og:description" content="Give an old Android phone a spot on your nightstand. Try four clock faces, call your Dot hands-free and design a case to 3D print.">
-  <meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg">
+  <meta property="og:image" content="https://granze.net/DotDock/assets/bedside.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="941">
   <meta property="og:image:alt" content="A render of DotDock showing 07:32 in a white and sage case on a wooden nightstand.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/bedside.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=067">
+  <link rel="preload" href="assets/bedside.webp?v=3" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=067b">
   <link rel="preload" href="assets/ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="clock.js?v=2"></script>
-  <script defer src="case.js?v=2"></script>
+  <script defer src="case.js?v=3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,7 +33,7 @@
     "url": "https://granze.net/DotDock/",
     "name": "DotDock – Android Bedside Clock for ChatGPT Dots",
     "inLanguage": "en",
-    "image": "https://granze.net/DotDock/assets/bedside.jpg",
+    "image": "https://granze.net/DotDock/assets/bedside.jpg?v=3",
     "author": {
       "@type": "Person",
       "name": "Maurizio Mangione",
@@ -53,8 +53,8 @@
       "@type": "VideoObject",
       "name": "From the DotDock clock to a ChatGPT Dot call",
       "description": "A simulated call with Huginn shows how DotDock switches from the clock to the caller’s avatar and back.",
-      "thumbnailUrl": "https://granze.net/DotDock/assets/bedside.webp",
-      "contentUrl": "https://granze.net/DotDock/assets/dotdock.mp4?v=2",
+      "thumbnailUrl": "https://granze.net/DotDock/assets/bedside.webp?v=3",
+      "contentUrl": "https://granze.net/DotDock/assets/dotdock.mp4?v=3",
       "uploadDate": "2027-01-01T16:09:57+01:00",
       "duration": "PT9.5S"
     }
@@ -87,13 +87,12 @@
             <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
           </a>
         </div>
-        <p class="requirements">Calls require Android 12+ and the ChatGPT app with access to Dots. No API key needed.</p>
       </div>
       <figure class="demo">
         <div class="film">
-          <video muted playsinline loop preload="none" controls poster="assets/bedside.webp" width="1152" height="648" aria-label="Simulated DotDock call" aria-describedby="description">
-            <source src="assets/dotdock.mp4?v=2" type="video/mp4">
-            <a href="assets/dotdock.mp4?v=2">Watch the DotDock demo</a>
+          <video muted playsinline loop preload="none" controls poster="assets/bedside.webp?v=3" width="1152" height="648" aria-label="Simulated DotDock call" aria-describedby="description">
+            <source src="assets/dotdock.mp4?v=3" type="video/mp4">
+            <a href="assets/dotdock.mp4?v=3">Watch the DotDock demo</a>
           </video>
           <p id="description" class="sr">A bedside clock shows 07:32. The screen switches to Huginn’s avatar and a running call timer, then returns to the clock. This silent demo uses a sample assistant.</p>
           <button class="play" aria-label="Play demo" type="button" hidden>
@@ -189,18 +188,18 @@
     <section class="enclosure" id="case" aria-labelledby="case-heading">
       <div class="case-copy">
         <h2 id="case-heading">3D print your own case.</h2>
-        <p>The two-piece case holds a Pixel 3a at a 12° tilt. A right-angle USB-C adapter routes the cable out the back. The two halves can come apart, so print the fit sample first.</p>
+        <p>The frame hides the buttons in a pocket along the inside edge. Slide it off to reach them. A right-angle USB-C adapter keeps the cable out of sight. <button type="button" class="inspect" aria-haspopup="dialog" aria-controls="rim-view" hidden>Look inside the frame <span aria-hidden="true">↗</span></button></p>
       </div>
-      <a class="download" href="https://github.com/Granze/DotDock/releases/download/v0.6.7/DotDock-Pixel-3a-0.6.7.zip">
+      <a class="download" href="assets/DotDock-Pixel-3a-closed-beta.zip">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
-        Download Pixel 3a files<span class="sr"> (ZIP)</span>
+        Download Pixel 3a files · Beta<span class="sr"> (ZIP)</span>
       </a>
-      <div class="assembly" role="img" aria-label="Exploded view of the white front frame, a Pixel 3a with a right-angle USB-C adapter, and the vented grey back with a recessed DotDock logo.">
+      <div class="assembly" role="img" aria-label="Exploded view of the closed white frame with an internal button pocket, a Pixel 3a with a right-angle USB-C adapter, and the vented grey back with a recessed DotDock logo.">
         <div class="parts">
-          <div class="shell"><img src="assets/case-shell-544.webp" srcset="assets/case-shell-544.webp 544w, assets/case-shell.webp 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
-          <div class="pixel"><img src="assets/case-pixel-544.webp" srcset="assets/case-pixel-544.webp 544w, assets/case-pixel.webp 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
-          <div class="bezel"><img src="assets/case-bezel-544.webp" srcset="assets/case-bezel-544.webp 544w, assets/case-bezel.webp 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
-          <img class="closed" src="assets/case-closed-640.webp" srcset="assets/case-closed-640.webp 640w, assets/case-closed.webp 1344w" sizes="min(50vw, 634px)" width="640" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="">
+          <div class="shell"><img src="assets/case-shell-544.webp?v=3" srcset="assets/case-shell-544.webp?v=3 544w, assets/case-shell.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+          <div class="pixel"><img src="assets/case-pixel-544.webp?v=3" srcset="assets/case-pixel-544.webp?v=3 544w, assets/case-pixel.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+          <div class="bezel"><img src="assets/case-bezel-544.webp?v=3" srcset="assets/case-bezel-544.webp?v=3 544w, assets/case-bezel.webp?v=3 1344w" sizes="auto, min(39vw, 492px)" width="544" height="544" loading="lazy" decoding="async" fetchpriority="low" alt=""></div>
+          <img class="closed" src="assets/case-closed-640.webp?v=3" srcset="assets/case-closed-640.webp?v=3 640w, assets/case-closed.webp?v=3 1344w" sizes="min(50vw, 634px)" width="640" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="">
         </div>
       </div>
       <div class="scrub" hidden>
@@ -218,6 +217,15 @@
         </a>
       </div>
     </section>
+    <dialog id="rim-view" aria-labelledby="rim-title">
+      <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+      <div class="inside-image"><img data-src="assets/case-inside.webp" width="960" height="610" alt="Inside the Pixel 3a frame. A shallow recess in the top edge fits the power and volume buttons between two guide slots."></div>
+      <div class="inside-copy">
+        <h3 id="rim-title">Room for the buttons.</h3>
+        <p>On the Pixel 3a, a 52 mm pocket clears the power and volume buttons. The outside edge stays smooth. The guides slide apart, so hold both halves when lifting the case.</p>
+        <a href="case-designer/?view=inside">Adjust the button pockets <span aria-hidden="true">→</span></a>
+      </div>
+    </dialog>
     <div class="help">
       <section aria-labelledby="privacy">
         <h2 id="privacy">Privacy <span>&amp; limits.</span></h2>

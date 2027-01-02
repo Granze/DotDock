@@ -10,7 +10,8 @@
 body{width:min(90%,1170px);margin:0 auto}
 main{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(72px,8.35vw,112px)}
 #clocks{scroll-margin-block-start:2rem}
-#clock-heading{margin-bottom:clamp(22px,2.4vw,32px);text-wrap:balance}
+#clock-heading{text-wrap:balance}
+.clock-intro{margin:.65em 0 clamp(22px,2.4vw,32px);font-size:clamp(16px,1.42vw,18px);line-height:1.58;color:#484c56;letter-spacing:-.013em;text-wrap:pretty}
 #clock-heading span{white-space:nowrap}
 header,.source,.intro,.styles,.toggle,.level,.details,.flips,.film,.display,.play{display:flex;align-items:center}
 header{padding:clamp(22px,3vw,40px) 0;justify-content:space-between}
@@ -120,27 +121,29 @@ h2 span,.personal{color:#386c58}
 .profiles strong{font-weight:800}
 .preferences{display:block;grid-column:1;grid-row:1;cursor:zoom-in;border-radius:clamp(15px,2vw,26px);overflow:hidden}
 .preferences img{display:block;width:100%;height:auto}
-.setup-link,footer a,.credit,footer nav,.download{display:inline-flex;align-items:center;gap:8px}
+.setup-link,footer a,.credit,footer nav{display:inline-flex;align-items:center;gap:8px}
 .setup-link,footer a{color:#305e4c;font-weight:600;letter-spacing:-.018em;text-decoration:none;min-height:44px}
 .setup-link{margin-top:10px}
 .setup-link:hover,footer a:hover{text-decoration:underline;text-underline-offset:.2em}
 
 /* The three orthographic renders share an origin. Translate on the projected
    normal of the screen and zoom out as the case opens. */
-.enclosure{overflow:clip;background:radial-gradient(ellipse at 42% 42%,#edf3ec,#dcebe1 80%);display:grid;grid-template-columns:1fr auto;grid-template-areas:"copy download" "diagram diagram" "scrub scrub" "custom custom";align-items:center;border-radius:clamp(22px,2.65vw,36px);padding:clamp(26px,3.4vw,48px) 0;--edge:clamp(26px,4vw,54px)}
-.case-copy{grid-area:copy;padding-inline:var(--edge) 18px;max-width:40em}
+.enclosure{overflow:clip;background:radial-gradient(ellipse at 42% 42%,#edf3ec,#dcebe1 80%);text-align:center;border-radius:clamp(22px,2.65vw,36px);padding:clamp(26px,3.4vw,48px) 0;--edge:clamp(26px,4vw,54px)}
+.case-copy{padding-inline:var(--edge)}
 .case-copy p{margin-top:.62em;color:#3f534c}
-.download,.design-link,.apk{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);border-radius:36px;color:var(--ivory);font-size:15px;letter-spacing:-.02em;font-weight:600;text-decoration:none;padding:13px 20px;transition:background .2s}
+.design-link,.apk{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);border-radius:36px;color:var(--ivory);font-size:15px;letter-spacing:-.02em;font-weight:600;text-decoration:none;padding:13px 20px;transition:background .2s}
 .apk{font-size:16px;padding:15px 23px}
-.download{grid-area:download;justify-self:end;margin-right:var(--edge)}
-.download:hover,.apk:hover,.design-link{background:#305b4b}
-.design-link{flex-shrink:0}
+.apk:hover,.design-link{background:#305b4b}
+.design-link{padding:15px 26px;margin-top:22px;font-size:16px}
 .design-link:hover{background:#203f34}
-.custom-case{grid-area:custom;display:flex;align-items:center;justify-content:space-between;gap:28px;margin:clamp(22px,3vw,40px) var(--edge) 0;padding-top:clamp(26px,3vw,40px);border-top:1px solid #accbbd}
-.custom-case h3{margin:0;font-size:clamp(24px,2.35vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.045em}
-.custom-case h3 span{color:#305e4c}
-.custom-case p{margin:9px 0 0;color:#3f534c;line-height:1.55;letter-spacing:-.013em;text-wrap:pretty}
-.assembly{grid-area:diagram;position:relative;aspect-ratio:2.18;margin-block:1.5% 0;--open:1;pointer-events:none}
+.pixel-files{margin-top:14px;font-size:14px;color:#42584f}
+.download{display:inline-block;font-weight:600;color:#295947;text-underline-offset:.2em}
+.download:hover,.inspect:hover{color:#152f26}
+.prototype{margin:0}
+.prototype figcaption{display:block;margin:22px var(--edge) 0;color:#3f534c;font-size:15px;line-height:1.55}
+.prototype strong{font-weight:600;color:var(--ink);font-size:16px}
+.prototype p{max-width:42em;margin:6px auto 8px;text-wrap:balance}
+.assembly{position:relative;aspect-ratio:2.18;margin-block:1.5% 0;--open:1;pointer-events:none}
 @property --open{syntax:"<number>";inherits:true;initial-value:1}
 @media(prefers-reduced-motion:no-preference){
   .assembly.follow{transition:--open .28s cubic-bezier(.16,.78,.26,1)}
@@ -155,7 +158,7 @@ h2 span,.personal{color:#386c58}
 .bezel{transform:translate(calc(-66.5% * var(--open)),calc(12.63% * var(--open)))}
 .parts .pixel::before{opacity:calc(.48 * var(--open));bottom:10%}
 .parts .shell::before{bottom:6%;opacity:calc(.4 + .6 * var(--open))}
-.scrub{grid-area:scrub;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 12px;color:#304e44;font-size:14px;font-weight:600;letter-spacing:-.015em}
+.scrub{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 12px;color:#304e44;font-size:14px;font-weight:600;letter-spacing:-.015em}
 .scrub input{margin:0;width:min(27%,250px);min-width:80px;height:44px;background:transparent;appearance:none;cursor:ew-resize;accent-color:#305e4c}
 .scrub input:focus-visible{outline:2px solid #305e4c;outline-offset:3px;border-radius:6px}
 .scrub input::-webkit-slider-runnable-track{background:#749486;border-radius:6px;height:4px}
@@ -186,11 +189,12 @@ footer a{gap:5px}
   h2,.profiles h2{font-size:clamp(26px,7vw,36px)}
   .profiles{display:flex;flex-direction:column;align-items:stretch;gap:24px}
   .profiles p{margin-top:12px}.setup-link{margin-top:4px}
-  .enclosure{--edge:6%;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "download" "diagram" "scrub" "custom";padding:28px 0}
-  .case-copy{padding-inline:var(--edge)}
-  .assembly{margin-block:20px 4px}
-  .download{margin:18px 0 0 var(--edge);justify-self:start}
-  .custom-case{flex-direction:column;align-items:flex-start;gap:18px}
+  .enclosure{--edge:6%;padding:28px 0}
+  .case-copy p{text-wrap:balance}
+  .pixel-files{margin-top:12px}
+  .pixel-files a{display:block;width:fit-content;margin:auto;padding-block:4px}
+  .prototype figcaption{font-size:14px;margin-top:16px}
+  .assembly{margin-block:14px 4px}
   .scrub{font-size:13px;gap:11px}
   footer{font-size:14px;margin-top:52px;padding-block:26px;gap:12px}
   .credit{gap:9px}
